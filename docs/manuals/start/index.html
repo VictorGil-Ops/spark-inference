@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start here: install &amp; first boot — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1; --doc-ffffff: #ffffff; --doc-e4e7e8: #e4e7e8; --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368; --doc-d4d8da: #d4d8da; --doc-256f6a: #256f6a; --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52; --doc-e5f0e7: #e5f0e7; --doc-a15b1f: #a15b1f; --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34; --doc-f5e3e0: #f5e3e0; --doc-14171a: #14171a; --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e; --doc-e7eaea: #e7eaea; --doc-97a3a6: #97a3a6; --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9; --doc-1d3634: #1d3634; --doc-78c294: #78c294; --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a; --doc-3a2c19: #3a2c19; --doc-e2837a: #e2837a; --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-install {  caret-color: transparent;  }
+.mpart-install { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-install { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-install { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-install * {  box-sizing: border-box;  }
+.mpart-install, .mpart-install {  margin: 0; background: var(--bg);  }
+.mpart-install {  color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-install .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-install code, .mpart-install .mono, .mpart-install kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-install h1, .mpart-install h2, .mpart-install h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-install a {  color: var(--accent);  }
+.mpart-install a:focus-visible, .mpart-install button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-install .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-install .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: 0.82rem; border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-install .langbar button.active {  background: var(--accent); color: var(--surface);  }
+.mpart-install .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-install .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-install .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-install .toc-brand .dot {  color: var(--accent);  }
+.mpart-install .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-install .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-install .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-install .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-install .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); min-width: 1.4em;  }
+.mpart-install main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-install .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-install h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-install .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px 0;  }
+.mpart-install .cta {  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: var(--accent); color: var(--surface); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.03em; font-size: 1rem; padding: 10px 20px; border-radius: 6px; margin: 0 0 44px 0;  }
+.mpart-install .cta:hover {  filter: brightness(1.06);  }
+.mpart-install section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-install section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-install .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-install .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--accent); font-weight: 500;  }
+.mpart-install h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-install h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-install p {  margin: 0 0 16px 0;  }
+.mpart-install ul, .mpart-install ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-install li {  margin-bottom: 6px;  }
+.mpart-install .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-install .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-install .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-install .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-install code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-install .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-install .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-install .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-install .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-install table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-install th, .mpart-install td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-install th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-install td code {  font-size: 0.85em;  }
+.mpart-install .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-install .call.fix {  background: var(--ok-soft);  }
+.mpart-install .call.watch {  background: var(--warn-soft);  }
+.mpart-install .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-install .call.fix .call-label {  color: var(--ok);  }
+.mpart-install .call.watch .call-label {  color: var(--warn);  }
+.mpart-install .call p:last-child {  margin-bottom: 0;  }
+.mpart-install .deeper {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-install .deeper a {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; text-decoration: none; display: block;  }
+.mpart-install .deeper a:hover {  border-color: var(--accent);  }
+.mpart-install .deeper .d-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--ink); margin-bottom: 3px;  }
+.mpart-install .deeper .d-desc {  font-size: 0.86rem; color: var(--muted);  }
+.mpart-install footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-install [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-install .shell {  grid-template-columns: 1fr;  }
+.mpart-install .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-install * {  transition: none !important;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">🚀 Start here: install &amp; first boot</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#install">1. Install &amp; first boot</a>
+        <ol>
+          
+          <li><a href="#install-en-overview">What you are setting up</a></li>
+          
+          <li><a href="#install-en-before">Before you start</a></li>
+          
+          <li><a href="#install-en-connect">Phase 1 · Connect the box</a></li>
+          
+          <li><a href="#install-en-model">Phase 1 · Get a model running</a></li>
+          
+          <li><a href="#install-en-crew">Phase 2 · Bring Sparky and the crew up</a></li>
+          
+          <li><a href="#install-en-tools">What the crew gets</a></li>
+          
+          <li><a href="#install-en-secure">Secure access</a></li>
+          
+          <li><a href="#install-en-extras">Optional extras</a></li>
+          
+          <li><a href="#install-en-verify">Check it works</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="is-current">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Start here: install &amp; first boot</h1>
+    <p class="ch-dek">From a fresh box to a working crew, in order.</p>
+    
+    
+
+    
+    <div class="ch-part-head is-single" id="install">
+      
+      <p>From a fresh box to a working crew, in order. Read it here; do it on the guided <a href="/spark-inference/setup/">Setup</a> page, which runs the quick actions and checks every step against the live system.</p>
+    </div>
+    <div class="mpart-install">
+      <section class="step" id="install-en-overview">
+      <div class="step-head"><span class="step-num">00</span><h2>What you are setting up</h2></div>
+      <p class="lede">Spark Inference drives a real NVIDIA DGX Spark (GB10): the models it serves and the Hermes agent — Sparky and its crew — that works on it. Setup has two phases, in this order:</p>
+      <div class="tablewrap"><table><thead><tr><th>Phase</th><th>You end up with</th><th>Steps</th></tr></thead><tbody><tr><td>1 · Box &amp; agent</td><td>The app reaches the box and a model is serving</td><td>Connect the box → Get a model running</td></tr><tr><td>2 · Sparky &amp; crew</td><td>Hermes installed, Sparky on that model, the crew ready</td><td>Install Hermes → Configure Model → Write Identity → Gateway</td></tr></tbody></table></div><p><a href="/spark-inference/setup/">Setup</a> shows live progress across both phases, names the next step and runs most of them inline. Phase 2 unlocks when the box answers. Then secure access, and add the extras you want.</p>
+    </section>
+
+    <section class="step" id="install-en-before">
+      <div class="step-head"><span class="step-num">01</span><h2>Before you start</h2></div>
+      <p class="lede">What you need at hand.</p>
+      <ul><li>The GB10 powered on and on your network (or this app running on the box itself).</li><li><strong>Local or remote?</strong> Local: the app runs on the box, nothing to connect. Remote: the app runs on another machine and reaches the box over SSH — you need its address, the SSH user and a key.</li><li>Docker on the box (most engines run as containers).</li><li>Optional tokens: HuggingFace (gated or private models), NVIDIA NGC (the NIM engine), GitHub (higher API limits, backups to GitHub). None are needed for public models.</li></ul><div class="call watch"><span class="call-label">Nothing is hardcoded</span><p>The address, user and secrets you enter are stored in <code class="inline">instance/settings.json</code> and the encrypted vault on this install — never in the code.</p></div>
+    </section>
+
+    <section class="step" id="install-en-connect">
+      <div class="step-head"><span class="step-num">02</span><h2>Phase 1 · Connect the box</h2></div>
+      <p class="lede">Three steps, in Setup (the connection form opens the First Boot Wizard in Administration).</p>
+      <ol><li><strong>Deployment mode</strong> — choose Local or Remote and save. Nothing is assumed on a fresh install.</li><li><strong>Remote connection</strong> (remote only) — address, SSH user and key path; <em>Save &amp; Test</em>. Local skips this step.</li><li><strong>Spark Agent</strong> — install and start it until Setup shows it green. It is the helper that runs everything the app asks the box to do (engines, downloads, files), so every later step depends on it.</li></ol><div class="call fix"><span class="call-label">Stuck here?</span><p>If the agent will not turn green, see <em>Health → Troubleshooting → The four services</em>: the agent is the user service <code class="inline">spark-agent</code> on the box.</p></div>
+    </section>
+
+    <section class="step" id="install-en-model">
+      <div class="step-head"><span class="step-num">03</span><h2>Phase 1 · Get a model running</h2></div>
+      <p class="lede">Sparky needs a real model behind it. The quickest way is one button.</p>
+      <ol><li>Open <a href="/spark-inference/recipes/">Recipes</a> → <strong>Quick start</strong>.</li><li>Pick a model by what you need — <em>Fast everyday assistant</em> or <em>Sees images, longer answers</em>.</li><li><strong>Install &amp; launch</strong> checks the box, downloads what is missing, starts the server and tests a real answer. A first download plus first start takes 20–40 minutes.</li></ol><p>Any other model: the rest of the Recipes page, or a tested configuration from the Manuals home. If a model is gated, set the HuggingFace token in Setup first.</p>
+    </section>
+
+    <section class="step" id="install-en-crew">
+      <div class="step-head"><span class="step-num">04</span><h2>Phase 2 · Bring Sparky and the crew up</h2></div>
+      <p class="lede">Unlocks once the box answers. The order matters; Setup enforces it and names the next step.</p>
+      <ol><li><strong>Install Hermes</strong> — one click in Setup; it runs the official installer on the box (a few minutes).</li><li><strong>Configure Model</strong> — point Sparky at the running model (System → Advanced → Crew &amp; identity: pick the recipe, Save, Configure Model). It also creates the crew (dev, research, assistant) from Sparky if they do not exist yet.</li><li><strong>Write Identity</strong> — writes each agent's personality and rules, your owner profile, and installs the crew's tools (the MCP servers and skills below). It needs your name and the app's address, both in <em>Identity &amp; Memory</em>.</li><li><strong>Gateway</strong> — the <code class="inline">hermes-gateway</code> service must be running, and its API on port 8642 reachable: it carries every chat turn, scheduled task and Kanban job. If Setup flags it, use <strong>Repair</strong> (Crew &amp; identity → Gateway &amp; MCP).</li></ol><div class="call watch"><span class="call-label">After a Hermes update</span><p>A Hermes upgrade can reset the gateway API. If the chat stops answering after one, Repair fixes it without questions.</p></div>
+    </section>
+
+    <section class="step" id="install-en-tools">
+      <div class="step-head"><span class="step-num">05</span><h2>What the crew gets</h2></div>
+      <p class="lede">Installed by Write Identity and checked live in Setup. If a reinstall dropped one, Crew &amp; identity → Gateway &amp; MCP redeploys it.</p>
+      <ul><li><strong>Spark-Control MCP</strong> — the typed <code class="inline">spark_control</code> tools (Missions, Kanban, Workspace). Redeploy from System → Advanced → Crew &amp; identity → 🌐 <strong>Gateway &amp; MCP</strong> if a purge/reinstall dropped it.</li><li><strong>Engines MCP</strong> — typed engine-lifecycle tools (<code class="inline">list_engines</code>, <code class="inline">launch_engine</code>, <code class="inline">stop_engine</code>, <code class="inline">engine_logs</code>, …) proxying <code class="inline">/api/recipes</code> instead of raw <code class="inline">docker</code>. Same System → Advanced → Crew &amp; identity → 🌐 <strong>Gateway &amp; MCP</strong> card as Spark-Control.</li><li><strong>Git-Workflow MCP</strong> — <code class="inline">git_status</code>/<code class="inline">land_task</code>: push a finished task's own branch and request review, nothing more. Landing to <code class="inline">development</code>/<code class="inline">master</code>/release is never the crew's job, even when told it's approved.</li><li><strong>Devices MCP</strong> — <code class="inline">list_devices</code>/<code class="inline">register_device</code>/<code class="inline">update_device</code>: lets the crew read and write the <strong>My Devices</strong> inventory (IP/MAC, what skill/MCP can act on it) itself, not just a human through the page.</li><li><strong>Render MCP</strong> — <code class="inline">render_document</code>: HTML/URL → PDF/PNG via a local headless Chromium, landing as a real file in the workspace's <code class="inline">outputs/</code>.</li><li><strong>Security MCP</strong> — scope-gated offensive-toolkit runner for authorized pentest/bug-bounty work; refuses any target outside the active, human-loaded authorization scope. Its <code class="inline">security_run</code> runs the tools inside the <code class="inline">spark-toolbox</code> container (or the box's recon arsenal) and audits every run; enabled from Integrations → Security, which is also where the scope is loaded.</li><li><strong>Skills</strong> (<code class="inline">~/.hermes/skills</code>, app-authored) — <code class="inline">git-workflow</code> (land finished work, see above), <code class="inline">self-improvement</code> (propose a code change to this app itself as a blocked Kanban card, never auto-implemented), <code class="inline">deep-research</code> (long/multi-session investigations via an on-disk ledger, not chat history), <code class="inline">osint</code> (public-source investigation of a person/org/domain), <code class="inline">bugbounty-hunt</code> (HackerOne-style authorized pentest methodology), <code class="inline">html-report</code> (a polished HTML report for a human reader), <code class="inline">html-portal</code> (a responsive landing/hub/dashboard page on the same design system). All provisioned by Write Identity.</li></ul>
+    </section>
+
+    <section class="step" id="install-en-secure">
+      <div class="step-head"><span class="step-num">06</span><h2>Secure access</h2></div>
+      <p class="lede">Administration → Team Accounts. Do this right after the first login.</p>
+      <ul><li><strong>Change the default account</strong> (<code class="inline">admin</code> / <code class="inline">spark</code>). A red banner stays until you do.</li><li><strong>Set a recovery method for the admin</strong> — recovery codes (10 single-use codes, downloaded once) or security questions (answers stored hashed). Any other account can be reset by an admin; the admin has no one to ask.</li><li><strong>Add people</strong> if others use it, each with a role: <em>admin</em> (everything), <em>advanced</em> (chat, Work, Kanban, Knowledge) or <em>user</em> (chat only). A one-person install is fine.</li><li>See <em>Health → Security</em> for free access, LAN-only access and remote access.</li></ul>
+    </section>
+
+    <section class="step" id="install-en-extras">
+      <div class="step-head"><span class="step-num">07</span><h2>Optional extras</h2></div>
+      <p class="lede">None is needed. Orange in Setup on an optional item means "not set up yet", not "broken".</p>
+      <div class="tablewrap"><table><thead><tr><th>Extra</th><th>Where</th><th>What for</th></tr></thead><tbody><tr><td>Auto-launch after reboot</td><td>System → Brain</td><td>The running model comes back on its own after the box restarts</td></tr><tr><td>Backups</td><td>System → Backups</td><td>Nightly copies, locally and off-site (GitHub, SFTP, S3…); see the Backup chapter</td></tr><tr><td>Telegram</td><td>System → Telegram</td><td>Talk to Sparky from your phone and get its alerts</td></tr><tr><td>Mail &amp; calendar</td><td>System → Mail &amp; calendar</td><td>Google, any IMAP/CalDAV provider, or none</td></tr><tr><td>Internet search</td><td>System → Internet search</td><td>The search services research uses</td></tr><tr><td>Remote access</td><td>System → Access from outside</td><td>Tailscale: reach the box from anywhere, privately</td></tr><tr><td>LAN-only access</td><td>Administration → System Configuration</td><td>Firewall the app to your local network</td></tr><tr><td>Automatic memory</td><td>System → Memory</td><td>Holographic memory extracts facts on its own; file memory is always on</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="install-en-verify">
+      <div class="step-head"><span class="step-num">08</span><h2>Check it works</h2></div>
+      <p class="lede">When Setup reads <strong>Setup complete</strong>, the crew is ready.</p>
+      <ol><li>Open the chat and send Sparky a message. A reply means the whole path — gateway, model, agent — works.</li><li>Give it something real in <a href="/spark-inference/work/">Work</a>.</li><li>Press <strong>Recheck</strong> on Setup any time: it reads the live system, never a saved wizard position, so closing the wizard half-way and coming back resumes from what is really configured.</li></ol><p>Quick checklist:</p><ul><li>Mode chosen; if remote, the connection tests OK.</li><li>Spark Agent green.</li><li>A model serving (Quick start or a recipe).</li><li>Hermes installed, Configure Model applied, crew created.</li><li>Write Identity done (your name and the app address set).</li><li>Gateway running, API on 8642 reachable.</li><li>Admin password changed, a recovery method set.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span></span>
+      <span><a href="/spark-inference/manuals/daily">Chat &amp; Work →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">🚀 Empieza aquí: instalación y primer arranque</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#install-es">1. Instalación y primer arranque</a>
+        <ol>
+          
+          <li><a href="#install-es-overview">Qué vas a montar</a></li>
+          
+          <li><a href="#install-es-before">Antes de empezar</a></li>
+          
+          <li><a href="#install-es-connect">Fase 1 · Conectar la caja</a></li>
+          
+          <li><a href="#install-es-model">Fase 1 · Poner un modelo en marcha</a></li>
+          
+          <li><a href="#install-es-crew">Fase 2 · Levantar a Sparky y al equipo</a></li>
+          
+          <li><a href="#install-es-tools">Qué recibe el equipo</a></li>
+          
+          <li><a href="#install-es-secure">Proteger el acceso</a></li>
+          
+          <li><a href="#install-es-extras">Extras opcionales</a></li>
+          
+          <li><a href="#install-es-verify">Comprobar que funciona</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="is-current">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Empieza aquí: instalación y primer arranque</h1>
+    <p class="ch-dek">De una caja recién instalada a un equipo funcionando, en orden.</p>
+    
+    
+
+    
+    <div class="ch-part-head is-single" id="install-es">
+      
+      <p>De una caja recién instalada a un equipo funcionando, en orden. Léelo aquí; hazlo en la página guiada <a href="/spark-inference/setup/">Setup</a>, que ejecuta las acciones rápidas y comprueba cada paso contra el sistema real.</p>
+    </div>
+    <div class="mpart-install">
+      <section class="step" id="install-es-overview">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué vas a montar</h2></div>
+      <p class="lede">Spark Inference maneja un NVIDIA DGX Spark (GB10) real: los modelos que sirve y el agente Hermes —Sparky y su equipo— que trabaja en él. La puesta en marcha tiene dos fases, en este orden:</p>
+      <div class="tablewrap"><table><thead><tr><th>Fase</th><th>Terminas con</th><th>Pasos</th></tr></thead><tbody><tr><td>1 · Caja y agente</td><td>La app llega a la caja y hay un modelo sirviendo</td><td>Conectar la caja → Poner un modelo en marcha</td></tr><tr><td>2 · Sparky y equipo</td><td>Hermes instalado, Sparky en ese modelo, el equipo listo</td><td>Instalar Hermes → Configure Model → Write Identity → Gateway</td></tr></tbody></table></div><p><a href="/spark-inference/setup/">Setup</a> muestra el progreso de las dos fases, dice cuál es el siguiente paso y ejecuta casi todos ahí mismo. La fase 2 se desbloquea cuando la caja responde. Después protege el acceso y añade los extras que quieras.</p>
+    </section>
+
+    <section class="step" id="install-es-before">
+      <div class="step-head"><span class="step-num">01</span><h2>Antes de empezar</h2></div>
+      <p class="lede">Lo que necesitas a mano.</p>
+      <ul><li>El GB10 encendido y en tu red (o esta app corriendo en la propia caja).</li><li><strong>¿Local o remoto?</strong> Local: la app corre en la caja, no hay nada que conectar. Remoto: la app corre en otra máquina y llega a la caja por SSH; necesitas su dirección, el usuario SSH y una clave.</li><li>Docker en la caja (casi todos los motores son contenedores).</li><li>Tokens opcionales: HuggingFace (modelos restringidos o privados), NVIDIA NGC (el motor NIM), GitHub (más límite de API, backups a GitHub). Ninguno hace falta para modelos públicos.</li></ul><div class="call watch"><span class="call-label">Nada va en el código</span><p>La dirección, el usuario y los secretos que introduces se guardan en <code class="inline">instance/settings.json</code> y en el vault cifrado de esta instalación, nunca en el código.</p></div>
+    </section>
+
+    <section class="step" id="install-es-connect">
+      <div class="step-head"><span class="step-num">02</span><h2>Fase 1 · Conectar la caja</h2></div>
+      <p class="lede">Tres pasos, en Setup (el formulario de conexión abre el First Boot Wizard en Administration).</p>
+      <ol><li><strong>Deployment mode</strong> — elige Local o Remoto y guarda. En una instalación nueva no se da nada por hecho.</li><li><strong>Conexión remota</strong> (solo remoto) — dirección, usuario SSH y ruta de la clave; <em>Save &amp; Test</em>. En local este paso se salta.</li><li><strong>Spark Agent</strong> — instálalo y arráncalo hasta que Setup lo muestre en verde. Es el ayudante que ejecuta todo lo que la app pide a la caja (motores, descargas, ficheros), así que todo lo demás depende de él.</li></ol><div class="call fix"><span class="call-label">¿Atascado aquí?</span><p>Si el agente no se pone en verde, mira <em>Salud → Problemas → Los cuatro servicios</em>: el agente es el servicio de usuario <code class="inline">spark-agent</code> en la caja.</p></div>
+    </section>
+
+    <section class="step" id="install-es-model">
+      <div class="step-head"><span class="step-num">03</span><h2>Fase 1 · Poner un modelo en marcha</h2></div>
+      <p class="lede">Sparky necesita un modelo real detrás. Lo más rápido es un botón.</p>
+      <ol><li>Abre <a href="/spark-inference/recipes/">Recipes</a> → <strong>Quick start</strong>.</li><li>Elige un modelo según lo que necesitas: <em>Fast everyday assistant</em> o <em>Sees images, longer answers</em>.</li><li><strong>Install &amp; launch</strong> comprueba la caja, descarga lo que falte, arranca el servidor y prueba una respuesta real. La primera descarga más el primer arranque llevan 20–40 minutos.</li></ol><p>Cualquier otro modelo: el resto de la página Recipes, o una configuración probada de la portada de Manuales. Si el modelo es restringido, pon antes el token de HuggingFace en Setup.</p>
+    </section>
+
+    <section class="step" id="install-es-crew">
+      <div class="step-head"><span class="step-num">04</span><h2>Fase 2 · Levantar a Sparky y al equipo</h2></div>
+      <p class="lede">Se desbloquea cuando la caja responde. El orden importa; Setup lo exige y dice el siguiente paso.</p>
+      <ol><li><strong>Instalar Hermes</strong> — un clic en Setup; ejecuta el instalador oficial en la caja (unos minutos).</li><li><strong>Configure Model</strong> — apunta Sparky al modelo en marcha (System → Advanced → Crew &amp; identity: elige la receta, Save, Configure Model). También crea el equipo (dev, research, assistant) a partir de Sparky si aún no existe.</li><li><strong>Write Identity</strong> — escribe la personalidad y las reglas de cada agente, tu perfil de dueño, e instala las herramientas del equipo (los servidores MCP y las skills de abajo). Necesita tu nombre y la dirección de la app, ambos en <em>Identity &amp; Memory</em>.</li><li><strong>Gateway</strong> — el servicio <code class="inline">hermes-gateway</code> tiene que estar en marcha y su API en el puerto 8642 accesible: por ahí pasa cada turno de chat, tarea programada y trabajo del Kanban. Si Setup lo marca, usa <strong>Repair</strong> (Crew &amp; identity → Gateway &amp; MCP).</li></ol><div class="call watch"><span class="call-label">Tras actualizar Hermes</span><p>Una actualización de Hermes puede resetear la API del gateway. Si el chat deja de contestar después de una, Repair lo arregla sin preguntas.</p></div>
+    </section>
+
+    <section class="step" id="install-es-tools">
+      <div class="step-head"><span class="step-num">05</span><h2>Qué recibe el equipo</h2></div>
+      <p class="lede">Lo instala Write Identity y Setup lo comprueba en vivo. Si una reinstalación tiró alguno, Crew &amp; identity → Gateway &amp; MCP lo vuelve a desplegar.</p>
+      <ul><li><strong>Spark-Control MCP</strong> — las tools tipadas <code class="inline">spark_control</code> (Missions, Kanban, Workspace). Redepliégalo desde System → Advanced → Crew &amp; identity → 🌐 <strong>Gateway &amp; MCP</strong> si un purge/reinstall lo tiró.</li><li><strong>Engines MCP</strong> — tools tipadas de ciclo de vida de motores (<code class="inline">list_engines</code>, <code class="inline">launch_engine</code>, <code class="inline">stop_engine</code>, <code class="inline">engine_logs</code>, …) que proxyan <code class="inline">/api/recipes</code> en vez de <code class="inline">docker</code> en crudo. Misma tarjeta de System → Advanced → Crew &amp; identity → 🌐 <strong>Gateway &amp; MCP</strong> que Spark-Control.</li><li><strong>Git-Workflow MCP</strong> — <code class="inline">git_status</code>/<code class="inline">land_task</code>: sube la rama propia de una tarea terminada y pide revisión, nada más. Aterrizar en <code class="inline">development</code>/<code class="inline">master</code>/release nunca es tarea del crew, aunque le digan que ya está aprobado.</li><li><strong>Devices MCP</strong> — <code class="inline">list_devices</code>/<code class="inline">register_device</code>/<code class="inline">update_device</code>: permite al crew leer y escribir el inventario de <strong>My Devices</strong> (IP/MAC, qué skill/MCP puede actuar sobre él) él mismo, no solo un humano desde la página.</li><li><strong>Render MCP</strong> — <code class="inline">render_document</code>: HTML/URL → PDF/PNG vía un Chromium headless local, como fichero real en el <code class="inline">outputs/</code> del workspace.</li><li><strong>Security MCP</strong> — ejecutor de toolkit ofensivo con scope-gating para trabajo de pentest/bug-bounty autorizado; rechaza cualquier objetivo fuera del scope de autorización activo cargado por un humano. Su <code class="inline">security_run</code> ejecuta las herramientas dentro del contenedor <code class="inline">spark-toolbox</code> (o el arsenal de recon de la caja) y audita cada ejecución; se activa desde Integrations → Security, que es también donde se carga el scope.</li><li><strong>Skills</strong> (<code class="inline">~/.hermes/skills</code>, escritas por la app) — <code class="inline">git-workflow</code> (aterrizar trabajo terminado, ver arriba), <code class="inline">self-improvement</code> (propone un cambio de código a esta misma app como tarjeta Kanban bloqueada, nunca se auto-implementa), <code class="inline">deep-research</code> (investigaciones largas/multi-sesión vía un ledger en disco, no el historial del chat), <code class="inline">osint</code> (investigación de fuentes públicas de una persona/organización/dominio), <code class="inline">bugbounty-hunt</code> (metodología de pentest autorizado estilo HackerOne), <code class="inline">html-report</code> (un informe HTML pulido para un lector humano), <code class="inline">html-portal</code> (un portal, landing o dashboard responsivo con el mismo sistema de diseño). Todas se aprovisionan con Write Identity.</li></ul>
+    </section>
+
+    <section class="step" id="install-es-secure">
+      <div class="step-head"><span class="step-num">06</span><h2>Proteger el acceso</h2></div>
+      <p class="lede">Administration → Team Accounts. Hazlo justo después del primer acceso.</p>
+      <ul><li><strong>Cambia la cuenta por defecto</strong> (<code class="inline">admin</code> / <code class="inline">spark</code>). Un aviso rojo se queda hasta que lo hagas.</li><li><strong>Pon un método de recuperación al admin</strong> — códigos de recuperación (10 de un solo uso, se descargan una vez) o preguntas de seguridad (respuestas guardadas con hash). Cualquier otra cuenta la puede resetear un admin; el admin no tiene a quién pedírselo.</li><li><strong>Añade personas</strong> si otros lo usan, cada una con un rol: <em>admin</em> (todo), <em>advanced</em> (chat, Work, Kanban, Knowledge) o <em>user</em> (solo chat). Una instalación de una sola persona está bien.</li><li>Mira <em>Salud → Seguridad</em> para el acceso libre, el acceso solo LAN y el acceso desde fuera.</li></ul>
+    </section>
+
+    <section class="step" id="install-es-extras">
+      <div class="step-head"><span class="step-num">07</span><h2>Extras opcionales</h2></div>
+      <p class="lede">Ninguno es necesario. Naranja en Setup en algo opcional significa "aún sin configurar", no "roto".</p>
+      <div class="tablewrap"><table><thead><tr><th>Extra</th><th>Dónde</th><th>Para qué</th></tr></thead><tbody><tr><td>Arranque automático tras reiniciar</td><td>System → Brain</td><td>El modelo en marcha vuelve solo cuando la caja se reinicia</td></tr><tr><td>Backups</td><td>System → Backups</td><td>Copias nocturnas, en local y fuera (GitHub, SFTP, S3…); mira el capítulo de Backup</td></tr><tr><td>Telegram</td><td>System → Telegram</td><td>Hablar con Sparky desde el móvil y recibir sus avisos</td></tr><tr><td>Correo y calendario</td><td>System → Mail &amp; calendar</td><td>Google, cualquier proveedor IMAP/CalDAV, o ninguno</td></tr><tr><td>Búsqueda en internet</td><td>System → Internet search</td><td>Los servicios de búsqueda que usa la investigación</td></tr><tr><td>Acceso desde fuera</td><td>System → Access from outside</td><td>Tailscale: llegar a la caja desde cualquier sitio, en privado</td></tr><tr><td>Acceso solo LAN</td><td>Administration → System Configuration</td><td>Limitar la app a tu red local con el firewall</td></tr><tr><td>Memoria automática</td><td>System → Memory</td><td>La memoria holográfica extrae datos sola; la memoria en fichero está siempre activa</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="install-es-verify">
+      <div class="step-head"><span class="step-num">08</span><h2>Comprobar que funciona</h2></div>
+      <p class="lede">Cuando Setup dice <strong>Setup complete</strong>, el equipo está listo.</p>
+      <ol><li>Abre el chat y manda un mensaje a Sparky. Una respuesta significa que todo el camino —gateway, modelo, agente— funciona.</li><li>Dale algo real en <a href="/spark-inference/work/">Work</a>.</li><li>Pulsa <strong>Recheck</strong> en Setup cuando quieras: lee el sistema real, nunca una posición guardada del asistente, así que si cierras el asistente a medias y vuelves, sigue desde lo que de verdad está configurado.</li></ol><p>Checklist rápida:</p><ul><li>Modo elegido; si es remoto, la conexión prueba bien.</li><li>Spark Agent en verde.</li><li>Un modelo sirviendo (Quick start o una receta).</li><li>Hermes instalado, Configure Model aplicado, equipo creado.</li><li>Write Identity hecho (tu nombre y la dirección de la app puestos).</li><li>Gateway en marcha, API en 8642 accesible.</li><li>Contraseña de admin cambiada, un método de recuperación puesto.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span></span>
+      <span><a href="/spark-inference/manuals/daily">Chat y Work →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

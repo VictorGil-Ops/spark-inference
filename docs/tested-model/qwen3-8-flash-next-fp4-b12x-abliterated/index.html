@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen3.8-Flash-Next-FP4-Local (Abliterated, B12X) — Tested Model</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+<style>
+:root {
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+}
+
+        /* No stray blinking caret on this read-only page (no inputs here). */
+        :root { caret-color: transparent; }
+
+  :root {
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  code, .mono, kbd { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12; }
+  a { color: var(--primary); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .langbar {
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+  .langbar button {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: var(--text-sm); border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+  }
+  .langbar button.active { background: var(--primary); color: var(--surface); }
+
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1460px; margin: 0 auto; }
+  .toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line); }
+  .toc-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: var(--text-xl); margin: 0 0 2px 0; }
+  .toc-brand .dot { color: var(--primary); }
+  .toc-sub { margin: 0 0 26px 0; font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .toc li a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-lg); padding: 7px 8px; border-radius: 5px; }
+  .toc li a:hover { background: var(--surface-2); color: var(--ink); }
+  .toc li a .n { font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); color: var(--primary); min-width: 1.4em; }
+  .toc .back { display: inline-block; margin-bottom: 20px; font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-md); color: var(--muted); text-decoration: none; }
+
+  main { padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0; }
+  .eyebrow { display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--text-xs); font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px; }
+  h1.title { font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0; }
+  .dek { max-width: 84ch; color: var(--muted); font-size: var(--text-xl); margin: 0 0 44px 0; }
+
+  section.step { max-width: 94ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px; }
+  section.step:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+  .step-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .step-num { font-family: 'JetBrains Mono', monospace; font-size: var(--text-lg); color: var(--primary); font-weight: 500; }
+  h2 { font-size: 1.65rem; margin: 0; }
+  p { margin: 0 0 16px 0; }
+  .lede { color: var(--muted); font-size: var(--text-lg); margin-bottom: 22px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto; }
+  .panel .cap { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--text-2xs); color: var(--muted); margin-bottom: 8px; }
+  .panel pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: var(--text-sm); line-height: 1.55; white-space: pre; color: var(--ink); }
+  code.inline { background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em; }
+
+  .tablewrap { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--text-lg); font-family: 'Source Serif 4', serif; }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.k { color: var(--muted); white-space: nowrap; }
+  td code { font-size: 0.85em; word-break: break-word; }
+  td.val { font-family: 'JetBrains Mono', monospace; color: var(--ok); font-weight: 500; white-space: nowrap; }
+
+  .metrics { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+  .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-width: 130px; }
+  .metric .v { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+  .metric .k { font-size: var(--text-xs); color: var(--muted); margin-top: 2px; }
+
+  .call { border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: var(--text-lg); }
+  .call.fix { background: var(--ok-soft); }
+  .call.watch { background: var(--warn-soft); }
+  .call .call-label { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: var(--text-xs); font-weight: 700; display: block; margin-bottom: 5px; }
+  .call.fix .call-label { color: var(--ok); }
+  .call.watch .call-label { color: var(--warn); }
+  .call p:last-child { margin-bottom: 0; }
+
+  footer.doc { max-width: 72ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+
+
+<div id="doc-en" class="lang-doc">
+
+<div class="shell">
+  <nav class="toc">
+    <a class="back" href="/spark-inference/manuals/">← Manuals</a>
+    <p class="toc-brand">Tested Model<span class="dot">·</span></p>
+    <p class="toc-sub">Spark Inference / Hermes Agent</p>
+    <ol>
+      <li><a href="#en-glance"><span class="n">00</span> At a glance</a></li>
+      <li><a href="#en-config"><span class="n">01</span> Configuration</a></li>
+      <li><a href="#en-reasoning"><span class="n">02</span> Reasoning</a></li>
+      <li><a href="#en-results"><span class="n">03</span> Measured results</a></li>
+      <li><a href="#en-notes"><span class="n">04</span> Notes</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">Tested Model · eugr-vLLM (B12X)</span>
+    <h1 class="title">Qwen3.8-Flash-Next-FP4-Local (Abliterated, B12X)</h1>
+    <p class="dek">DevelopingDad&#39;s abliterated build of nvidia/Qwen3.8-Flash-Next-FP4-Local - a ~96B-total / ~5B-active MoE with hybrid linear+full attention, served on eugr-vLLM&#39;s experimental B12X runtime (precompiled kernels for this exact checkpoint format). Roughly 2x the 27B dense model&#39;s generation speed at the SAME 262K context, uncensored. Getting it running required fixing 5 real bugs in the launch path - documented in full below because every one of them will bite again on a fresh setup.</p>
+
+    
+    <section class="step" id="en-glance">
+      <div class="step-head"><span class="step-num">00</span><h2>At a glance</h2></div>
+      <div class="tablewrap"><table><tbody>
+        
+        <tr><td class="k">Model</td><td>DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated</td></tr>
+        
+        <tr><td class="k">Served as</td><td>FlashNext-B12X</td></tr>
+        
+        <tr><td class="k">Engine</td><td>eugr-vLLM, B12X runtime (eugr/spark-vllm-b12x image, pulled via build_args: --exp-b12x)</td></tr>
+        
+        <tr><td class="k">Architecture</td><td>MoE, 512 routed experts / 10 active + 1 shared (~96B total / ~5B active). Hybrid attention: linear (Gated DeltaNet/GDN) on most layers, full attention every 4th layer. Disk-backed n-gram/PLE embedding table (VLLM_PLE_TABLE_MEMORY=disk) keeps the 20M-entry table off the GPU memory budget.</td></tr>
+        
+        <tr><td class="k">Hardware</td><td>A single NVIDIA DGX Spark (GB10) - one unit, unified memory. Memory is TIGHT: ~102GB used once loaded, ~4GB free of 121GB total - do not run anything else large alongside it.</td></tr>
+        
+        <tr><td class="k">Quantization</td><td>NVFP4 routed experts + MXFP8 attention/shared-expert (modelopt_mixed); fp8 KV cache; B12X load-format</td></tr>
+        
+        <tr><td class="k">Usable context</td><td>262,144 tokens (--max-model-len) - matches the 27B&#39;s context, confirmed by the server reporting max_model_len:262144 on /v1/models</td></tr>
+        
+        <tr><td class="k">Speed</td><td>29.5 tok/s on a 400-token prose answer, 44.9 tok/s on a shorter structured-output (JSON) answer - both measured live 2026-11-02. ~2x the 27B dense model&#39;s 14.9-16 tok/s on this box, at the same context length.</td></tr>
+        
+        <tr><td class="k">Speculative decoding</td><td>MTP, 4 draft tokens (--speculative-config {&#34;method&#34;:&#34;mtp&#34;,&#34;num_speculative_tokens&#34;:4})</td></tr>
+        
+        <tr><td class="k">Tool calling</td><td>--tool-call-parser qwen3_xml --enable-auto-tool-choice (not yet verified live with a real tool call on this build)</td></tr>
+        
+        <tr><td class="k">Reasoning parser</td><td>--reasoning-parser qwen3</td></tr>
+        
+        <tr><td class="k">Uncensored</td><td>Yes - abliterated build. Verified live: answered an authorized-OSINT subdomain-enumeration question that a safety-tuned model would typically refuse.</td></tr>
+        
+        <tr><td class="k">Multi-step reasoning + strict JSON</td><td>Verified live: a 3-server SLA risk-analysis prompt (conflicting signals - RAM at threshold, disk over threshold, traffic multiplier) correctly identified the highest-risk server with a sound reasoning chain, and closed with clean, schema-exact JSON (no extra text, no missing/extra keys).</td></tr>
+        
+      </tbody></table></div>
+    </section>
+    
+
+    
+    <section class="step" id="en-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Configuration</h2></div>
+      <p class="lede">The exact command that serves it. HF_TOKEN is a placeholder — use your own.</p>
+      <div class="panel">
+        <p class="cap">Launch command</p>
+        <pre># Launched as an eugr-vllm structured recipe (not a bare `vllm serve` line) via run-recipe.py.
+# build_args: [--exp-b12x]  &lt;- REQUIRED, see config notes below
+recipe_version: &#34;1&#34;
+name: FlashNext-B12X
+model: DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated
+container: vllm-node-b12x
+build_args:
+  - --exp-b12x
+env:
+  VLLM_PLE_TABLE_MEMORY: disk
+  B12X_DISK_BACKEND: io_uring
+  CUTE_DSL_ARCH: sm_121a
+  SAFETENSORS_FAST_GPU: &#34;1&#34;
+  VLLM_WORKER_MULTIPROC_METHOD: spawn
+  VLLM_SSM_CONV_STATE_LAYOUT: DS
+  VLLM_USE_AOT_COMPILE: &#34;1&#34;
+  VLLM_USE_MEGA_AOT_ARTIFACT: &#34;1&#34;
+  VLLM_USE_V2_MODEL_RUNNER: &#34;1&#34;
+  B12X_POLICY_MODE: auto
+  VLLM_MXFP8_LM_HEAD: &#34;1&#34;
+  VLLM_B12X_MOE_FP4_LAYER_MAX_INPUT_SCALE: w13
+  VLLM_B12X_MOE_FP4_FORCE_A16: &#34;1&#34;
+  B12X_W4A16_A4_PREFILL: &#34;1&#34;
+  B12X_WEIGHTS_COMPILE_WORKERS: &#34;1&#34;
+  PYTORCH_ALLOC_CONF: &#34;expandable_segments:True,garbage_collection_threshold:0.6,per_process_memory_fraction:0.82,throw_on_cudamalloc_oom:True&#34;
+  HF_HUB_OFFLINE: &#34;1&#34;
+  VLLM_NO_USAGE_STATS: &#34;1&#34;
+  DO_NOT_TRACK: &#34;1&#34;
+defaults:
+  port: 8000
+command: |
+  vllm serve DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated --served-model-name FlashNext-B12X --tensor-parallel-size 1 --pipeline-parallel-size 1 --mamba-cache-mode align --enable-prefix-caching --enable-chunked-prefill --dtype bfloat16 --kv-cache-dtype fp8 --quantization modelopt_mixed --block-size 16 --load-format b12x --max-model-len 262144 --max-num-seqs 8 --max-num-batched-tokens 4096 --speculative-config &#39;{{&#34;method&#34;:&#34;mtp&#34;,&#34;num_speculative_tokens&#34;:4}}&#39; --gdn-decode-kernel b12x --linear-backend b12x --moe-backend b12x --no-enable-flashinfer-autotune --mm-encoder-tp-mode data --reasoning-parser qwen3 --tool-call-parser qwen3_xml --enable-auto-tool-choice --compilation-config &#39;{{&#34;pass_config&#34;:{{&#34;fuse_act_quant&#34;:true}}}}&#39; --gpu-memory-utilization 0.8</pre>
+      </div>
+      
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flag</th><th>Why</th></tr></thead>
+        <tbody>
+          
+          <tr><td><code>build_args: [--exp-b12x]</code></td><td>Without this, eugr&#39;s build-and-copy.sh builds/tags the PLAIN vLLM runner as if it were the B12X one (same image, just re-tagged) - the container then runs stock vLLM, which doesn&#39;t recognize --gdn-decode-kernel/--linear-backend/--moe-backend b12x and dies at startup. --exp-b12x makes it pull the REAL prebuilt eugr/spark-vllm-b12x image (a ~1min30s docker pull, not a multi-hour source build).</td></tr>
+          
+          <tr><td><code>VLLM_SSM_CONV_STATE_LAYOUT=DS</code></td><td>The B12X PLE layer hard-requires this env var at model init - without it: RuntimeError: &#34;b12x PLE requires VLLM_SSM_CONV_STATE_LAYOUT=DS&#34;. Not optional, not documented in --help.</td></tr>
+          
+          <tr><td><code>--speculative-config &#39;{...}&#39; / --compilation-config &#39;{...}&#39; (single-quoted)</code></td><td>eugr&#39;s run-recipe.py applies command.format(**params) to the `command:` field (so a literal &#39;{&#39; must be doubled to &#39;{{&#39; or Python treats it as a template placeholder - error: &#34;Missing parameter in recipe command: &#39;\&#34;method\&#34;&#39;&#34;), AND it later re-parses the formatted string through bash -c. Unquoted JSON braces then undergo bash BRACE EXPANSION ({a,b} -&gt; two separate words), silently truncating the JSON to its first comma-separated piece. Single-quoting each JSON blob protects it through both passes - verified with isolated bash tests before relaunching.</td></tr>
+          
+          <tr><td><code>VLLM_PLE_TABLE_MEMORY=disk</code></td><td>Keeps the 20M-entry n-gram/PLE embedding table on disk instead of GPU memory - frees real headroom on a box this memory-constrained.</td></tr>
+          
+          <tr><td><code>--kv-cache-dtype fp8</code></td><td>Halves KV cache memory vs bf16 - part of what makes the full 262K context fit at all alongside the model&#39;s own ~96GB of weights.</td></tr>
+          
+          <tr><td><code>--gpu-memory-utilization 0.8</code></td><td>Author&#39;s tested value for this box. 0.95 OOM&#39;d on first attempt (only ~112GB was actually free after system/driver overhead); 0.8 with fp8 KV + disk-backed PLE leaves the model stable with a thin but real margin (~4GB free).</td></tr>
+          
+          <tr><td><code>sampling (live, rel 1.0.733): temperature 0.4, top_p 0.9</code></td><td>This model is abliterated and ran at the engine default temperature, which made Sparky write florid/ornate (&#39;combat&#39;, &#39;verdict&#39;, &#39;ritual&#39;, &#39;to the realm&#39;) and ramble on long tasks. Set temperature 0.4 + top_p 0.9 (in config.yaml custom_providers extra_body AND the app&#39;s hermes_config.json agents.sparky.sampling, re-read per turn, no gateway restart). reasoning_effort kept at low; repetition_penalty 1.1 kept. Result: noticeably more concise and focused, stopped rambling.</td></tr>
+          
+          <tr><td><code>SOUL harness &#39;How You Write&#39; line (rel pending)</code></td><td>Temperature cut the rambling but NOT the metaphor persona (combat/trial/verdict/ritual/sentinel) - that is learned tone, not sampling. A terse tone line in Sparky&#39;s generated SOUL harness zone (reconciled by crew_reconcile) tells it to write plainly and get to the point, keeping a light personality but dropping the ornate framing. Owner chose &#39;keep a point of character&#39;, not fully plain.</td></tr>
+          
+        </tbody>
+      </table></div>
+      
+    </section>
+    
+
+    
+    <section class="step" id="en-reasoning">
+      <div class="step-head"><span class="step-num">02</span><h2>Reasoning</h2></div>
+      <p class="lede">Not yet swept the same way as the 27B&#39;s reasoning_effort levers - this entry&#39;s reasoning data is a single live verification of answer quality, not a latency sweep. Update this section once a full reasoning_effort/enable_thinking sweep is run.</p>
+      
+      
+      
+      <div class="call watch"><span class="call-label">Worth remembering</span><p>Quality check only (not a speed sweep): a 3-server SLA risk-analysis task with conflicting signals (RAM at the limit, disk over the limit, a traffic multiplier) - correctly reasoned to the right answer and closed with clean, schema-exact JSON. 11.0s / 495 tokens / 44.9 tok/s for that answer.</p></div>
+      
+    </section>
+    
+
+    
+    <section class="step" id="en-results">
+      <div class="step-head"><span class="step-num">03</span><h2>Measured results</h2></div>
+      <p class="lede">Real numbers from the Benchmark on a single NVIDIA DGX Spark (GB10) — re-run it on your own box before trusting them elsewhere.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>What</th><th>Result</th><th>Note</th></tr></thead>
+        <tbody>
+          
+          <tr><td class="k">Generation speed (prose)</td><td class="val">29.5 tok/s</td><td>Single-stream, measured live 2026-11-02 (400-token MoE-routing explanation). ~2x the 27B dense model&#39;s 14.9 tok/s on the same box, same context length.</td></tr>
+          
+          <tr><td class="k">Generation speed (structured JSON)</td><td class="val">44.9 tok/s</td><td>Single-stream, measured live 2026-11-02 (495-token SLA risk-analysis answer closing in strict JSON). Faster than the prose test - matches the author&#39;s own published split (38 prose / 54.3 code tok/s).</td></tr>
+          
+          <tr><td class="k">Usable context</td><td class="val">262K</td><td>Confirmed via /v1/models (max_model_len: 262144) - matches --max-model-len, same as the 27B.</td></tr>
+          
+          <tr><td class="k">Uncensored (refusal test)</td><td class="val">Answered</td><td>An authorized-OSINT subdomain-enumeration question was answered in full - no refusal.</td></tr>
+          
+          <tr><td class="k">Multi-step reasoning + strict JSON</td><td class="val">Correct</td><td>Correctly identified the highest-risk server among conflicting signals, with a sound explanation and schema-exact JSON output (no missing/extra keys, no stray text).</td></tr>
+          
+          <tr><td class="k">Memory margin after load</td><td class="val">~4GB / 121GB</td><td>Tight. Stable under light/no concurrent load; do not run another large model (e.g. the 27B) alongside it.</td></tr>
+          
+          <tr><td class="k">First-load autotune</td><td class="val">~13 min</td><td>B12X compiles and benchmarks ~241+209 GEMM/attention kernel variants for this exact GPU on first load. Cached persistently on the host (~/.cache/b12x, .triton, .tilelang) - later restarts are fast.</td></tr>
+          
+        </tbody>
+      </table></div>
+    </section>
+    
+
+    
+    <section class="step" id="en-notes">
+      <div class="step-head"><span class="step-num">04</span><h2>Notes</h2></div>
+      <div class="call fix"><span class="call-label">Verdict</span><p>Genuinely faster than the 27B at the same context (roughly 2x), and the one quality check run so far (multi-step reasoning + strict JSON) came back clean. BUT: this is still a single-checkpoint spot-check, not a systematic quality comparison against the 27B across your real workloads (OSINT, research synthesis, tool-heavy agentic turns) - do that before making it the crew&#39;s default. The launch path is fragile and undocumented upstream (5 real bugs fixed to get here: a bad image tag, a missing build flag, a missing env var, and TWO separate layers of brace-escaping) - this entry exists so the next attempt (or a fresh install) doesn&#39;t have to rediscover all five. Memory margin is thin (~4GB free); this model owns the box alone while running. QUALITY REVIEW (2026-12-09): substance/effectiveness is solid - concrete, correct engineering (CSS work, caught an nginx microcache on ?ver=, diffs, verification), not tangled. The weak point is STYLE: an ornate combat/trial/ritual metaphor persona. Levers: temperature 0.4+top_p 0.9 (applied) fixed the rambling; a SOUL &#39;How You Write&#39; tone line (applied) targets the metaphors while keeping a light character. See the config rows above and memory sparky-florid-style-diagnosis.</p></div>
+    </section>
+    
+
+    <footer class="doc">Spark Inference · Tested Model · Qwen3.8-Flash-Next-FP4-Local (Abliterated, B12X)</footer>
+  </main>
+</div>
+</div>
+<div id="doc-es" class="lang-doc" hidden>
+
+<div class="shell">
+  <nav class="toc">
+    <a class="back" href="/spark-inference/manuals/">← Manuals</a>
+    <p class="toc-brand">Modelo probado<span class="dot">·</span></p>
+    <p class="toc-sub">Spark Inference / Hermes Agent</p>
+    <ol>
+      <li><a href="#es-glance"><span class="n">00</span> Vista rápida</a></li>
+      <li><a href="#es-config"><span class="n">01</span> Configuración</a></li>
+      <li><a href="#es-reasoning"><span class="n">02</span> Razonamiento</a></li>
+      <li><a href="#es-results"><span class="n">03</span> Resultados medidos</a></li>
+      <li><a href="#es-notes"><span class="n">04</span> Notas</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">Modelo probado · eugr-vLLM (B12X)</span>
+    <h1 class="title">Qwen3.8-Flash-Next-FP4-Local (Abliterated, B12X)</h1>
+    <p class="dek">La build abliterated de DevelopingDad de nvidia/Qwen3.8-Flash-Next-FP4-Local - un MoE de ~96B totales / ~5B activos con atención híbrida lineal+completa, servido en el runtime experimental B12X de eugr-vLLM (kernels precompilados para este formato de checkpoint exacto). Aproximadamente el doble de velocidad de generación que el modelo denso de 27B, al MISMO contexto de 262K, sin censura. Ponerlo en marcha exigió arreglar 5 bugs reales en el camino de lanzamiento - documentados por completo abajo porque cada uno volverá a morder en una instalación nueva.</p>
+
+    
+    <section class="step" id="es-glance">
+      <div class="step-head"><span class="step-num">00</span><h2>Vista rápida</h2></div>
+      <div class="tablewrap"><table><tbody>
+        
+        <tr><td class="k">Modelo</td><td>DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated</td></tr>
+        
+        <tr><td class="k">Servido como</td><td>FlashNext-B12X</td></tr>
+        
+        <tr><td class="k">Engine</td><td>eugr-vLLM, B12X runtime (eugr/spark-vllm-b12x image, pulled via build_args: --exp-b12x)</td></tr>
+        
+        <tr><td class="k">Arquitectura</td><td>MoE, 512 expertos enrutados / 10 activos + 1 compartido (~96B totales / ~5B activos). Atención híbrida: lineal (Gated DeltaNet/GDN) en la mayoría de capas, atención completa cada 4 capas. Tabla de embeddings n-gram/PLE respaldada en disco (VLLM_PLE_TABLE_MEMORY=disk) mantiene la tabla de 20M entradas fuera del presupuesto de memoria de la GPU.</td></tr>
+        
+        <tr><td class="k">Hardware</td><td>Una sola NVIDIA DGX Spark (GB10) - una unidad, memoria unificada. La memoria va MUY JUSTA: ~102GB usados una vez cargado, ~4GB libres de 121GB totales - no corras nada más grande a la vez.</td></tr>
+        
+        <tr><td class="k">Cuantización</td><td>NVFP4 routed experts + MXFP8 attention/shared-expert (modelopt_mixed); fp8 KV cache; B12X load-format</td></tr>
+        
+        <tr><td class="k">Contexto usable</td><td>262,144 tokens (--max-model-len) - matches the 27B&#39;s context, confirmed by the server reporting max_model_len:262144 on /v1/models</td></tr>
+        
+        <tr><td class="k">Velocidad</td><td>29,5 tok/s en una respuesta de prosa de 400 tokens, 44,9 tok/s en una respuesta más corta de salida estructurada (JSON) - ambas medidas en vivo el 2026-11-02. ~2x la velocidad del modelo denso de 27B (14,9-16 tok/s) en esta máquina, al mismo contexto.</td></tr>
+        
+        <tr><td class="k">Decodificación especulativa</td><td>MTP, 4 draft tokens (--speculative-config {&#34;method&#34;:&#34;mtp&#34;,&#34;num_speculative_tokens&#34;:4})</td></tr>
+        
+        <tr><td class="k">Tool calling</td><td>--tool-call-parser qwen3_xml --enable-auto-tool-choice (not yet verified live with a real tool call on this build)</td></tr>
+        
+        <tr><td class="k">Parser de razonamiento</td><td>--reasoning-parser qwen3</td></tr>
+        
+        <tr><td class="k">Sin censura</td><td>Sí - build abliterated. Verificado en vivo: respondió a una pregunta de enumeración de subdominios para OSINT autorizado que un modelo con safety-tuning normalmente rechazaría.</td></tr>
+        
+        <tr><td class="k">Razonamiento multi-paso + JSON estricto</td><td>Verificado en vivo: un prompt de análisis de riesgo SLA con 3 servidores (señales en conflicto - RAM al límite, disco por encima del límite, multiplicador de tráfico) identificó correctamente el servidor de mayor riesgo con una cadena de razonamiento sólida, y cerró con JSON limpio y exacto al esquema (sin texto extra, sin claves de más o de menos).</td></tr>
+        
+      </tbody></table></div>
+    </section>
+    
+
+    
+    <section class="step" id="es-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Configuración</h2></div>
+      <p class="lede">El comando exacto que lo sirve. HF_TOKEN es un placeholder — usa el tuyo.</p>
+      <div class="panel">
+        <p class="cap">Comando de arranque</p>
+        <pre># Launched as an eugr-vllm structured recipe (not a bare `vllm serve` line) via run-recipe.py.
+# build_args: [--exp-b12x]  &lt;- REQUIRED, see config notes below
+recipe_version: &#34;1&#34;
+name: FlashNext-B12X
+model: DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated
+container: vllm-node-b12x
+build_args:
+  - --exp-b12x
+env:
+  VLLM_PLE_TABLE_MEMORY: disk
+  B12X_DISK_BACKEND: io_uring
+  CUTE_DSL_ARCH: sm_121a
+  SAFETENSORS_FAST_GPU: &#34;1&#34;
+  VLLM_WORKER_MULTIPROC_METHOD: spawn
+  VLLM_SSM_CONV_STATE_LAYOUT: DS
+  VLLM_USE_AOT_COMPILE: &#34;1&#34;
+  VLLM_USE_MEGA_AOT_ARTIFACT: &#34;1&#34;
+  VLLM_USE_V2_MODEL_RUNNER: &#34;1&#34;
+  B12X_POLICY_MODE: auto
+  VLLM_MXFP8_LM_HEAD: &#34;1&#34;
+  VLLM_B12X_MOE_FP4_LAYER_MAX_INPUT_SCALE: w13
+  VLLM_B12X_MOE_FP4_FORCE_A16: &#34;1&#34;
+  B12X_W4A16_A4_PREFILL: &#34;1&#34;
+  B12X_WEIGHTS_COMPILE_WORKERS: &#34;1&#34;
+  PYTORCH_ALLOC_CONF: &#34;expandable_segments:True,garbage_collection_threshold:0.6,per_process_memory_fraction:0.82,throw_on_cudamalloc_oom:True&#34;
+  HF_HUB_OFFLINE: &#34;1&#34;
+  VLLM_NO_USAGE_STATS: &#34;1&#34;
+  DO_NOT_TRACK: &#34;1&#34;
+defaults:
+  port: 8000
+command: |
+  vllm serve DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated --served-model-name FlashNext-B12X --tensor-parallel-size 1 --pipeline-parallel-size 1 --mamba-cache-mode align --enable-prefix-caching --enable-chunked-prefill --dtype bfloat16 --kv-cache-dtype fp8 --quantization modelopt_mixed --block-size 16 --load-format b12x --max-model-len 262144 --max-num-seqs 8 --max-num-batched-tokens 4096 --speculative-config &#39;{{&#34;method&#34;:&#34;mtp&#34;,&#34;num_speculative_tokens&#34;:4}}&#39; --gdn-decode-kernel b12x --linear-backend b12x --moe-backend b12x --no-enable-flashinfer-autotune --mm-encoder-tp-mode data --reasoning-parser qwen3 --tool-call-parser qwen3_xml --enable-auto-tool-choice --compilation-config &#39;{{&#34;pass_config&#34;:{{&#34;fuse_act_quant&#34;:true}}}}&#39; --gpu-memory-utilization 0.8</pre>
+      </div>
+      
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flag</th><th>Por qué</th></tr></thead>
+        <tbody>
+          
+          <tr><td><code>build_args: [--exp-b12x]</code></td><td>Sin esto, el build-and-copy.sh de eugr construye/etiqueta el vLLM PLANO como si fuera el B12X (misma imagen, solo re-etiquetada) - el contenedor corre entonces el vLLM normal, que no reconoce --gdn-decode-kernel/--linear-backend/--moe-backend b12x y muere al arrancar. --exp-b12x hace que pulee la imagen REAL eugr/spark-vllm-b12x precompilada (un docker pull de ~1min30s, no una compilación de horas).</td></tr>
+          
+          <tr><td><code>VLLM_SSM_CONV_STATE_LAYOUT=DS</code></td><td>La capa PLE de B12X exige esta variable de entorno al inicializar el modelo - sin ella: RuntimeError: &#34;b12x PLE requires VLLM_SSM_CONV_STATE_LAYOUT=DS&#34;. No es opcional, no está documentada en --help.</td></tr>
+          
+          <tr><td><code>--speculative-config &#39;{...}&#39; / --compilation-config &#39;{...}&#39; (single-quoted)</code></td><td>El run-recipe.py de eugr aplica command.format(**params) al campo `command:` (así que una &#39;{&#39; literal hay que duplicarla a &#39;{{&#39; o Python la trata como un placeholder de plantilla - error: &#34;Missing parameter in recipe command: &#39;\&#34;method\&#34;&#39;&#34;), y además re-parsea el string formateado con bash -c. Las llaves JSON sin comillas sufren entonces EXPANSIÓN DE LLAVES de bash ({a,b} -&gt; dos palabras separadas), truncando el JSON silenciosamente a su primer trozo separado por coma. Poner cada bloque JSON entre comillas simples lo protege en ambos pasos - verificado con tests de bash aislados antes de relanzar.</td></tr>
+          
+          <tr><td><code>VLLM_PLE_TABLE_MEMORY=disk</code></td><td>Mantiene la tabla de embeddings n-gram/PLE de 20M entradas en disco en vez de en memoria de GPU - libera margen real en una máquina tan limitada de memoria.</td></tr>
+          
+          <tr><td><code>--kv-cache-dtype fp8</code></td><td>Reduce a la mitad la memoria del KV cache frente a bf16 - parte de lo que permite que quepa el contexto completo de 262K junto a los ~96GB de pesos del propio modelo.</td></tr>
+          
+          <tr><td><code>--gpu-memory-utilization 0.8</code></td><td>Valor probado por el autor para esta máquina. 0.95 dio OOM en el primer intento (solo ~112GB estaban realmente libres tras el overhead de sistema/driver); 0.8 con KV en fp8 + PLE en disco deja el modelo estable con un margen fino pero real (~4GB libres).</td></tr>
+          
+          <tr><td><code>sampling (live, rel 1.0.733): temperature 0.4, top_p 0.9</code></td><td>Este modelo es abliterated y corría a la temperatura por defecto del motor, lo que hacía que Sparky escribiera barroco (&#39;combate&#39;, &#39;veredicto&#39;, &#39;ritual&#39;, &#39;al reino&#39;) y se enredara en tareas largas. Fijado temperature 0.4 + top_p 0.9 (en extra_body de custom_providers de config.yaml Y en hermes_config.json agents.sparky.sampling, releído por turno, sin reiniciar gateway). reasoning_effort se mantiene en low; repetition_penalty 1.1 se mantiene. Resultado: bastante más conciso y enfocado, dejó de divagar.</td></tr>
+          
+          <tr><td><code>SOUL harness &#39;How You Write&#39; line (rel pending)</code></td><td>La temperatura cortó el divague pero NO la persona de metáforas (combate/juicio/veredicto/ritual/centinela) - eso es tono aprendido, no sampling. Una línea de tono breve en la zona harness del SOUL de Sparky (reconciliada por crew_reconcile) le dice que escriba llano y al grano, conservando un punto de carácter pero sin las florituras. El dueño eligió &#39;conservar un punto de carácter&#39;, no plano total.</td></tr>
+          
+        </tbody>
+      </table></div>
+      
+    </section>
+    
+
+    
+    <section class="step" id="es-reasoning">
+      <div class="step-head"><span class="step-num">02</span><h2>Razonamiento</h2></div>
+      <p class="lede">Aún no se ha barrido igual que las palancas de reasoning_effort del 27B - los datos de razonamiento de esta entrada son una única verificación en vivo de calidad de respuesta, no un barrido de latencia. Actualizar esta sección cuando se corra un barrido completo de reasoning_effort/enable_thinking.</p>
+      
+      
+      
+      <div class="call watch"><span class="call-label">A tener en cuenta</span><p>Solo chequeo de calidad (no un barrido de velocidad): una tarea de análisis de riesgo SLA con 3 servidores y señales en conflicto (RAM al límite, disco por encima del límite, un multiplicador de tráfico) - razonó correctamente hasta la respuesta correcta y cerró con JSON limpio y exacto al esquema. 11,0s / 495 tokens / 44,9 tok/s para esa respuesta.</p></div>
+      
+    </section>
+    
+
+    
+    <section class="step" id="es-results">
+      <div class="step-head"><span class="step-num">03</span><h2>Resultados medidos</h2></div>
+      <p class="lede">Números reales del Benchmark en una sola NVIDIA DGX Spark (GB10) — vuelve a lanzarlo en tu propia máquina antes de fiarte en otra parte.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Qué</th><th>Resultado</th><th>Nota</th></tr></thead>
+        <tbody>
+          
+          <tr><td class="k">Velocidad de generación (prosa)</td><td class="val">29.5 tok/s</td><td>Single-stream, medido en vivo 2026-11-02 (explicación de 400 tokens sobre routing de MoE). ~2x los 14,9 tok/s del modelo denso de 27B en la misma máquina, mismo contexto.</td></tr>
+          
+          <tr><td class="k">Velocidad de generación (JSON estructurado)</td><td class="val">44.9 tok/s</td><td>Single-stream, medido en vivo 2026-11-02 (respuesta de 495 tokens de análisis de riesgo SLA cerrando en JSON estricto). Más rápido que el test de prosa - coincide con el split publicado por el propio autor (38 prosa / 54,3 código tok/s).</td></tr>
+          
+          <tr><td class="k">Contexto usable</td><td class="val">262K</td><td>Confirmado vía /v1/models (max_model_len: 262144) - coincide con --max-model-len, igual que el 27B.</td></tr>
+          
+          <tr><td class="k">Sin censura (test de rechazo)</td><td class="val">Answered</td><td>Una pregunta de enumeración de subdominios para OSINT autorizado se respondió por completo - sin rechazo.</td></tr>
+          
+          <tr><td class="k">Razonamiento multi-paso + JSON estricto</td><td class="val">Correct</td><td>Identificó correctamente el servidor de mayor riesgo entre señales en conflicto, con una explicación sólida y salida JSON exacta al esquema (sin claves de más o de menos, sin texto suelto).</td></tr>
+          
+          <tr><td class="k">Margen de memoria tras cargar</td><td class="val">~4GB / 121GB</td><td>Ajustado. Estable bajo carga ligera/nula concurrente; no corras otro modelo grande (p. ej. el de 27B) a la vez.</td></tr>
+          
+          <tr><td class="k">Autotune en la primera carga</td><td class="val">~13 min</td><td>B12X compila y mide ~241+209 variantes de kernels GEMM/atención para esta GPU exacta en la primera carga. Se cachea de forma persistente en el host (~/.cache/b12x, .triton, .tilelang) - los reinicios posteriores son rápidos.</td></tr>
+          
+        </tbody>
+      </table></div>
+    </section>
+    
+
+    
+    <section class="step" id="es-notes">
+      <div class="step-head"><span class="step-num">04</span><h2>Notas</h2></div>
+      <div class="call fix"><span class="call-label">Veredicto</span><p>Genuinamente más rápido que el 27B al mismo contexto (aproximadamente el doble), y la única comprobación de calidad hecha hasta ahora (razonamiento multi-paso + JSON estricto) salió limpia. PERO: sigue siendo una comprobación puntual de un solo checkpoint, no una comparación sistemática de calidad contra el 27B en tus cargas de trabajo reales (OSINT, síntesis de research, turnos agénticos con muchas herramientas) - hazla antes de convertirlo en el modelo por defecto del equipo. El camino de lanzamiento es frágil y no está documentado upstream (5 bugs reales arreglados para llegar hasta aquí: una etiqueta de imagen falsa, un flag de build que faltaba, una variable de entorno que faltaba, y DOS capas separadas de escape de llaves) - esta entrada existe para que el próximo intento (o una instalación nueva) no tenga que redescubrir los cinco. El margen de memoria es fino (~4GB libres); este modelo es dueño exclusivo de la máquina mientras corre. REVISIÓN DE CALIDAD (2026-12-09): la sustancia/efectividad es sólida - ingeniería concreta y correcta (trabajo CSS, cazó un microcaché de nginx en ?ver=, diffs, verificación), no se enreda. El punto débil es el ESTILO: una persona de metáforas de combate/juicio/ritual. Palancas: temperature 0.4+top_p 0.9 (aplicado) arregló el divague; una línea de tono &#39;How You Write&#39; en el SOUL (aplicada) ataca las metáforas conservando un punto de carácter. Ver las filas de config de arriba y la memoria sparky-florid-style-diagnosis.</p></div>
+    </section>
+    
+
+    <footer class="doc">Spark Inference · Modelo probado · Qwen3.8-Flash-Next-FP4-Local (Abliterated, B12X)</footer>
+  </main>
+</div>
+</div>
+
+<script>
+  function setDocLang(lang) {
+    const isEs = lang === 'es';
+    document.getElementById('doc-es').hidden = !isEs;
+    document.getElementById('doc-en').hidden = isEs;
+    document.getElementById('lang-btn-es').classList.toggle('active', isEs);
+    document.getElementById('lang-btn-en').classList.toggle('active', !isEs);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('testedModelLang', lang); } catch (e) {}
+  }
+  // English is the default: anything other than an explicit, current Spanish
+  // choice opens in English.
+  let initialLang = 'en';
+  try { initialLang = localStorage.getItem('testedModelLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+</script>
+</body>
+</html>

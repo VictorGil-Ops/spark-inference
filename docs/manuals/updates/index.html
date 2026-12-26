@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Updates &amp; releases — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+ --doc-eef0f1:#eef0f1;--doc-ffffff:#fff;--doc-e4e7e8:#e4e7e8;--doc-1b1f22:#1b1f22;--doc-5b6368:#5b6368;--doc-d4d8da:#d4d8da;--doc-256f6a:#256f6a;--doc-e2eeed:#e2eeed;--doc-3f7a52:#3f7a52;--doc-e5f0e7:#e5f0e7;--doc-a15b1f:#a15b1f;--doc-f5e9dc:#f5e9dc;--doc-a13d34:#a13d34;--doc-f5e3e0:#f5e3e0;--doc-14171a:#14171a;--doc-1b2024:#1b2024;--doc-232a2e:#232a2e;--doc-e7eaea:#e7eaea;--doc-97a3a6:#97a3a6;--doc-2b3236:#2b3236;--doc-5fc2b9:#5fc2b9;--doc-1d3634:#1d3634;--doc-78c294:#78c294;--doc-1c3322:#1c3322;--doc-e0a05a:#e0a05a;--doc-3a2c19:#3a2c19;--doc-e2837a:#e2837a;--doc-3a201d:#3a201d; 
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-system-updates {  caret-color: transparent;  }
+.mpart-system-updates { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-system-updates { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-system-updates { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-system-updates * {  box-sizing: border-box;  }
+.mpart-system-updates, .mpart-system-updates {  margin: 0; background: var(--bg);  }
+.mpart-system-updates { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-system-updates .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-system-updates code, .mpart-system-updates .mono, .mpart-system-updates kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-system-updates h1, .mpart-system-updates h2, .mpart-system-updates h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-system-updates a {  color: var(--primary);  }
+.mpart-system-updates a:focus-visible, .mpart-system-updates button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-system-updates .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-system-updates .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-system-updates .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-system-updates .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-system-updates .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-system-updates .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-system-updates .toc-brand .dot {  color: var(--primary);  }
+.mpart-system-updates .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-system-updates .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-system-updates .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-system-updates .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-system-updates .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-system-updates main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-system-updates .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-system-updates h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-system-updates .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-system-updates section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-system-updates section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-system-updates .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-system-updates .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-system-updates h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-system-updates h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-system-updates p {  margin: 0 0 16px 0;  }
+.mpart-system-updates ul, .mpart-system-updates ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-system-updates li {  margin-bottom: 6px;  }
+.mpart-system-updates .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-system-updates .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-system-updates .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-system-updates .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-system-updates code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-system-updates .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-system-updates .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-system-updates .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-system-updates .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-system-updates .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-system-updates .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-system-updates table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-system-updates th, .mpart-system-updates td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-system-updates th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-system-updates td code {  font-size: 0.85em;  }
+.mpart-system-updates .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-system-updates .call.fix {  background: var(--ok-soft);  }
+.mpart-system-updates .call.watch {  background: var(--warn-soft);  }
+.mpart-system-updates .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-system-updates .call.fix .call-label {  color: var(--ok);  }
+.mpart-system-updates .call.watch .call-label {  color: var(--warn);  }
+.mpart-system-updates .call p:last-child {  margin-bottom: 0;  }
+.mpart-system-updates .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-system-updates .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-system-updates .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-system-updates .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-system-updates .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-system-updates footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-system-updates [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-system-updates .shell {  grid-template-columns: 1fr;  }
+.mpart-system-updates .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-system-updates * {  transition: none !important;  } }
+
+.mpart-updating {  caret-color: transparent;  }
+.mpart-updating { --bg:var(--doc-eef0f1);--surface:var(--doc-ffffff);--surface-2:var(--doc-e4e7e8);--ink:var(--doc-1b1f22);--muted:var(--doc-5b6368);--line:var(--doc-d4d8da);--accent:var(--doc-256f6a);--accent-soft:var(--doc-e2eeed);--ok:var(--doc-3f7a52);--ok-soft:var(--doc-e5f0e7);--warn:var(--doc-a15b1f);--warn-soft:var(--doc-f5e9dc);--crit:var(--doc-a13d34);--crit-soft:var(--doc-f5e3e0);--focus:var(--doc-256f6a); }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .mpart-updating { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); } }
+:root[data-theme="dark"] .mpart-updating { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); }
+.mpart-updating * { box-sizing:border-box }
+.mpart-updating, .mpart-updating { margin:0;background:var(--bg) }
+.mpart-updating { color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased }
+.mpart-updating .label { font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted);font-size:var(--text-sm) }
+.mpart-updating code, .mpart-updating .mono, .mpart-updating kbd { font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums }
+.mpart-updating h1, .mpart-updating h2, .mpart-updating h3 { font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-wrap:balance;color:var(--ink);line-height:1.12 }
+.mpart-updating a { color:var(--primary) }
+.mpart-updating a:focus-visible, .mpart-updating button:focus-visible { outline:2px solid var(--focus);outline-offset:2px }
+.mpart-updating .langbar { position:fixed;top:14px;right:18px;z-index:40;display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12) }
+.mpart-updating .langbar button { font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;font-size:var(--text-sm);border:none;background:transparent;color:var(--muted);padding:6px 14px;border-radius:100px;cursor:pointer }
+.mpart-updating .langbar button.active { background:var(--primary);color:var(--surface) }
+.mpart-updating .shell { display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto }
+.mpart-updating .toc { position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:40px 22px 40px 32px;border-right:1px solid var(--line) }
+.mpart-updating .toc-brand { font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:var(--text-xl);margin:0 0 2px }
+.mpart-updating .toc-brand .dot { color:var(--primary) }
+.mpart-updating .toc-sub { margin:0 0 26px;font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em }
+.mpart-updating .toc ol { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px }
+.mpart-updating .toc li a { display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:var(--text-lg);padding:7px 8px;border-radius:5px }
+.mpart-updating .toc li a:hover { background:var(--surface-2);color:var(--ink) }
+.mpart-updating .toc li a .n { font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);color:var(--primary);min-width:1.4em }
+.mpart-updating main { padding:56px clamp(24px,5vw,72px) 100px;min-width:0 }
+.mpart-updating .eyebrow { display:inline-block;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:var(--text-xs);font-weight:600;color:var(--primary);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:16px }
+.mpart-updating h1.title { font-size:clamp(2.1rem,4vw,2.9rem);margin:0 0 10px }
+.mpart-updating .dek { max-width:62ch;color:var(--muted);font-size:var(--text-xl);margin:0 0 44px }
+.mpart-updating section.step { max-width:68ch;padding-top:46px;border-top:1px solid var(--line);margin-top:46px;scroll-margin-top:24px }
+.mpart-updating section.step:first-of-type { border-top:none;margin-top:0;padding-top:0 }
+.mpart-updating .step-head { display:flex;align-items:baseline;gap:14px;margin-bottom:6px }
+.mpart-updating .step-num { font-family:'JetBrains Mono',monospace;font-size:var(--text-lg);color:var(--primary);font-weight:500 }
+.mpart-updating h2 { font-size:1.65rem;margin:0 }
+.mpart-updating h3 { font-size:var(--text-2xl);margin:30px 0 10px;font-weight:600 }
+.mpart-updating p { margin:0 0 16px }
+.mpart-updating ul, .mpart-updating ol.plain { margin:0 0 16px;padding-left:1.35em }
+.mpart-updating li { margin-bottom:6px }
+.mpart-updating .lede { color:var(--muted);font-size:var(--text-lg);margin-bottom:22px }
+.mpart-updating code.inline { background:var(--surface-2);padding:.1em .4em;border-radius:4px;font-size:.88em }
+.mpart-updating .pill { display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);font-weight:500;padding:2px 9px 3px;border-radius:100px;white-space:nowrap }
+.mpart-updating .pill.ok { background:var(--ok-soft);color:var(--ok) }
+.mpart-updating .pill.warn { background:var(--warn-soft);color:var(--warn) }
+.mpart-updating .pill.mute { background:var(--surface-2);color:var(--muted) }
+.mpart-updating .tablewrap { overflow-x:auto;margin:18px 0 }
+.mpart-updating table { border-collapse:collapse;width:100%;font-size:var(--text-lg) }
+.mpart-updating th, .mpart-updating td { text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top }
+.mpart-updating th { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:var(--text-xs);letter-spacing:.06em;color:var(--muted);font-weight:600 }
+.mpart-updating td code { font-size:.85em }
+.mpart-updating .call { border-radius:6px;padding:14px 16px;margin:18px 0;font-size:var(--text-lg) }
+.mpart-updating .call.fix { background:var(--ok-soft) }
+.mpart-updating .call.watch { background:var(--warn-soft) }
+.mpart-updating .call .call-label { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:var(--text-xs);font-weight:700;display:block;margin-bottom:5px }
+.mpart-updating .call.fix .call-label { color:var(--ok) }
+.mpart-updating .call.watch .call-label { color:var(--warn) }
+.mpart-updating .call p:last-child { margin-bottom:0 }
+.mpart-updating footer.doc { max-width:68ch;margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif }
+.mpart-updating [hidden] { display:none!important }
+@media(max-width:860px) { .mpart-updating .shell { grid-template-columns:1fr }
+.mpart-updating .toc { position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:24px } }
+@media(prefers-reduced-motion:reduce) { .mpart-updating * { transition:none!important } }
+
+.mpart-releases {  caret-color: transparent;  }
+.mpart-releases { 
+    --bg:var(--doc-eef0f1); --surface:var(--doc-ffffff); --surface-2:var(--doc-e4e7e8); --ink:var(--doc-1b1f22); --muted:var(--doc-5b6368);
+    --line:var(--doc-d4d8da); --accent:var(--doc-256f6a); --accent-soft:var(--doc-e2eeed); --ok:var(--doc-3f7a52); --ok-soft:var(--doc-e5f0e7);
+    --warn:var(--doc-a15b1f); --warn-soft:var(--doc-f5e9dc); --crit:var(--doc-a13d34); --crit-soft:var(--doc-f5e3e0);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-releases { 
+    --bg:var(--doc-14171a); --surface:var(--doc-1b2024); --surface-2:var(--doc-232a2e); --ink:var(--doc-e7eaea); --muted:var(--doc-97a3a6);
+    --line:var(--doc-2b3236); --accent:var(--doc-5fc2b9); --accent-soft:var(--doc-1d3634); --ok:var(--doc-78c294); --ok-soft:var(--doc-1c3322);
+    --warn:var(--doc-e0a05a); --warn-soft:var(--doc-3a2c19); --crit:var(--doc-e2837a); --crit-soft:var(--doc-3a201d);  } }
+:root[data-theme="dark"] .mpart-releases { 
+    --bg:var(--doc-14171a); --surface:var(--doc-1b2024); --surface-2:var(--doc-232a2e); --ink:var(--doc-e7eaea); --muted:var(--doc-97a3a6);
+    --line:var(--doc-2b3236); --accent:var(--doc-5fc2b9); --accent-soft:var(--doc-1d3634); --ok:var(--doc-78c294); --ok-soft:var(--doc-1c3322);
+    --warn:var(--doc-e0a05a); --warn-soft:var(--doc-3a2c19); --crit:var(--doc-e2837a); --crit-soft:var(--doc-3a201d);  }
+.mpart-releases * {  box-sizing: border-box;  }
+.mpart-releases {  margin:0; background:var(--bg); color:var(--ink); font-family:"Source Serif 4",Georgia,serif; line-height:1.6;  }
+.mpart-releases .langbar {  position:fixed; top:14px; right:18px; z-index:40; display:flex; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:4px; box-shadow:0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-releases .langbar button {  font-family:"Barlow Condensed",sans-serif; font-weight:600; letter-spacing:.04em; font-size:.82rem; border:none; background:transparent; color:var(--muted); padding:6px 14px; border-radius:100px; cursor:pointer;  }
+.mpart-releases .langbar button.active {  background:var(--primary); color:var(--surface);  }
+.mpart-releases .shell {  display:grid; grid-template-columns:230px minmax(0,1fr); gap:36px; max-width:1060px; margin:0 auto; padding:40px 24px 80px;  }
+.mpart-releases .toc {  position:sticky; top:24px; align-self:start; font-family:"Barlow Condensed",sans-serif;  }
+.mpart-releases .toc-brand {  font-size:1.15rem; font-weight:700; color:var(--primary); margin:0; letter-spacing:.02em;  }
+.mpart-releases .toc-brand .dot {  opacity:.5; margin:0 4px;  }
+.mpart-releases .toc-sub {  font-size:.78rem; color:var(--muted); margin:2px 0 14px; text-transform:uppercase; letter-spacing:.12em;  }
+.mpart-releases .toc ol {  list-style:none; margin:0; padding:0;  }
+.mpart-releases .toc li a {  display:flex; gap:8px; padding:5px 0; color:var(--muted); text-decoration:none;  }
+.mpart-releases .toc li a:hover {  color:var(--primary);  }
+.mpart-releases .toc .n {  color:var(--primary); font-variant-numeric:tabular-nums; font-weight:600;  }
+.mpart-releases .eyebrow {  font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:.8rem; color:var(--primary); font-weight:600;  }
+.mpart-releases .title {  font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; margin:.1em 0 .1em; line-height:1.05;  }
+.mpart-releases .dek {  font-size:1.08rem; color:var(--muted); margin:0 0 26px; max-width:60ch;  }
+.mpart-releases .step {  border-top:1px solid var(--line); padding-top:22px; margin-top:26px;  }
+.mpart-releases .step-head {  display:flex; align-items:baseline; gap:12px;  }
+.mpart-releases .step-num {  font-family:"Barlow Condensed",sans-serif; font-variant-numeric:tabular-nums; font-size:1.05rem; font-weight:700; color:var(--primary);  }
+.mpart-releases .step h2 {  font-family:"Barlow Condensed",sans-serif; font-size:1.6rem; font-weight:600; margin:0 0 8px;  }
+.mpart-releases .lede {  font-size:1.03rem;  }
+.mpart-releases p {  margin:.5em 0;  }
+.mpart-releases code.inline, .mpart-releases code {  font-family:"JetBrains Mono",monospace; font-size:.86em; background:var(--surface-2); padding:1px 5px; border-radius:4px;  }
+.mpart-releases pre {  background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; font-family:"JetBrains Mono",monospace; font-size:.84rem; line-height:1.55;  }
+.mpart-releases ul, .mpart-releases ol.steps {  padding-left:20px;  }
+.mpart-releases li {  margin:.28em 0;  }
+.mpart-releases .tablewrap {  overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:12px 0;  }
+.mpart-releases table {  width:100%; border-collapse:collapse; font-family:"Barlow Condensed",sans-serif; font-size:.98rem;  }
+.mpart-releases th, .mpart-releases td {  text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;  }
+.mpart-releases th {  background:var(--surface-2); font-weight:600;  }
+.mpart-releases tr:last-child td {  border-bottom:none;  }
+.mpart-releases .callout {  border-left:4px solid var(--primary); background:var(--accent-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0;  }
+.mpart-releases .callout.warn {  border-color:var(--warn); background:var(--warn-soft);  }
+.mpart-releases .callout.crit {  border-color:var(--crit); background:var(--crit-soft);  }
+.mpart-releases .callout.ok {  border-color:var(--ok); background:var(--ok-soft);  }
+.mpart-releases .callout strong {  font-family:"Barlow Condensed",sans-serif; letter-spacing:.02em;  }
+@media (max-width:820px) { .mpart-releases .shell {  grid-template-columns:1fr;  }
+.mpart-releases .toc {  position:static;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">🔄 Updates &amp; releases</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#system-updates">1. System updates</a>
+        <ol>
+          
+          <li><a href="#system-updates-en-what">What it covers</a></li>
+          
+          <li><a href="#system-updates-en-card">Reading the card</a></li>
+          
+          <li><a href="#system-updates-en-gate">The reboot gate</a></li>
+          
+          <li><a href="#system-updates-en-apply">Apply &amp; what happens</a></li>
+          
+          <li><a href="#system-updates-en-kernel">Kernel &amp; cleanup</a></li>
+          
+          <li><a href="#system-updates-en-wrong">When something goes wrong</a></li>
+          
+          <li><a href="#system-updates-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#updating">2. Updating this app</a>
+        <ol>
+          
+          <li><a href="#updating-en-how">Getting a new version</a></li>
+          
+          <li><a href="#updating-en-auto">What happens on its own</a></li>
+          
+          <li><a href="#updating-en-before">Before a big update</a></li>
+          
+          <li><a href="#updating-en-back">Going back</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#releases">3. Releases &amp; governance</a>
+        <ol>
+          
+          <li><a href="#releases-en-model">The model</a></li>
+          
+          <li><a href="#releases-en-who">Who can do what</a></li>
+          
+          <li><a href="#releases-en-barriers">The barriers</a></li>
+          
+          <li><a href="#releases-en-panel">Repos &amp; crew changes (visibility)</a></li>
+          
+          <li><a href="#signals">The three signals, decoded</a></li>
+          
+          <li><a href="#releases-en-release">Review &amp; release (the promotion gate)</a></li>
+          
+          <li><a href="#releases-en-tests">The test gate</a></li>
+          
+          <li><a href="#releases-en-deploy">Who deploys</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="is-current">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Updates &amp; releases</h1>
+    <p class="ch-dek">Keeping the box, Hermes and this app up to date.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#system-updates">1. System updates</a></li><li><a href="#updating">2. Updating this app</a></li><li><a href="#releases">3. Releases &amp; governance</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="system-updates">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>System Updates (GB10)</h2>
+      
+      <p>How the box keeps its OS, GPU driver, kernel and firmware current — the documented DGX Spark update path, run from the app over passwordless sudo, ending in a guarded reboot.</p>
+    </div>
+    <div class="mpart-system-updates">
+      <section class="step" id="system-updates-en-what">
+      <div class="step-head"><span class="step-num">00</span><h2>What it covers</h2></div>
+      <p class="lede">NVIDIA documents the manual DGX Spark update as <code class="inline">apt update &amp;&amp; apt dist-upgrade</code> + <code class="inline">fwupdmgr refresh &amp;&amp; fwupdmgr upgrade</code> + reboot. The box has passwordless sudo, so the app runs exactly that path headlessly — the DGX Dashboard is NVIDIA's recommended UI, not a requirement.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Layer</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ubuntu packages</strong></td><td>apt — the same set the DGX Dashboard's "Available Updates" reflects.</td></tr>
+            <tr><td><strong>GPU driver / CUDA</strong></td><td>apt (driver + CUDA packages), picked up by dist-upgrade.</td></tr>
+            <tr><td><strong>Kernel</strong></td><td>apt — <code class="inline">dist-upgrade</code> (not plain <code class="inline">upgrade</code>) is the mode that installs new kernels; the reboot makes one active.</td></tr>
+            <tr><td><strong>Platform firmware</strong></td><td><code class="inline">fwupdmgr</code> — not NVIDIA Sync (that's a laptop connection utility, not the update mechanism here).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You find it at <strong>admin → System → NVIDIA &amp; System Updates</strong>.</p>
+    </section>
+
+    <section class="step" id="system-updates-en-card">
+      <div class="step-head"><span class="step-num">01</span><h2>Reading the card</h2></div>
+      <ul>
+        <li><strong>Driver / CUDA</strong> — the live versions on the box.</li>
+        <li><strong>Pending counts</strong> — GPU/CUDA packages and total system packages. These read apt's <em>already-cached</em> list; the card deliberately does <strong>not</strong> run <code class="inline">apt update</code> (that mutates state), so it shows what the last real <code class="inline">apt update</code> on the box knows. A fresh <code class="inline">apt update</code> can surface more.</li>
+        <li><strong>⏳ Update in progress</strong> — shown with a spinner while a run is active; the card auto-refreshes (every ~15 s) and survives the reboot, then flips to the date.</li>
+        <li><strong>✓ Last update</strong> — the date of the last run (from the update log); ⚠️ if a run didn't finish.</li>
+        <li><strong>Apply updates &amp; reboot</strong> — disabled while a run is in progress.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="system-updates-en-gate">
+      <div class="step-head"><span class="step-num">02</span><h2>The reboot gate</h2></div>
+      <p class="lede">Applying updates <strong>ends in a reboot</strong>, which kills the running model. The one hard rule: the box must come back <em>with a model</em>.</p>
+      <div class="call watch">
+        <span class="call-label">Refused unless auto-launch is armed</span>
+        <p>"Apply" is blocked (409) unless every running model is <strong>auto-launch-armed</strong> — so the reboot can bring it back. If it's blocked, turn ON auto-launch in <strong>System → Brain</strong> for the running model, then retry. If nothing is running, a reboot kills nothing and the gate is satisfied.</p>
+      </div>
+      <p>This is the same auto-launch covered in the <a href="/spark-inference/manuals/models#engines">Engines &amp; Recipes</a> runbook (§05) — one app-level switch that mirrors the running model.</p>
+    </section>
+
+    <section class="step" id="system-updates-en-apply">
+      <div class="step-head"><span class="step-num">03</span><h2>Apply &amp; what happens</h2></div>
+      <p class="lede">You confirm once; the rest runs unattended in a detached unit that survives the app and SSH going down.</p>
+      <ol class="plain">
+        <li><code class="inline">apt-get update</code> then <strong>dist-upgrade</strong> — all pending OS/driver/kernel packages.</li>
+        <li><strong>autoremove old kernels</strong> — purges superseded kernels so <code class="inline">/boot</code> doesn't accumulate (keeps the running + newest).</li>
+        <li><strong>firmware</strong> — <code class="inline">fwupdmgr refresh</code> + <code class="inline">update</code>.</li>
+        <li><strong>reboot</strong> — the model auto-recovers via auto-launch; the app and chat drop for a minute or two.</li>
+      </ol>
+      <p>Progress is logged to <code class="inline">/var/log/spark-gb10-update.log</code> (readable with sudo after the reboot). The card shows the in-progress spinner throughout and flips to the new "Last update" date once the box is back.</p>
+    </section>
+
+    <section class="step" id="system-updates-en-kernel">
+      <div class="step-head"><span class="step-num">04</span><h2>Kernel &amp; cleanup</h2></div>
+      <p class="lede">Yes, the kernel is covered — and old kernels get cleaned.</p>
+      <p>Because the apply step uses <code class="inline">dist-upgrade</code>, new kernel packages (<code class="inline">linux-image-*</code>, the NVIDIA kernel metapackages) are installed, and the reboot activates the newest. The <code class="inline">autoremove --purge</code> that follows removes superseded kernels, keeping the one in use plus a fallback — standard Ubuntu policy, so you always have a known-good kernel to boot if a new one misbehaves.</p>
+      <div class="call fix">
+        <span class="call-label">Not purged</span>
+        <p>Cleanup keeps the running kernel and the most recent as a fallback; it won't strip you down to one. That's intentional.</p>
+      </div>
+    </section>
+
+    <section class="step" id="system-updates-en-wrong">
+      <div class="step-head"><span class="step-num">05</span><h2>When something goes wrong</h2></div>
+      <h3>"Blocked — arm auto-launch"</h3>
+      <p>The gate (§02). Arm auto-launch for the running model in System → Brain, or stop the model first, then retry.</p>
+      <h3>"Passwordless sudo is not available"</h3>
+      <p>The headless path needs passwordless sudo on the box. If it's missing, apply manually over SSH with the documented commands (§00).</p>
+      <h3>It rebooted but something's off</h3>
+      <p>Read <code class="inline">/var/log/spark-gb10-update.log</code> (sudo) — it records each phase and ends with "all updates applied … rebooting" on success. Check the running model came back (System → Brain); large models take a couple of minutes to load after boot.</p>
+      <h3>Firmware shows nothing</h3>
+      <p>Normal when the box is current — <code class="inline">fwupdmgr</code> reports devices already on the latest firmware. Firmware here comes through fwupd, not NVIDIA Sync.</p>
+    </section>
+
+    <section class="step" id="system-updates-en-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Where? — admin → System → NVIDIA &amp; System Updates.</li>
+        <li>Counts look stale? — the card reads cached apt; it never runs <code class="inline">apt update</code> itself.</li>
+        <li>"Apply" blocked? — arm auto-launch (System → Brain) for the running model.</li>
+        <li>It covers the kernel? — yes (dist-upgrade), and it purges old kernels.</li>
+        <li>Did it finish? — the card shows ✓ Last update + date; the log confirms "all updates applied".</li>
+        <li>Model gone after reboot? — give it a minute to load; auto-launch brings it back.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · System Updates — a living procedure: update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="updating">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Updating this app</h2>
+      
+      <p>How a new version of Spark Inference gets onto the box, what changes on its own, and how to go back.</p>
+    </div>
+    <div class="mpart-updating">
+      <section class="step" id="updating-en-how">
+      <div class="step-head"><span class="step-num">00</span><h2>Getting a new version</h2></div>
+      <p class="lede">Administration → Maintenance → Updates.</p>
+      <ol><li><strong>Check Updates</strong> compares the box with the app's repository (the app also checks on its own when it starts).</li><li><strong>Pull Latest</strong> downloads the new version and restarts the app. The page reconnects by itself after a few seconds.</li><li>The version number at the bottom of the menu changes.</li></ol><p>From a terminal on the box, the same thing:</p><pre>cd &lt;app folder&gt;
+git pull
+systemctl --user restart spark-inference</pre>
+    </section>
+
+    <section class="step" id="updating-en-auto">
+      <div class="step-head"><span class="step-num">01</span><h2>What happens on its own</h2></div>
+      <p class="lede">There is nothing to run by hand after an update.</p>
+      <ul><li>New Python dependencies are installed when the service starts.</li><li>New tables and columns are added to the app's database at boot. Changes only add; nothing is dropped.</li><li>One-off data fixes run at boot and are safe to repeat (for example, hiding tokens already stored in launch commands).</li><li>Sparky's identity and the crew's settings are re-checked and repaired if something drifted.</li></ul>
+    </section>
+
+    <section class="step" id="updating-en-before">
+      <div class="step-head"><span class="step-num">02</span><h2>Before a big update</h2></div>
+      <p class="lede">Thirty seconds that make going back easy.</p>
+      <ul><li>System → Backups → <strong>Back up now</strong>, and wait for it to finish.</li><li>Note the current version (bottom of the menu).</li><li>Do not update while Sparky is in the middle of a long task: the restart cuts the app, not the crew, but the chat reconnects mid-turn.</li></ul>
+    </section>
+
+    <section class="step" id="updating-en-back">
+      <div class="step-head"><span class="step-num">03</span><h2>Going back</h2></div>
+      <p class="lede">Two ways, from lightest to fullest.</p>
+      <p><strong>Code only.</strong> Database changes only add, so an older version runs on the newer database:</p><pre>cd &lt;app folder&gt;
+git log --oneline | grep Release   # find the previous release
+git checkout &lt;commit&gt;
+systemctl --user restart spark-inference</pre><p><strong>Everything.</strong> Administration → Backups → <strong>Restore all</strong> with the backup taken before the update. It keeps a safety copy of the current state first.</p><div class="call watch"><span class="call-label">Other updates</span><p>The box's own system updates and Hermes updates are separate: see <em>System updates</em> in this chapter.</p></div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="releases">
+      
+      <span class="ch-part-n">Part 3</span>
+      <h2>Governance &amp; Releases</h2>
+      
+      <p>How the crew's self-improvement work reaches production safely: the crew stages, the operator promotes. Nothing hits production without your click.</p>
+    </div>
+    <div class="mpart-releases">
+      <section class="step" id="releases-en-model">
+      <div class="step-head"><span class="step-num">00</span><h2>The model</h2></div>
+      <p class="lede">One rule underneath everything:</p>
+      <ul>
+        <li><strong>master = what runs (production).</strong> It only moves when the operator promotes it.</li>
+        <li><strong>development = the staging barrier.</strong> The crew lands all its work here. Code sitting on development does <em>not</em> run until it is promoted.</li>
+      </ul>
+      <div class="callout"><strong>In one line.</strong> The crew proposes and prepares; the operator promotes and publishes — the same way Claude never pushes or deploys without being asked.</div>
+    </section>
+
+    <section class="step" id="releases-en-who">
+      <div class="step-head"><span class="step-num">01</span><h2>Who can do what</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Actor</th><th>May</th><th>May NOT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Crew</strong> (Sparky &amp; workers)</td><td>implement an approved self-improvement card in its worktree; merge to <code>development</code>; push <code>development</code>.</td><td>push/merge <code>master</code>; bump VERSION; deploy/release/restart the app.</td></tr>
+          <tr><td><strong>Operator</strong> (you)</td><td>approve cards; promote <code>development</code>→<code>master</code> + deploy via the button; everything.</td><td>—</td></tr>
+          <tr><td><strong>Claude</strong> (assistant)</td><td>deploy when you ask explicitly (hybrid mode, for fast iteration).</td><td>deploy/push on its own without asking.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="releases-en-barriers">
+      <div class="step-head"><span class="step-num">02</span><h2>The barriers</h2></div>
+      <ul>
+        <li><strong>pre-push hook</strong> in the crew checkout (<code>.git/hooks/pre-push</code>) hard-rejects any push to <code>master</code>. It is re-asserted by the app at startup, so a re-clone/reinstall can't quietly drop it.</li>
+        <li><strong>SOUL rule</strong>: the crew is told, every turn, that an approved card lands on <code>development</code> only — never master, VERSION, deploy or restart.</li>
+      </ul>
+      <div class="callout warn"><strong>Why not GitHub branch protection?</strong> The crew and the owner push with the <em>same</em> GitHub identity, so GitHub can't tell them apart. The barrier has to be local — hence the hook.</div>
+    </section>
+
+    <section class="step" id="releases-en-panel">
+      <div class="step-head"><span class="step-num">03</span><h2>Repos &amp; crew changes (visibility)</h2></div>
+      <p class="lede">System → Control Center → <strong>🔀 Repos &amp; crew changes</strong>. Read-only. So nothing lands without you seeing it, it shows:</p>
+      <ul>
+        <li>What branch the app runs from, its commit and version.</li>
+        <li><strong>Staged</strong>: commits on development not yet promoted to master.</li>
+        <li><strong>Merged-but-not-live</strong>: code on disk newer than the running process (needs a restart).</li>
+        <li>Each branch's <strong>unpushed ↑ / unpulled ↓</strong> vs origin (↓ = the crew pushed it but it isn't live here).</li>
+        <li><strong>Orphan</strong> card branches not merged to master.</li>
+        <li>The latest crew commits on development.</li>
+      </ul>
+      <p>The same three signals (needs-restart / staged / orphan) also appear in the 🔔 bell and clear themselves when resolved.</p>
+    </section>
+
+    <section class="step" id="signals">
+      <div class="step-head"><span class="step-num">3b</span><h2>The three signals, decoded</h2></div>
+      <p class="lede">These are the cards you see in the 🔔 bell / operator inbox. Each has a <strong>?</strong> that opens this page. None is an error — they are visibility, and all three clear themselves once resolved.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Card</th><th>What it means</th><th>Normal?</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>🔁 <strong>Deployed code is behind the repo</strong></td>
+            <td>There are commits on disk newer than the running process — typically the crew pushed to <code>development</code> after the last restart, so the fix is merged but <em>not live yet</em>.</td>
+            <td>Yes, after crew work.</td>
+            <td>Make it live: <strong>🚀 Review &amp; release</strong> (which restarts), or ask Claude to deploy. It clears on the next restart.</td>
+          </tr>
+          <tr>
+            <td>🟠 <strong>N commit(s) staged on development</strong></td>
+            <td><code>development</code> is N commits ahead of <code>master</code>. Crew work is merged to staging but not yet in production. The count grows as the crew lands cards; it is <em>not</em> a backlog you are behind on.</td>
+            <td>Yes — this is the barrier working.</td>
+            <td>Promote when you want: <strong>🚀 Review &amp; release</strong> (admin only). The whole batch goes to <code>master</code> at once. Nothing else is needed.</td>
+          </tr>
+          <tr>
+            <td>🌿 <strong>Orphan branch · …</strong></td>
+            <td>A crew feature/worktree branch (<code>spark-inference/t_…</code>) whose commits aren't in <code>master</code> and that still lingers. Usually its content was already merged to <code>development</code> via a card and only the branch ref is left behind.</td>
+            <td>Usually — housekeeping, not a loss.</td>
+            <td>From <strong>Repos</strong>: already merged → delete the branch; genuinely unmerged work you want → merge it first, then delete. Deleting a merged branch loses nothing.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>Rule of thumb.</strong> 🟠 staged = expected, promote at your pace. 🔁 behind = one restart away from live. 🌿 orphan = safe to delete once its work is on <code>development</code>.</div>
+    </section>
+
+    <section class="step" id="releases-en-release">
+      <div class="step-head"><span class="step-num">04</span><h2>Review &amp; release (the promotion gate)</h2></div>
+      <p class="lede">Same page, <strong>🚀 Review &amp; release</strong>. This is the one path to production, and only you (admin) can use it.</p>
+      <ol class="steps">
+        <li>It lists the commits on <code>development</code> not yet in <code>master</code>, and the next version.</li>
+        <li>You click <strong>Publicar → master + deploy</strong> and confirm.</li>
+        <li>It runs, in order: <code>pull development</code> → <strong>tests</strong> → bump VERSION → <code>push development</code> → promote <code>master</code> → compile smoke → restart.</li>
+        <li>The connection drops for a few seconds (the restart). Wait ~15s and refresh — the version should be the new one and the panel back to “nothing pending”.</li>
+      </ol>
+      <div class="callout ok"><strong>Safe by construction.</strong> It aborts — without touching master — if the pull, the tests, or the compile check fail. A half-promotion is reported loudly, never silent.</div>
+    </section>
+
+    <section class="step" id="releases-en-tests">
+      <div class="step-head"><span class="step-num">05</span><h2>The test gate</h2></div>
+      <p class="lede">“Tests not done properly” can't reach production, two ways:</p>
+      <ul>
+        <li><strong>At review</strong> — the reviewer must confirm the card carries a real test and the touched tests pass; an untested code change is rejected.</li>
+        <li><strong>At release</strong> — the button re-runs the tests touching the change (the related set only, with the box's own pytest) and <strong>refuses to promote</strong> if any is red.</li>
+      </ul>
+      <p>Red tests on <code>development</code> are fine — it's the staging barrier. They just can't be promoted.</p>
+    </section>
+
+    <section class="step" id="releases-en-deploy">
+      <div class="step-head"><span class="step-num">06</span><h2>Who deploys</h2></div>
+      <p class="lede">The crew <strong>never</strong> deploys or restarts the control plane. Deploy to production happens only when the operator clicks <strong>Review &amp; release</strong> (the app restarts itself on your click), or when Claude does it because you asked. The crew's own watchdogs (anti-loop, recovery) act on the model runtime and recipes — never on the control-plane code.</p>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/backup">← Backup, restore &amp; clean install</a></span>
+      <span><a href="/spark-inference/manuals/health">Health, security &amp; troubleshooting →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">🔄 Actualizaciones y versiones</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#system-updates-es">1. Actualizaciones del sistema</a>
+        <ol>
+          
+          <li><a href="#system-updates-es-what">Qué cubre</a></li>
+          
+          <li><a href="#system-updates-es-card">Leer la tarjeta</a></li>
+          
+          <li><a href="#system-updates-es-gate">El gate del reinicio</a></li>
+          
+          <li><a href="#system-updates-es-apply">Aplicar y qué pasa</a></li>
+          
+          <li><a href="#system-updates-es-kernel">Kernel y limpieza</a></li>
+          
+          <li><a href="#system-updates-es-wrong">Cuando algo falla</a></li>
+          
+          <li><a href="#system-updates-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#updating-es">2. Actualizar esta app</a>
+        <ol>
+          
+          <li><a href="#updating-es-how">Instalar una versión nueva</a></li>
+          
+          <li><a href="#updating-es-auto">Lo que pasa solo</a></li>
+          
+          <li><a href="#updating-es-before">Antes de una actualización grande</a></li>
+          
+          <li><a href="#updating-es-back">Volver atrás</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#releases-es">3. Versiones y gobierno</a>
+        <ol>
+          
+          <li><a href="#releases-es-model">El modelo</a></li>
+          
+          <li><a href="#releases-es-who">Quién puede qué</a></li>
+          
+          <li><a href="#releases-es-barriers">Las barreras</a></li>
+          
+          <li><a href="#releases-es-panel">Repos y cambios del crew (visibilidad)</a></li>
+          
+          <li><a href="#releases-es-signals">Las tres señales, explicadas</a></li>
+          
+          <li><a href="#releases-es-release">Revisar y publicar (el gate de promoción)</a></li>
+          
+          <li><a href="#releases-es-tests">El gate de tests</a></li>
+          
+          <li><a href="#releases-es-deploy">Quién despliega</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="is-current">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Actualizaciones y versiones</h1>
+    <p class="ch-dek">Mantener al día la caja, Hermes y esta app.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#system-updates-es">1. Actualizaciones del sistema</a></li><li><a href="#updating-es">2. Actualizar esta app</a></li><li><a href="#releases-es">3. Versiones y gobierno</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="system-updates-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Actualizaciones de Sistema (GB10)</h2>
+      
+      <p>Cómo la caja mantiene al día su SO, driver de GPU, kernel y firmware — el camino de actualización documentado de la DGX Spark, ejecutado desde la app con sudo sin contraseña, terminando en un reinicio con gate.</p>
+    </div>
+    <div class="mpart-system-updates">
+      <section class="step" id="system-updates-es-what">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué cubre</h2></div>
+      <p class="lede">NVIDIA documenta la actualización manual de la DGX Spark como <code class="inline">apt update &amp;&amp; apt dist-upgrade</code> + <code class="inline">fwupdmgr refresh &amp;&amp; fwupdmgr upgrade</code> + reinicio. La caja tiene sudo sin contraseña, así que la app ejecuta exactamente ese camino en headless — el DGX Dashboard es la UI recomendada por NVIDIA, no un requisito.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Capa</th><th>Cómo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Paquetes de Ubuntu</strong></td><td>apt — el mismo conjunto que refleja "Available Updates" del DGX Dashboard.</td></tr>
+            <tr><td><strong>Driver de GPU / CUDA</strong></td><td>apt (paquetes de driver + CUDA), recogidos por dist-upgrade.</td></tr>
+            <tr><td><strong>Kernel</strong></td><td>apt — <code class="inline">dist-upgrade</code> (no <code class="inline">upgrade</code> a secas) es el modo que instala kernels nuevos; el reinicio activa uno.</td></tr>
+            <tr><td><strong>Firmware de plataforma</strong></td><td><code class="inline">fwupdmgr</code> — no NVIDIA Sync (eso es una utilidad de conexión de portátil, no el mecanismo de actualización aquí).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Lo encuentras en <strong>admin → System → NVIDIA &amp; System Updates</strong>.</p>
+    </section>
+
+    <section class="step" id="system-updates-es-card">
+      <div class="step-head"><span class="step-num">01</span><h2>Leer la tarjeta</h2></div>
+      <ul>
+        <li><strong>Driver / CUDA</strong> — las versiones vivas en la caja.</li>
+        <li><strong>Pendientes</strong> — paquetes de GPU/CUDA y total de paquetes de sistema. Leen la lista <em>ya cacheada</em> de apt; la tarjeta a propósito <strong>no</strong> ejecuta <code class="inline">apt update</code> (eso muta estado), así que muestra lo que sabe el último <code class="inline">apt update</code> real de la caja. Un <code class="inline">apt update</code> fresco puede sacar más.</li>
+        <li><strong>⏳ Update en curso</strong> — con spinner mientras hay una ejecución activa; la tarjeta se auto-refresca (cada ~15 s) y sobrevive al reinicio, luego pasa a la fecha.</li>
+        <li><strong>✓ Último update</strong> — la fecha de la última ejecución (del log); ⚠️ si una ejecución no terminó.</li>
+        <li><strong>Apply updates &amp; reboot</strong> — deshabilitado mientras hay una ejecución en curso.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="system-updates-es-gate">
+      <div class="step-head"><span class="step-num">02</span><h2>El gate del reinicio</h2></div>
+      <p class="lede">Aplicar actualizaciones <strong>termina en reinicio</strong>, que mata el modelo en marcha. La única regla dura: la caja debe volver <em>con un modelo</em>.</p>
+      <div class="call watch">
+        <span class="call-label">Se niega salvo que el auto-arranque esté armado</span>
+        <p>"Apply" se bloquea (409) salvo que todo modelo en marcha esté <strong>armado con auto-arranque</strong> — para que el reinicio pueda traerlo de vuelta. Si está bloqueado, pon ON el auto-arranque en <strong>System → Brain</strong> para el modelo en marcha y reintenta. Si no hay nada corriendo, un reinicio no mata nada y el gate se cumple.</p>
+      </div>
+      <p>Es el mismo auto-arranque del runbook de <a href="/spark-inference/manuals/models#engines">Motores y Recetas</a> (§05) — un interruptor a nivel de app que replica el modelo en marcha.</p>
+    </section>
+
+    <section class="step" id="system-updates-es-apply">
+      <div class="step-head"><span class="step-num">03</span><h2>Aplicar y qué pasa</h2></div>
+      <p class="lede">Confirmas una vez; el resto corre desatendido en una unidad separada que sobrevive a que caigan la app y el SSH.</p>
+      <ol class="plain">
+        <li><code class="inline">apt-get update</code> y luego <strong>dist-upgrade</strong> — todos los paquetes pendientes de SO/driver/kernel.</li>
+        <li><strong>autoremove de kernels viejos</strong> — purga los kernels superados para que <code class="inline">/boot</code> no se acumule (conserva el en uso + el más nuevo).</li>
+        <li><strong>firmware</strong> — <code class="inline">fwupdmgr refresh</code> + <code class="inline">update</code>.</li>
+        <li><strong>reinicio</strong> — el modelo se autorrecupera vía auto-arranque; la app y el chat caen un minuto o dos.</li>
+      </ol>
+      <p>El progreso se registra en <code class="inline">/var/log/spark-gb10-update.log</code> (legible con sudo tras el reinicio). La tarjeta muestra el spinner de "en curso" todo el rato y pasa a la nueva fecha de "Último update" cuando la caja vuelve.</p>
+    </section>
+
+    <section class="step" id="system-updates-es-kernel">
+      <div class="step-head"><span class="step-num">04</span><h2>Kernel y limpieza</h2></div>
+      <p class="lede">Sí, el kernel está cubierto — y los kernels viejos se limpian.</p>
+      <p>Como el paso de aplicar usa <code class="inline">dist-upgrade</code>, se instalan los paquetes de kernel nuevos (<code class="inline">linux-image-*</code>, los metapaquetes de kernel de NVIDIA), y el reinicio activa el más nuevo. El <code class="inline">autoremove --purge</code> que le sigue quita los kernels superados, conservando el en uso más un respaldo — política estándar de Ubuntu, así que siempre tienes un kernel bueno conocido por si uno nuevo se porta mal.</p>
+      <div class="call fix">
+        <span class="call-label">No se purga</span>
+        <p>La limpieza conserva el kernel en uso y el más reciente como respaldo; no te deja con uno solo. Es a propósito.</p>
+      </div>
+    </section>
+
+    <section class="step" id="system-updates-es-wrong">
+      <div class="step-head"><span class="step-num">05</span><h2>Cuando algo falla</h2></div>
+      <h3>"Blocked — arm auto-launch"</h3>
+      <p>El gate (§02). Arma el auto-arranque del modelo en marcha en System → Brain, o para el modelo primero, y reintenta.</p>
+      <h3>"Passwordless sudo is not available"</h3>
+      <p>El camino headless necesita sudo sin contraseña en la caja. Si falta, aplica a mano por SSH con los comandos documentados (§00).</p>
+      <h3>Reinició pero algo va raro</h3>
+      <p>Lee <code class="inline">/var/log/spark-gb10-update.log</code> (sudo) — registra cada fase y termina con "all updates applied … rebooting" si fue bien. Comprueba que el modelo en marcha volvió (System → Brain); los modelos grandes tardan un par de minutos en cargar tras el arranque.</p>
+      <h3>El firmware no muestra nada</h3>
+      <p>Normal cuando la caja está al día — <code class="inline">fwupdmgr</code> reporta dispositivos ya en el último firmware. Aquí el firmware entra por fwupd, no por NVIDIA Sync.</p>
+    </section>
+
+    <section class="step" id="system-updates-es-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿Dónde? — admin → System → NVIDIA &amp; System Updates.</li>
+        <li>¿Los números parecen viejos? — la tarjeta lee el apt cacheado; nunca ejecuta <code class="inline">apt update</code> por sí misma.</li>
+        <li>¿"Apply" bloqueado? — arma el auto-arranque (System → Brain) del modelo en marcha.</li>
+        <li>¿Cubre el kernel? — sí (dist-upgrade), y purga los kernels viejos.</li>
+        <li>¿Terminó? — la tarjeta muestra ✓ Último update + fecha; el log confirma "all updates applied".</li>
+        <li>¿Modelo caído tras el reinicio? — dale un minuto a cargar; el auto-arranque lo trae de vuelta.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Actualizaciones de Sistema — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="updating-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Actualizar esta app</h2>
+      
+      <p>Cómo llega una versión nueva de Spark Inference a la caja, qué cambia solo y cómo volver atrás.</p>
+    </div>
+    <div class="mpart-updating">
+      <section class="step" id="updating-es-how">
+      <div class="step-head"><span class="step-num">00</span><h2>Instalar una versión nueva</h2></div>
+      <p class="lede">Administration → Maintenance → Updates.</p>
+      <ol><li><strong>Check Updates</strong> compara la caja con el repositorio de la app (la app también lo mira sola al arrancar).</li><li><strong>Pull Latest</strong> descarga la versión nueva y reinicia la app. La página se reconecta sola en unos segundos.</li><li>Cambia el número de versión al pie del menú.</li></ol><p>Desde un terminal en la caja, lo mismo:</p><pre>cd &lt;carpeta de la app&gt;
+git pull
+systemctl --user restart spark-inference</pre>
+    </section>
+
+    <section class="step" id="updating-es-auto">
+      <div class="step-head"><span class="step-num">01</span><h2>Lo que pasa solo</h2></div>
+      <p class="lede">Después de actualizar no hay que ejecutar nada a mano.</p>
+      <ul><li>Las dependencias nuevas de Python se instalan al arrancar el servicio.</li><li>Las tablas y columnas nuevas se añaden a la base de datos de la app al arrancar. Los cambios solo añaden; no se borra nada.</li><li>Los arreglos de datos de una sola vez corren al arrancar y se pueden repetir sin problema (por ejemplo, ocultar tokens ya guardados en comandos de lanzamiento).</li><li>La identidad de Sparky y los ajustes del equipo se revisan y se reparan si algo se desvió.</li></ul>
+    </section>
+
+    <section class="step" id="updating-es-before">
+      <div class="step-head"><span class="step-num">02</span><h2>Antes de una actualización grande</h2></div>
+      <p class="lede">Treinta segundos que hacen fácil volver atrás.</p>
+      <ul><li>System → Backups → <strong>Back up now</strong>, y espera a que termine.</li><li>Apunta la versión actual (al pie del menú).</li><li>No actualices con Sparky a mitad de una tarea larga: el reinicio corta la app, no al equipo, pero el chat se reconecta a mitad de turno.</li></ul>
+    </section>
+
+    <section class="step" id="updating-es-back">
+      <div class="step-head"><span class="step-num">03</span><h2>Volver atrás</h2></div>
+      <p class="lede">Dos maneras, de la más ligera a la más completa.</p>
+      <p><strong>Solo el código.</strong> Los cambios de base de datos solo añaden, así que una versión anterior funciona con la base de datos nueva:</p><pre>cd &lt;carpeta de la app&gt;
+git log --oneline | grep Release   # busca la versión anterior
+git checkout &lt;commit&gt;
+systemctl --user restart spark-inference</pre><p><strong>Todo.</strong> Administration → Backups → <strong>Restore all</strong> con el backup hecho antes de actualizar. Guarda antes una copia de seguridad del estado actual.</p><div class="call watch"><span class="call-label">Otras actualizaciones</span><p>Las actualizaciones del sistema de la caja y las de Hermes son aparte: mira <em>Actualizaciones del sistema</em> en este capítulo.</p></div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="releases-es">
+      
+      <span class="ch-part-n">Parte 3</span>
+      <h2>Gobernanza y Releases</h2>
+      
+      <p>Cómo el trabajo de auto-mejora del crew llega a producción de forma segura: el crew prepara, tú promocionas. Nada llega a producción sin tu clic.</p>
+    </div>
+    <div class="mpart-releases">
+      <section class="step" id="releases-es-model">
+      <div class="step-head"><span class="step-num">00</span><h2>El modelo</h2></div>
+      <p class="lede">Una regla debajo de todo:</p>
+      <ul>
+        <li><strong>master = lo que corre (producción).</strong> Solo se mueve cuando tú lo promocionas.</li>
+        <li><strong>development = la barrera de staging.</strong> El crew aterriza aquí todo su trabajo. El código en development <em>no</em> corre hasta que se promociona.</li>
+      </ul>
+      <div class="callout"><strong>En una línea.</strong> El crew propone y prepara; el operador promociona y publica — igual que Claude nunca pushea ni despliega sin pedírtelo.</div>
+    </section>
+
+    <section class="step" id="releases-es-who">
+      <div class="step-head"><span class="step-num">01</span><h2>Quién puede qué</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Actor</th><th>Puede</th><th>NO puede</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Crew</strong> (Sparky y workers)</td><td>implementar una tarjeta aprobada en su worktree; mergear a <code>development</code>; pushear <code>development</code>.</td><td>pushear/mergear <code>master</code>; subir VERSION; desplegar/release/reiniciar la app.</td></tr>
+          <tr><td><strong>Operador</strong> (tú)</td><td>aprobar tarjetas; promocionar <code>development</code>→<code>master</code> + desplegar con el botón; todo.</td><td>—</td></tr>
+          <tr><td><strong>Claude</strong> (asistente)</td><td>desplegar cuando se lo pides explícitamente (modo híbrido, para iterar rápido).</td><td>desplegar/pushear por su cuenta sin pedir.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="releases-es-barriers">
+      <div class="step-head"><span class="step-num">02</span><h2>Las barreras</h2></div>
+      <ul>
+        <li><strong>hook pre-push</strong> en el checkout del crew (<code>.git/hooks/pre-push</code>) rechaza en duro cualquier push a <code>master</code>. La app lo re-asienta al arrancar, así que un re-clone/reinstall no lo borra.</li>
+        <li><strong>regla SOUL</strong>: al crew se le dice, en cada turno, que una tarjeta aprobada aterriza solo en <code>development</code> — nunca master, VERSION, deploy ni reinicio.</li>
+      </ul>
+      <div class="callout warn"><strong>¿Por qué no branch protection de GitHub?</strong> El crew y el dueño pushean con la <em>misma</em> identidad de GitHub, así que GitHub no los distingue. La barrera tiene que ser local — de ahí el hook.</div>
+    </section>
+
+    <section class="step" id="releases-es-panel">
+      <div class="step-head"><span class="step-num">03</span><h2>Repos y cambios del crew (visibilidad)</h2></div>
+      <p class="lede">System → Control Center → <strong>🔀 Repos &amp; crew changes</strong>. Solo lectura. Para que nada aterrice sin que lo veas, muestra:</p>
+      <ul>
+        <li>Desde qué rama corre la app, su commit y versión.</li>
+        <li><strong>Staged</strong>: commits en development aún sin promocionar a master.</li>
+        <li><strong>Merged-pero-no-vivo</strong>: código en disco más nuevo que el proceso en marcha (necesita reinicio).</li>
+        <li><strong>↑ sin pushear / ↓ sin traer</strong> vs origin de cada rama (↓ = el crew lo pusheó pero no está vivo aquí).</li>
+        <li>Ramas <strong>huérfanas</strong> de tarjetas sin mergear a master.</li>
+        <li>Los últimos commits del crew en development.</li>
+      </ul>
+      <p>Las tres señales (needs-restart / staged / huérfana) salen también en la 🔔 campanita y se limpian solas al resolverse.</p>
+    </section>
+
+    <section class="step" id="releases-es-signals">
+      <div class="step-head"><span class="step-num">3b</span><h2>Las tres señales, explicadas</h2></div>
+      <p class="lede">Son las tarjetas que ves en la 🔔 campanita / bandeja del operador. Cada una tiene un <strong>?</strong> que abre esta página. Ninguna es un error — son visibilidad, y las tres se limpian solas al resolverse.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Tarjeta</th><th>Qué significa</th><th>¿Normal?</th><th>Qué haces</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>🔁 <strong>Deployed code is behind the repo</strong></td>
+            <td>Hay commits en disco más nuevos que el proceso en marcha — normalmente el crew pusheó a <code>development</code> después del último reinicio, así que el cambio está mergeado pero <em>aún no vivo</em>.</td>
+            <td>Sí, tras trabajo del crew.</td>
+            <td>Hazlo vivo: <strong>🚀 Review &amp; release</strong> (que reinicia), o pídele a Claude que despliegue. Se limpia en el siguiente reinicio.</td>
+          </tr>
+          <tr>
+            <td>🟠 <strong>N commit(s) staged on development</strong></td>
+            <td><code>development</code> va N commits por delante de <code>master</code>. El trabajo del crew está en staging pero aún no en producción. El número crece según el crew aterriza tarjetas; <em>no</em> es un atraso que lleves.</td>
+            <td>Sí — es la barrera funcionando.</td>
+            <td>Promociona cuando quieras: <strong>🚀 Review &amp; release</strong> (solo admin). Todo el lote pasa a <code>master</code> de una vez. No hace falta nada más.</td>
+          </tr>
+          <tr>
+            <td>🌿 <strong>Orphan branch · …</strong></td>
+            <td>Una rama de feature/worktree del crew (<code>spark-inference/t_…</code>) con commits que no están en <code>master</code> y que sigue colgando. Normalmente su contenido ya se mergeó a <code>development</code> vía una tarjeta y solo queda la referencia de la rama.</td>
+            <td>Normalmente — limpieza, no una pérdida.</td>
+            <td>Desde <strong>Repos</strong>: ya mergeada → borra la rama; trabajo sin mergear que quieras → mergéalo primero y luego bórrala. Borrar una rama ya mergeada no pierde nada.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><strong>Regla rápida.</strong> 🟠 staged = esperado, promociona a tu ritmo. 🔁 behind = a un reinicio de estar vivo. 🌿 huérfana = segura de borrar cuando su trabajo está en <code>development</code>.</div>
+    </section>
+
+    <section class="step" id="releases-es-release">
+      <div class="step-head"><span class="step-num">04</span><h2>Revisar y publicar (el gate de promoción)</h2></div>
+      <p class="lede">Misma página, <strong>🚀 Review &amp; release</strong>. Es el único camino a producción, y solo tú (admin) puedes usarlo.</p>
+      <ol class="steps">
+        <li>Lista los commits de <code>development</code> que aún no están en <code>master</code>, y la próxima versión.</li>
+        <li>Pulsas <strong>Publicar → master + deploy</strong> y confirmas.</li>
+        <li>Ejecuta, en orden: <code>pull development</code> → <strong>tests</strong> → subir VERSION → <code>push development</code> → promocionar <code>master</code> → smoke de compilación → reinicio.</li>
+        <li>La conexión se cae unos segundos (el reinicio). Espera ~15s y refresca — la versión debería ser la nueva y el panel volver a “nada pendiente”.</li>
+      </ol>
+      <div class="callout ok"><strong>Seguro por construcción.</strong> Aborta — sin tocar master — si el pull, los tests o el chequeo de compilación fallan. Una promoción a medias se reporta en alto, nunca en silencio.</div>
+    </section>
+
+    <section class="step" id="releases-es-tests">
+      <div class="step-head"><span class="step-num">05</span><h2>El gate de tests</h2></div>
+      <p class="lede">“Tests mal hechos” no llega a producción, por dos vías:</p>
+      <ul>
+        <li><strong>En la revisión</strong> — el reviewer debe confirmar que la tarjeta trae un test de verdad y que los tests tocados pasan; un cambio de código sin test se rechaza.</li>
+        <li><strong>Al publicar</strong> — el botón re-ejecuta los tests que tocan el cambio (solo el conjunto relacionado, con el pytest de la caja) y <strong>se niega a promocionar</strong> si alguno está en rojo.</li>
+      </ul>
+      <p>Tests en rojo en <code>development</code> está bien — es la barrera de staging. Simplemente no se pueden promocionar.</p>
+    </section>
+
+    <section class="step" id="releases-es-deploy">
+      <div class="step-head"><span class="step-num">06</span><h2>Quién despliega</h2></div>
+      <p class="lede">El crew <strong>nunca</strong> despliega ni reinicia el control-plane. El despliegue a producción ocurre solo cuando el operador pulsa <strong>Revisar y publicar</strong> (la app se reinicia sola con tu clic), o cuando Claude lo hace porque se lo pediste. Los watchdogs del crew (anti-loop, recovery) actúan sobre el runtime del modelo y las recetas — nunca sobre el código del control-plane.</p>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/backup">← Backup, restauración e instalación limpia</a></span>
+      <span><a href="/spark-inference/manuals/health">Salud, seguridad y problemas →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

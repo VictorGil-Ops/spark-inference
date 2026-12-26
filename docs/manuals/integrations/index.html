@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrations &amp; alerts — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-integrations {  caret-color: transparent;  }
+.mpart-integrations { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-integrations { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-integrations { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-integrations * {  box-sizing: border-box;  }
+.mpart-integrations, .mpart-integrations {  margin: 0; background: var(--bg);  }
+.mpart-integrations { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-integrations .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-integrations code, .mpart-integrations .mono, .mpart-integrations kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-integrations h1, .mpart-integrations h2, .mpart-integrations h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-integrations a {  color: var(--primary);  }
+.mpart-integrations a:focus-visible, .mpart-integrations button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-integrations .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-integrations .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-integrations .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-integrations .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-integrations .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-integrations .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-integrations .toc-brand .dot {  color: var(--primary);  }
+.mpart-integrations .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-integrations .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-integrations .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-integrations .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-integrations .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-integrations main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-integrations .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-integrations h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-integrations .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-integrations section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-integrations section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-integrations .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-integrations .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-integrations h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-integrations h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-integrations p {  margin: 0 0 16px 0;  }
+.mpart-integrations ul, .mpart-integrations ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-integrations li {  margin-bottom: 6px;  }
+.mpart-integrations .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-integrations .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-integrations .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-integrations .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-integrations code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-integrations .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-integrations .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-integrations .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-integrations .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-integrations .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-integrations .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-integrations table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-integrations th, .mpart-integrations td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-integrations th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-integrations td code {  font-size: 0.85em;  }
+.mpart-integrations .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-integrations .call.fix {  background: var(--ok-soft);  }
+.mpart-integrations .call.watch {  background: var(--warn-soft);  }
+.mpart-integrations .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-integrations .call.fix .call-label {  color: var(--ok);  }
+.mpart-integrations .call.watch .call-label {  color: var(--warn);  }
+.mpart-integrations .call p:last-child {  margin-bottom: 0;  }
+.mpart-integrations .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-integrations .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-integrations .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-integrations .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-integrations .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-integrations footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-integrations [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-integrations .shell {  grid-template-columns: 1fr;  }
+.mpart-integrations .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-integrations * {  transition: none !important;  } }
+
+.mpart-telegram {  caret-color: transparent;  }
+.mpart-telegram { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-telegram { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-telegram { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-telegram * {  box-sizing: border-box;  }
+.mpart-telegram, .mpart-telegram {  margin: 0; background: var(--bg);  }
+.mpart-telegram {  color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-telegram code, .mpart-telegram .mono, .mpart-telegram kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-telegram h1, .mpart-telegram h2, .mpart-telegram h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-telegram a {  color: var(--primary);  }
+.mpart-telegram a:focus-visible, .mpart-telegram button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-telegram .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-telegram .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: 0.82rem; border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-telegram .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-telegram .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-telegram .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-telegram .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-telegram .toc-brand .dot {  color: var(--primary);  }
+.mpart-telegram .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-telegram .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-telegram .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-telegram .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-telegram .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-telegram main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-telegram .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-telegram h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-telegram .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-telegram section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-telegram section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-telegram .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-telegram .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-telegram h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-telegram h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-telegram p {  margin: 0 0 16px 0;  }
+.mpart-telegram ul, .mpart-telegram ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-telegram li {  margin-bottom: 6px;  }
+.mpart-telegram .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-telegram code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-telegram .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-telegram .call.fix {  background: var(--ok-soft);  }
+.mpart-telegram .call.watch {  background: var(--warn-soft);  }
+.mpart-telegram .call.crit {  background: var(--crit-soft);  }
+.mpart-telegram .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-telegram .call.fix .call-label {  color: var(--ok);  }
+.mpart-telegram .call.watch .call-label {  color: var(--warn);  }
+.mpart-telegram .call.crit .call-label {  color: var(--crit);  }
+.mpart-telegram .call p:last-child {  margin-bottom: 0;  }
+.mpart-telegram .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-telegram table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-telegram th, .mpart-telegram td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-telegram th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-telegram td code {  font-size: 0.85em;  }
+.mpart-telegram footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-telegram [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-telegram .shell {  grid-template-columns: 1fr;  }
+.mpart-telegram .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-telegram * {  transition: none !important;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">🔌 Integrations &amp; alerts</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#integrations">1. Integrations</a>
+        <ol>
+          
+          <li><a href="#integrations-en-what">What Integrations is</a></li>
+          
+          <li><a href="#integrations-en-messaging">Messaging (Telegram)</a></li>
+          
+          <li><a href="#integrations-en-network">Remote access (Tailscale)</a></li>
+          
+          <li><a href="#integrations-en-secrets">Secrets (Vault)</a></li>
+          
+          <li><a href="#integrations-en-productivity">Productivity &amp; web</a></li>
+          
+          <li><a href="#integrations-en-rendering">Rendering</a></li>
+          
+          <li><a href="#integrations-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#telegram">2. Telegram &amp; alerts</a>
+        <ol>
+          
+          <li><a href="#telegram-en-what">What it does</a></li>
+          
+          <li><a href="#telegram-en-config">Where the config lives (two stores)</a></li>
+          
+          <li><a href="#telegram-en-flows">The two notification flows</a></li>
+          
+          <li><a href="#telegram-en-home">Home channel: DM vs group</a></li>
+          
+          <li><a href="#telegram-en-setup">Set it up &amp; verify</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="is-current">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Integrations &amp; alerts</h1>
+    <p class="ch-dek">Mail, calendar, Telegram and the other services the crew can use.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#integrations">1. Integrations</a></li><li><a href="#telegram">2. Telegram &amp; alerts</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="integrations">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>Integrations</h2>
+      
+      <p>How the box connects out — messaging, remote access, secrets, Google Workspace, web search and document rendering — all from one page, each save writing real live config to spark.</p>
+    </div>
+    <div class="mpart-integrations">
+      <section class="step" id="integrations-en-what">
+      <div class="step-head"><span class="step-num">00</span><h2>What Integrations is</h2></div>
+      <p class="lede">Real connections between this app's Hermes Agent (on spark) and outside services. You find them at <strong>Integrations</strong>, grouped into tabs: Messaging, Network, Productivity, Rendering, Voice, Secrets, Security.</p>
+      <div class="call watch">
+        <span class="call-label">Every save is live, not a draft</span>
+        <p>A save here writes real config to spark and, where applicable, <strong>restarts the affected service</strong> (e.g. Telegram runs <code class="inline">hermes gateway restart</code>). Credentials go to the box's own stores — <code class="inline">~/.hermes/.env</code> or the Vault — never hardcoded, and sensitive ones are backed up before they're overwritten.</p>
+      </div>
+      <p><strong>Telegram</strong> has its own deeper runbook (<a href="/spark-inference/manuals/integrations#telegram">Telegram &amp; Alerts</a>). This page is the map of the rest.</p>
+    </section>
+
+    <section class="step" id="integrations-en-messaging">
+      <div class="step-head"><span class="step-num">01</span><h2>Messaging (Telegram)</h2></div>
+      <p class="lede">The Telegram Gateway connects a bot to the crew: chat with Sparky from your phone, get task/mission alerts, and (optionally) route one topic per specialist.</p>
+      <p>The short version: paste the bot token and your <strong>numeric</strong> Telegram ID (not <code class="inline">@username</code>), Save &amp; Restart Gateway. Topic Routing then gives DEV/RESEARCH/ASSISTANT each their own thread answered by that real profile. The full setup — token, allowlist safety, the DM-vs-group home channel gotcha, the two notification flows — lives in the <a href="/spark-inference/manuals/integrations#telegram">Telegram &amp; Alerts</a> runbook.</p>
+    </section>
+
+    <section class="step" id="integrations-en-network">
+      <div class="step-head"><span class="step-num">02</span><h2>Remote access (Tailscale)</h2></div>
+      <p class="lede">Tailscale puts the box on a private mesh so you can reach it from anywhere — not just the LAN — without opening a port to the internet.</p>
+      <ul>
+        <li><strong>Not installed by default.</strong> Installing needs root, so you enter the box's root/sudo password <strong>once</strong>. It is <strong>never stored</strong> — nothing persistent is left on the box, so you enter it again to activate/deactivate later.</li>
+        <li><strong>Auth key or login link.</strong> An auth key (from the Tailscale admin console → Settings → Keys) is used for a single login and never stored; leave it blank to get a one-time login link to open in a browser instead.</li>
+        <li><strong>Tailscale SSH</strong> is a preference you can enable so you reach the box over the mesh without managing keys.</li>
+      </ul>
+      <div class="call fix">
+        <span class="call-label">Why no stored password</span>
+        <p>By design there's <strong>no persistent sudoers entry</strong> — the app can't silently run root later. The cost is re-entering the root password for each install/activate/deactivate; the benefit is the box never carries a standing grant.</p>
+      </div>
+    </section>
+
+    <section class="step" id="integrations-en-secrets">
+      <div class="step-head"><span class="step-num">03</span><h2>Secrets (Vault)</h2></div>
+      <p class="lede">The self-hosted <strong>Secrets manager</strong> is where credentials the crew needs are stored encrypted, instead of being pasted into prompts or files.</p>
+      <p>You can search what's stored from here. The real host and keys this app uses come from the Fernet vault and <code class="inline">instance/settings.json</code> — the same principle everywhere: a secret lives in the vault, and only a reference to it travels.</p>
+    </section>
+
+    <section class="step" id="integrations-en-productivity">
+      <div class="step-head"><span class="step-num">04</span><h2>Productivity &amp; web</h2></div>
+      <h3>Google Workspace</h3>
+      <p>Real OAuth2 for the <code class="inline">google-workspace</code> skill, for the agent that uses it (assistant by default; its token lives in that agent's own Hermes home): Gmail (read/send/modify), Calendar, Drive, Contacts (read), Sheets and Docs. Three one-time steps:</p>
+      <ol class="plain">
+        <li><strong>Google Cloud Console</strong> — create a project, enable the APIs, configure the OAuth consent screen (External, Testing is fine — add yourself as a test user), create a <em>Desktop app</em> OAuth client, download the JSON.</li>
+        <li><strong>Upload</strong> that client-secret JSON here.</li>
+        <li><strong>Authorize</strong> — get the consent URL, approve in a browser signed into the Google account you want, copy the <code class="inline">code=…</code> from the redirect (it fails to load — that's expected) and paste it back. Revoke anytime.</li>
+      </ol>
+      <div class="call fix">
+        <span class="call-label">Just want email?</span>
+        <p>The lighter <code class="inline">himalaya</code> skill (Gmail App Password, no Google Cloud project, ~2 min) is a better fit — ask any agent to "set up himalaya for email" instead.</p>
+      </div>
+      <h3>Web Search &amp; Extract providers</h3>
+      <p>The crew's web search and page-extraction run through pluggable <strong>providers</strong> with per-provider budgets. When several are configured they <strong>auto-rotate</strong>, so one provider running dry or rate-limiting doesn't stop research — it falls through to the next. Add keys and set budgets per provider here.</p>
+    </section>
+
+    <section class="step" id="integrations-en-rendering">
+      <div class="step-head"><span class="step-num">05</span><h2>Rendering</h2></div>
+      <p class="lede"><strong>Document Rendering</strong> installs a local headless browser on the box so the crew can turn HTML (reports, charts) into images/PDFs locally, instead of depending on a cloud browser.</p>
+      <p>Install / Repair sets it up; Uninstall removes it. It's optional — the model itself is text; this is what lets a produced document become a picture you can open inline. (Hermes's own cloud "browser" tool is separate; see Crew Capabilities.)</p>
+    </section>
+
+    <section class="step" id="integrations-en-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Saved something and a service restarted? — expected: Integrations writes live config, not a draft.</li>
+        <li>Telegram? — set it up here, full detail in the <a href="/spark-inference/manuals/integrations#telegram">Telegram</a> runbook.</li>
+        <li>Reach the box remotely? — Tailscale; root password once, never stored, re-entered each time.</li>
+        <li>Google in the crew? — 3-step OAuth; only need mail? use <code class="inline">himalaya</code>.</li>
+        <li>Research stops finding things? — add/renew a web provider; rotation covers the rest.</li>
+        <li>Documents won't render to images? — install Document Rendering.</li>
+        <li>Offensive tools? — <strong>Security</strong> tab. Load the authorization scope (targets + expiry) and enable <code>security_run</code>: the crew then runs nmap, nikto, sqlmap, nuclei… through it, inside the <code>spark-toolbox</code> container or the box's recon arsenal, only against in-scope targets, and every run or refusal is listed there. adb (your own devices) and plain diagnostics are not gated. Honest limit: the crew still has a terminal, so this is the sanctioned, audited path its skill points to, not a jail.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Integrations — a living procedure: update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="telegram">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Telegram Procedure</h2>
+      
+      <p>Chat with the crew from Telegram, and get pinged when work finishes — plus the one gotcha that sends alerts to the wrong place. Integrations → Telegram.</p>
+    </div>
+    <div class="mpart-telegram">
+      <section class="step" id="telegram-en-what">
+      <div class="step-head"><span class="step-num">00</span><h2>What it does</h2></div>
+      <p class="lede">The Telegram integration is <strong>Hermes's own bot</strong>, surfaced and toggled from this app. It gives you two things:</p>
+      <ul>
+        <li><strong>Chat with the crew from Telegram</strong> — talk to Sparky and the specialists from your phone, in a DM with the bot or in a group it's in.</li>
+        <li><strong>Background alerts</strong> — a message when a Kanban/Work task finishes, or when a long chat turn (≥90s) completes, so you don't sit watching a run.</li>
+      </ul>
+      <p>The bot belongs to the <strong>Hermes Gateway</strong> on the box, not to this app. This app just configures it (from Integrations → Telegram) and fires the extra background pings.</p>
+    </section>
+
+    <section class="step" id="telegram-en-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Where the config lives (two stores)</h2></div>
+      <p class="lede">This is the part that trips people up: Telegram config is <strong>split across two files</strong>, on purpose. Look in the wrong one and you'll conclude "Telegram isn't set up" when it is.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>What</th><th>Lives in</th><th>Who owns it</th></tr></thead>
+        <tbody>
+          <tr><td><code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_HOME_CHANNEL</code>, <code>TELEGRAM_ALLOWED_USERS</code>, <code>TELEGRAM_ALLOW_ALL_USERS</code></td><td><code>~/.hermes/.env</code> on the box</td><td>the <strong>Hermes Gateway</strong> (it runs the bot)</td></tr>
+          <tr><td><code>telegram_notify</code> = <code>{enabled, min_seconds}</code> — the app's <em>send-background-pings</em> toggle</td><td><code>instance/settings.json</code></td><td>this app (defaults to <strong>ON</strong> when absent)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch"><span class="call-label">Watch</span><p>The bot token and the target chat are <strong>not</strong> in <code>settings.json</code> — they're in Hermes's <code>~/.hermes/.env</code>. The app reads them live from there. So the answer to "is Telegram configured?" is in the <strong>Integrations → Telegram</strong> panel (which reads the <code>.env</code>), never in the Settings JSON viewer.</p></div>
+      <p>Secrets follow the usual rule: the bot token is never shown back once saved (only "configured / not set"), and the panel writes to the <code>.env</code> and restarts the Gateway so the bot itself picks up the change.</p>
+    </section>
+
+    <section class="step" id="telegram-en-flows">
+      <div class="step-head"><span class="step-num">02</span><h2>The two notification flows</h2></div>
+      <p class="lede">There are two different kinds of Telegram message, and they go to <strong>different places</strong> — which is exactly why one can arrive while the other doesn't.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flow</th><th>Fires when</th><th>Goes to</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chat turn finished</strong></td><td>a chat turn you started takes ≥90s and completes</td><td>the <strong>same chat</strong> you were talking in (your DM with the bot, or the group)</td></tr>
+          <tr><td><strong>Task / Work finished</strong></td><td>a Kanban/Work task reaches a terminal state (done, or a real failure)</td><td>the <strong>home channel</strong> (<code>TELEGRAM_HOME_CHANNEL</code>) — via <code>send_telegram_home()</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix"><span class="call-label">Key point</span><p>If you get "✅ Sparky finished" alerts in your DM but never a <em>work-finished</em> alert in your group, that's not a bug in the pipeline. The DM ones are the <strong>chat-turn</strong> flow (they follow your conversation); the work ones follow the <strong>home channel</strong>, which is set separately — see §03.</p></div>
+    </section>
+
+    <section class="step" id="telegram-en-home">
+      <div class="step-head"><span class="step-num">03</span><h2>Home channel: DM vs group</h2></div>
+      <p class="lede">The <strong>home channel</strong> is a single Telegram <em>chat id</em> — where every "task/work finished" ping is sent. The one thing to get right: a group and a DM look different.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Chat id shape</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><code>-100…</code> (negative, long)</td><td>a <strong>group / supergroup</strong></td></tr>
+          <tr><td><code>123…</code> (positive)</td><td>a <strong>private (DM)</strong> chat with one user</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call crit"><span class="call-label">The gotcha</span><p>If <code>TELEGRAM_HOME_CHANNEL</code> is a <strong>positive</strong> id, it's a DM — so every work-finished ping lands in that private chat and the <strong>group never receives one</strong>. To alert a group, set the home channel to the group's <strong>negative</strong> <code>-100…</code> id. The bot must be a <strong>member of that group</strong> first (add it, then send one message there so it's discoverable). If <code>TELEGRAM_HOME_CHANNEL</code> is <em>empty</em>, <code>send_telegram_home()</code> is a no-op — no task/work alert goes anywhere.</p></div>
+      <p><code>send_telegram_home()</code> reads the <code>.env</code> <strong>live on every send</strong>, so changing the home channel takes effect on the next alert — no restart needed for the app's own pings.</p>
+    </section>
+
+    <section class="step" id="telegram-en-setup">
+      <div class="step-head"><span class="step-num">04</span><h2>Set it up &amp; verify</h2></div>
+      <ol class="plain">
+        <li><strong>Create the bot</strong> in Telegram's <code>@BotFather</code> and copy its token.</li>
+        <li>In <strong>Integrations → Telegram</strong>: paste the <strong>bot token</strong>, set who may use it (<code>allowed_users</code>, or allow-all for a private box), and save. This writes <code>~/.hermes/.env</code> and restarts the Gateway.</li>
+        <li>For group alerts: <strong>add the bot to the group</strong>, send one message there so the bot sees it, then set <strong>Home channel</strong> to that group (its <code>-100…</code> id — the panel can list the groups the bot has seen).</li>
+        <li>Leave <code>telegram_notify</code> on (it's the default) so background pings fire.</li>
+        <li><strong>Verify</strong>: complete a short task, or send a test to the home channel, and confirm the message arrives <em>in the group</em>, not just a DM.</li>
+      </ol>
+      <div class="call fix"><span class="call-label">Quick test</span><p>A message accepted by Telegram for a group returns <code>ok: true</code> and a chat of type <code>supergroup</code>/<code>group</code>. If it returns an error (bot not a member, wrong id), fix that before relying on alerts.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Integrations — living procedure; update when the Telegram config keys or notification flows actually change, not before.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/models">← Models &amp; engines</a></span>
+      <span><a href="/spark-inference/manuals/backup">Backup, restore &amp; clean install →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">🔌 Integraciones y avisos</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#integrations-es">1. Integraciones</a>
+        <ol>
+          
+          <li><a href="#integrations-es-what">Qué son las Integraciones</a></li>
+          
+          <li><a href="#integrations-es-messaging">Mensajería (Telegram)</a></li>
+          
+          <li><a href="#integrations-es-network">Acceso remoto (Tailscale)</a></li>
+          
+          <li><a href="#integrations-es-secrets">Secretos (Vault)</a></li>
+          
+          <li><a href="#integrations-es-productivity">Productividad y web</a></li>
+          
+          <li><a href="#integrations-es-rendering">Renderizado</a></li>
+          
+          <li><a href="#integrations-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#telegram-es">2. Telegram y avisos</a>
+        <ol>
+          
+          <li><a href="#telegram-es-what">Qué hace</a></li>
+          
+          <li><a href="#telegram-es-config">Dónde vive la config (dos sitios)</a></li>
+          
+          <li><a href="#telegram-es-flows">Los dos flujos de aviso</a></li>
+          
+          <li><a href="#telegram-es-home">Home channel: DM vs grupo</a></li>
+          
+          <li><a href="#telegram-es-setup">Configurar y verificar</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="is-current">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Integraciones y avisos</h1>
+    <p class="ch-dek">Correo, calendario, Telegram y los demás servicios que puede usar el equipo.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#integrations-es">1. Integraciones</a></li><li><a href="#telegram-es">2. Telegram y avisos</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="integrations-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Integraciones</h2>
+      
+      <p>Cómo la caja se conecta hacia fuera — mensajería, acceso remoto, secretos, Google Workspace, búsqueda web y renderizado de documentos — todo desde una página, cada guardado escribiendo config real y viva en spark.</p>
+    </div>
+    <div class="mpart-integrations">
+      <section class="step" id="integrations-es-what">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué son las Integraciones</h2></div>
+      <p class="lede">Conexiones reales entre el Hermes Agent de esta app (en spark) y servicios externos. Las encuentras en <strong>Integrations</strong>, agrupadas en pestañas: Messaging, Network, Productivity, Rendering, Voice, Secrets, Security.</p>
+      <div class="call watch">
+        <span class="call-label">Cada guardado es en vivo, no un borrador</span>
+        <p>Un guardado aquí escribe config real en spark y, cuando aplica, <strong>reinicia el servicio afectado</strong> (p. ej. Telegram ejecuta <code class="inline">hermes gateway restart</code>). Las credenciales van a los almacenes propios de la caja — <code class="inline">~/.hermes/.env</code> o el Vault — nunca hardcodeadas, y las sensibles se respaldan antes de sobrescribirse.</p>
+      </div>
+      <p><strong>Telegram</strong> tiene su propio runbook más a fondo (<a href="/spark-inference/manuals/integrations#telegram">Telegram y Alertas</a>). Esta página es el mapa del resto.</p>
+    </section>
+
+    <section class="step" id="integrations-es-messaging">
+      <div class="step-head"><span class="step-num">01</span><h2>Mensajería (Telegram)</h2></div>
+      <p class="lede">El Telegram Gateway conecta un bot con la crew: chatea con Sparky desde el móvil, recibe avisos de tareas/misiones y (opcional) enruta un topic por especialista.</p>
+      <p>La versión corta: pega el token del bot y tu ID <strong>numérico</strong> de Telegram (no <code class="inline">@username</code>), Save &amp; Restart Gateway. El Topic Routing da a DEV/RESEARCH/ASSISTANT cada uno su hilo respondido por ese perfil real. El setup completo — token, seguridad del allowlist, el truco del canal home DM-vs-grupo, los dos flujos de notificación — está en el runbook de <a href="/spark-inference/manuals/integrations#telegram">Telegram y Alertas</a>.</p>
+    </section>
+
+    <section class="step" id="integrations-es-network">
+      <div class="step-head"><span class="step-num">02</span><h2>Acceso remoto (Tailscale)</h2></div>
+      <p class="lede">Tailscale pone la caja en una malla privada para que la alcances desde cualquier sitio — no solo la LAN — sin abrir un puerto a internet.</p>
+      <ul>
+        <li><strong>No instalado por defecto.</strong> Instalar necesita root, así que introduces la contraseña root/sudo de la caja <strong>una vez</strong>. <strong>No se guarda nunca</strong> — no queda nada persistente en la caja, así que la vuelves a introducir para activar/desactivar más tarde.</li>
+        <li><strong>Auth key o enlace de login.</strong> Una auth key (de la consola admin de Tailscale → Settings → Keys) se usa para un solo login y no se guarda; déjala en blanco para obtener un enlace de login de un solo uso que abres en el navegador.</li>
+        <li><strong>Tailscale SSH</strong> es una preferencia que puedes activar para alcanzar la caja por la malla sin gestionar claves.</li>
+      </ul>
+      <div class="call fix">
+        <span class="call-label">Por qué no se guarda la contraseña</span>
+        <p>Por diseño <strong>no hay entrada sudoers persistente</strong> — la app no puede ejecutar root en silencio luego. El coste es reintroducir la contraseña root en cada instalar/activar/desactivar; el beneficio es que la caja nunca lleva un permiso permanente.</p>
+      </div>
+    </section>
+
+    <section class="step" id="integrations-es-secrets">
+      <div class="step-head"><span class="step-num">03</span><h2>Secretos (Vault)</h2></div>
+      <p class="lede">El <strong>gestor de secretos</strong> autoalojado es donde las credenciales que la crew necesita se guardan cifradas, en vez de pegarse en prompts o ficheros.</p>
+      <p>Puedes buscar lo que hay guardado desde aquí. El host y las claves reales que usa esta app vienen del vault Fernet y de <code class="inline">instance/settings.json</code> — el mismo principio en todas partes: un secreto vive en el vault y solo viaja una referencia a él.</p>
+    </section>
+
+    <section class="step" id="integrations-es-productivity">
+      <div class="step-head"><span class="step-num">04</span><h2>Productividad y web</h2></div>
+      <h3>Google Workspace</h3>
+      <p>OAuth2 real para la skill <code class="inline">google-workspace</code> para el agente que la usa (assistant por defecto; su token vive en el propio directorio Hermes de ese agente): Gmail (leer/enviar/modificar), Calendar, Drive, Contactos (lectura), Sheets y Docs. Tres pasos de una vez:</p>
+      <ol class="plain">
+        <li><strong>Google Cloud Console</strong> — crea un proyecto, activa las APIs, configura la pantalla de consentimiento OAuth (External, Testing vale — añádete como test user), crea un cliente OAuth tipo <em>Desktop app</em>, descarga el JSON.</li>
+        <li><strong>Sube</strong> ese JSON de client-secret aquí.</li>
+        <li><strong>Autoriza</strong> — obtén la URL de consentimiento, aprueba en un navegador con la cuenta de Google que quieras, copia el <code class="inline">code=…</code> del redirect (falla al cargar — es lo esperado) y pégalo de vuelta. Puedes revocar cuando quieras.</li>
+      </ol>
+      <div class="call fix">
+        <span class="call-label">¿Solo quieres email?</span>
+        <p>La skill más ligera <code class="inline">himalaya</code> (Gmail App Password, sin proyecto de Google Cloud, ~2 min) encaja mejor — pídele a cualquier agente "configura himalaya para email".</p>
+      </div>
+      <h3>Proveedores de Búsqueda y Extracción web</h3>
+      <p>La búsqueda web y la extracción de páginas de la crew corren por <strong>proveedores</strong> enchufables con presupuestos por proveedor. Con varios configurados <strong>rotan solos</strong>, así que uno que se quede sin cuota o limite el ritmo no para la investigación — cae al siguiente. Añade claves y pon presupuestos por proveedor aquí.</p>
+    </section>
+
+    <section class="step" id="integrations-es-rendering">
+      <div class="step-head"><span class="step-num">05</span><h2>Renderizado</h2></div>
+      <p class="lede">El <strong>Document Rendering</strong> instala un navegador headless local en la caja para que la crew convierta HTML (informes, gráficas) en imágenes/PDF localmente, en vez de depender de un navegador en la nube.</p>
+      <p>Install / Repair lo configura; Uninstall lo quita. Es opcional — el modelo en sí es texto; esto es lo que permite que un documento producido se convierta en una imagen que puedes abrir en línea. (La herramienta "browser" en la nube del propio Hermes es aparte; ver Crew Capabilities.)</p>
+    </section>
+
+    <section class="step" id="integrations-es-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿Guardaste algo y se reinició un servicio? — esperado: Integrations escribe config viva, no un borrador.</li>
+        <li>¿Telegram? — configúralo aquí, detalle completo en el runbook de <a href="/spark-inference/manuals/integrations#telegram">Telegram</a>.</li>
+        <li>¿Alcanzar la caja en remoto? — Tailscale; contraseña root una vez, nunca guardada, reintroducida cada vez.</li>
+        <li>¿Google en la crew? — OAuth de 3 pasos; ¿solo email? usa <code class="inline">himalaya</code>.</li>
+        <li>¿La investigación deja de encontrar cosas? — añade/renueva un proveedor web; la rotación cubre el resto.</li>
+        <li>¿Los documentos no se renderizan a imágenes? — instala Document Rendering.</li>
+        <li>¿Herramientas ofensivas? — pestaña <strong>Security</strong>. Carga el scope de autorización (objetivos + caducidad) y activa <code>security_run</code>: la crew ejecuta entonces nmap, nikto, sqlmap, nuclei… a través de él, dentro del contenedor <code>spark-toolbox</code> o del arsenal de recon de la caja, solo contra objetivos en scope, y cada ejecución o rechazo queda listado ahí. adb (tus propios dispositivos) y los diagnósticos simples no pasan por el control. Límite honesto: la crew sigue teniendo terminal, así que es el camino sancionado y auditado al que apunta su skill, no una jaula.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Integraciones — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="telegram-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Procedimiento de Telegram</h2>
+      
+      <p>Chatea con la crew desde Telegram y recibe un aviso cuando el trabajo termina — más el único gotcha que manda los avisos al sitio equivocado. Integrations → Telegram.</p>
+    </div>
+    <div class="mpart-telegram">
+      <section class="step" id="telegram-es-what">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué hace</h2></div>
+      <p class="lede">La integración de Telegram es el <strong>bot propio de Hermes</strong>, expuesto y activado desde esta app. Te da dos cosas:</p>
+      <ul>
+        <li><strong>Chatear con la crew desde Telegram</strong> — habla con Sparky y los especialistas desde el móvil, en un DM con el bot o en un grupo donde esté.</li>
+        <li><strong>Avisos en background</strong> — un mensaje cuando una tarea/misión de Kanban termina, o cuando un turno de chat largo (≥90s) acaba, para no quedarte mirando una ejecución.</li>
+      </ul>
+      <p>El bot pertenece al <strong>Gateway de Hermes</strong> del box, no a esta app. La app solo lo configura (desde Integrations → Telegram) y dispara los pings extra de background.</p>
+    </section>
+
+    <section class="step" id="telegram-es-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Dónde vive la config (dos sitios)</h2></div>
+      <p class="lede">Esta es la parte que despista: la config de Telegram está <strong>partida en dos ficheros</strong>, a propósito. Si miras el equivocado, concluirás "Telegram no está puesto" cuando sí lo está.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Qué</th><th>Vive en</th><th>Quién lo posee</th></tr></thead>
+        <tbody>
+          <tr><td><code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_HOME_CHANNEL</code>, <code>TELEGRAM_ALLOWED_USERS</code>, <code>TELEGRAM_ALLOW_ALL_USERS</code></td><td><code>~/.hermes/.env</code> en el box</td><td>el <strong>Gateway de Hermes</strong> (él corre el bot)</td></tr>
+          <tr><td><code>telegram_notify</code> = <code>{enabled, min_seconds}</code> — el <em>toggle</em> de la app para mandar pings</td><td><code>instance/settings.json</code></td><td>esta app (por defecto <strong>ON</strong> si falta)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch"><span class="call-label">Ojo</span><p>El token del bot y el chat destino <strong>no</strong> están en <code>settings.json</code> — están en el <code>~/.hermes/.env</code> de Hermes. La app los lee en vivo de ahí. Así que "¿está configurado Telegram?" se responde en el panel <strong>Integrations → Telegram</strong> (que lee el <code>.env</code>), nunca en el visor de Settings JSON.</p></div>
+      <p>Los secretos siguen la regla de siempre: el token no se vuelve a mostrar una vez guardado (solo "configurado / no puesto"), y el panel escribe en el <code>.env</code> y reinicia el Gateway para que el propio bot coja el cambio.</p>
+    </section>
+
+    <section class="step" id="telegram-es-flows">
+      <div class="step-head"><span class="step-num">02</span><h2>Los dos flujos de aviso</h2></div>
+      <p class="lede">Hay dos tipos de mensaje de Telegram, y van a <strong>sitios distintos</strong> — que es justo por qué uno llega y el otro no.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flujo</th><th>Se dispara cuando</th><th>Va a</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fin de turno de chat</strong></td><td>un turno que iniciaste tarda ≥90s y termina</td><td>el <strong>mismo chat</strong> donde hablabas (tu DM con el bot, o el grupo)</td></tr>
+          <tr><td><strong>Tarea / Misión terminada</strong></td><td>una tarea de Kanban/Misión llega a estado terminal (done, o un fallo real)</td><td>el <strong>home channel</strong> (<code>TELEGRAM_HOME_CHANNEL</code>) — vía <code>send_telegram_home()</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix"><span class="call-label">Clave</span><p>Si recibes "✅ Sparky finished" en tu DM pero nunca un aviso de <em>misión terminada</em> en tu grupo, no es un bug del pipeline. Los del DM son el flujo de <strong>fin de turno</strong> (siguen tu conversación); los de misión siguen el <strong>home channel</strong>, que se pone aparte — ver §03.</p></div>
+    </section>
+
+    <section class="step" id="telegram-es-home">
+      <div class="step-head"><span class="step-num">03</span><h2>Home channel: DM vs grupo</h2></div>
+      <p class="lede">El <strong>home channel</strong> es un único <em>chat id</em> de Telegram — a donde va cada ping de "tarea/misión terminada". Lo único que hay que acertar: un grupo y un DM tienen forma distinta.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Forma del chat id</th><th>Significa</th></tr></thead>
+        <tbody>
+          <tr><td><code>-100…</code> (negativo, largo)</td><td>un <strong>grupo / supergrupo</strong></td></tr>
+          <tr><td><code>123…</code> (positivo)</td><td>un chat <strong>privado (DM)</strong> con un usuario</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call crit"><span class="call-label">El gotcha</span><p>Si <code>TELEGRAM_HOME_CHANNEL</code> es un id <strong>positivo</strong>, es un DM — así que cada ping de misión aterriza en ese chat privado y el <strong>grupo no recibe ninguno</strong>. Para avisar a un grupo, pon el home channel al id <strong>negativo</strong> <code>-100…</code> del grupo. El bot tiene que ser <strong>miembro de ese grupo</strong> primero (añádelo y manda un mensaje ahí para que sea descubrible). Si <code>TELEGRAM_HOME_CHANNEL</code> está <em>vacío</em>, <code>send_telegram_home()</code> no hace nada — ningún aviso de tarea/misión sale a ningún sitio.</p></div>
+      <p><code>send_telegram_home()</code> lee el <code>.env</code> <strong>en vivo en cada envío</strong>, así que cambiar el home channel surte efecto en el siguiente aviso — sin reiniciar nada para los pings propios de la app.</p>
+    </section>
+
+    <section class="step" id="telegram-es-setup">
+      <div class="step-head"><span class="step-num">04</span><h2>Configurar y verificar</h2></div>
+      <ol class="plain">
+        <li><strong>Crea el bot</strong> en <code>@BotFather</code> de Telegram y copia su token.</li>
+        <li>En <strong>Integrations → Telegram</strong>: pega el <strong>token</strong>, define quién puede usarlo (<code>allowed_users</code>, o allow-all para un box privado) y guarda. Esto escribe <code>~/.hermes/.env</code> y reinicia el Gateway.</li>
+        <li>Para avisos al grupo: <strong>añade el bot al grupo</strong>, manda un mensaje ahí para que el bot lo vea, y pon el <strong>Home channel</strong> a ese grupo (su id <code>-100…</code> — el panel puede listar los grupos que el bot ha visto).</li>
+        <li>Deja <code>telegram_notify</code> en on (es el default) para que se disparen los pings de background.</li>
+        <li><strong>Verifica</strong>: completa una tarea corta, o manda una prueba al home channel, y confirma que el mensaje llega <em>al grupo</em>, no solo a un DM.</li>
+      </ol>
+      <div class="call fix"><span class="call-label">Prueba rápida</span><p>Un mensaje aceptado por Telegram para un grupo devuelve <code>ok: true</code> y un chat de tipo <code>supergroup</code>/<code>group</code>. Si devuelve error (bot no es miembro, id equivocado), arréglalo antes de confiar en los avisos.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Integrations — procedimiento vivo; actualízalo cuando cambien de verdad las claves de config o los flujos de aviso de Telegram, no antes.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/models">← Modelos y motores</a></span>
+      <span><a href="/spark-inference/manuals/backup">Backup, restauración e instalación limpia →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

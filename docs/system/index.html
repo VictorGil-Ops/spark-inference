@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+    <meta charset="UTF-8">
+    <!-- interactive-widget=resizes-content: when the on-screen keyboard
+         opens, shrink the LAYOUT viewport (so 100dvh and flex:1 chains
+         actually recompute against the smaller space) instead of the
+         default resizes-visual, which leaves the layout at full height and
+         just has the keyboard overlap it - the cause of the Comms composer
+         sitting with a gap above the keyboard instead of right on top of
+         it. Chrome/Android only; older browsers ignore the token. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <title>Spark Inference</title>
+    <link rel="icon" type="image/svg+xml" href="/spark-inference/static/favicon.svg">
+    <!-- ?v=<app_version> busts the browser's static-asset cache on every
+         release - without it, a phone that already has style.css cached can
+         keep serving the pre-fix stylesheet indefinitely after a deploy,
+         since nothing about the URL itself changes to say otherwise (plain
+         reloads, and even most "hard refresh" gestures on mobile, don't
+         reliably re-fetch a cached subresource that still 304s). -->
+    <link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+<link rel="stylesheet" href="/spark-inference/static/css/style.css?v=1.0.902">
+    
+    
+    <script src="/spark-inference/static/js/markdown-safe.js?v=1.0.902"></script>
+    <script src="/spark-inference/static/js/i18n.js?v=1.0.902"></script>
+    <script src="/spark-inference/static/js/pull-refresh.js?v=1.0.902" defer></script>
+    <script src="/spark-inference/static/js/mobile-tables.js?v=1.0.902" defer></script>
+    <script>
+    // Who takes a card being reactivated: Sparky plus the crew members that
+    // are switched on (GET /api/hermes/kanban/assignees). Resolves to the
+    // chosen id, or null when cancelled.
+    window.sparkPickAssignee = async function (current) {
+        let list = [{ id: 'default', label: 'Sparky' }];
+        try { list = (await (await fetch('/spark-inference/api/hermes/kanban/assignees')).json()).assignees || list; } catch (e) { /* Sparky only */ }
+        const T = (k, en) => window.SparkI18n ? SparkI18n.t(k, en) : en;
+        return new Promise(resolve => {
+            const ov = document.createElement('div');
+            ov.className = 'pick-overlay';
+            const close = (v) => { ov.remove(); resolve(v); };
+            ov.onclick = (e) => { if (e.target === ov) close(null); };
+            ov.innerHTML = '<div class="pick-card" role="dialog"><h3>' + T('pick.title', 'Who takes it?') + '</h3>'
+                + '<p>' + T('pick.sub', 'Only the profiles that are switched on.') + '</p>'
+                + list.map(a => '<button type="button" class="pick-btn' + (a.id === current ? ' current' : '') + '" data-id="' + a.id + '">' + a.label + '</button>').join('')
+                + '<button type="button" class="pick-cancel">' + T('pick.cancel', 'Cancel') + '</button></div>';
+            ov.querySelectorAll('.pick-btn').forEach(btn => btn.onclick = () => close(btn.dataset.id));
+            ov.querySelector('.pick-cancel').onclick = () => close(null);
+            document.body.appendChild(ov);
+        });
+    };
+    // "I am looking at the app": while a tab is open and visible, finished-
+    // fine notifications stay off Telegram (integrations: operator_is_looking).
+    (function () {
+        function beat() {
+            if (document.visibilityState !== 'visible') return;
+            try { fetch('/spark-inference/api/integrations/presence', { method: 'POST', keepalive: true }).catch(function () {}); } catch (e) {}
+        }
+        beat();
+        setInterval(beat, 30000);
+        document.addEventListener('visibilitychange', beat);
+    })();
+    // the "?" help chips (span.help-q) open with Enter/Space like a button
+    document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('help-q')) {
+            e.preventDefault(); e.target.click();
+        }
+    });
+    </script>
+</head>
+<body>
+<script>
+/* Single source of truth for inline JS/chart colours (restyle t_683cc47b):
+   values are read from the approved :root tokens in style.css. */
+window.SPARK_TOKENS = (function () {
+    var s = getComputedStyle(document.documentElement), t = {};
+    [
+        'border',
+        'border-strong',
+        'chart-10',
+        'chart-7',
+        'chart-8',
+        'chart-9',
+        'danger',
+        'hover-bg',
+        'info',
+        'on-primary',
+        'palette-1',
+        'palette-2',
+        'palette-36',
+        'palette-37',
+        'palette-38',
+        'palette-39',
+        'palette-40',
+        'palette-60',
+        'palette-61',
+        'palette-67',
+        'palette-71',
+        'palette-72',
+        'primary',
+        'red-bg',
+        'success',
+        'text-dim',
+        'text-muted',
+        'warning'
+    ].forEach(function (n) { t[n] = s.getPropertyValue('--' + n).trim(); });
+    return t;
+})();
+</script>
+    <div id="app" class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand-row">
+                    <span class="sidebar-bolt">⚡</span>
+                    <h2>Spark</h2>
+                    <span class="sidebar-version">v1.0.902</span>
+                </div>
+                <div class="sidebar-subtitle">Inference</div>
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <nav class="sidebar-nav simple-nav" aria-label="Sections" data-i18n-aria="nav.sections">
+                <a href="/spark-inference/hermes/?view=comms" class="nav-item nav-main ">
+                    <span class="nav-chip nav-chip--sparky"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+                    <span class="nav-label" data-i18n="nav.sparky">Sparky</span>
+                    <span class="nav-unread" id="nav-unread-hermes" style="display: none;"></span>
+                </a>
+                
+                <a href="/spark-inference/work/" class="nav-item nav-main ">
+                    <span class="nav-chip nav-chip--work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                    <span class="nav-label" data-i18n="nav.work">Work</span>
+                </a>
+                <a href="/spark-inference/library/" class="nav-item nav-main ">
+                    <span class="nav-chip nav-chip--library"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span>
+                    <span class="nav-label" data-i18n="nav.library">Library</span>
+                </a>
+                <a href="/spark-inference/system/" class="nav-item nav-main active">
+                    <span class="nav-chip nav-chip--system"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+                    <span class="nav-label" data-i18n="nav.system">System</span>
+                </a>
+                
+                <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.toggle">
+                    <button type="button" data-lang-choice="en" onclick="SparkI18n.setLang('en')">EN</button>
+                    <button type="button" data-lang-choice="es" onclick="SparkI18n.setLang('es')">ES</button>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="nav-item compact" onclick="restartServer()" title="Restart Server">
+                    <span class="nav-icon">⟳</span>
+                </button>
+                <button class="nav-item compact" onclick="stopServer()" title="Stop Server">
+                    <span class="nav-icon">⏹</span>
+                </button>
+            </div>
+            
+        </aside>
+
+        <!-- Phone: the same four places as a tab bar at the bottom (style.css
+             shows it <=768px only). -->
+        <nav class="mobile-tabbar" aria-label="Sections" data-i18n-aria="nav.sections">
+            <a href="/spark-inference/hermes/?view=comms" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav.sparky">Sparky</span></a>
+            
+            <a href="/spark-inference/work/" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span data-i18n="nav.work">Work</span></a>
+            <a href="/spark-inference/library/" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg><span data-i18n="nav.library">Library</span></a>
+            <a href="/spark-inference/system/" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span data-i18n="nav.system">System</span></a>
+            
+        </nav>
+
+        <!-- Scrim behind the mobile drawer; tap to close. Inert on desktop. -->
+        <div class="mobile-nav-backdrop" onclick="closeMobileNav()"></div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <!-- Hamburger: only visible <=768px (see .mobile-nav-toggle in
+                     style.css). Opens the sidebar as an off-canvas drawer so a
+                     phone gets the full vertical nav instead of a cramped strip. -->
+                <button class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="app">☰</button>
+                
+                <!-- Just the logo mark as identity (links to the operator Home /
+                     Dash, not Comms - operator 2026-12-14). The "Spark" wordmark
+                     was dropped: sitting right before the "Sparky" tab it read as a
+                     near-duplicate doing the same thing (operator 2026-12-09). The
+                     app name still lives in the sidebar brand, the tab title and
+                     the footer. -->
+                <a class="top-brand" href="/spark-inference/hermes/?view=home" title="Spark Inference v1.0.902">
+                    <span class="top-brand-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+                </a>
+                <nav class="top-nav" aria-label="Sections" data-i18n-aria="nav.sections">
+                    <a href="/spark-inference/hermes/?view=comms" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav.sparky">Sparky</span></a>
+                    
+                    <a href="/spark-inference/work/" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span data-i18n="nav.work">Work</span></a>
+                    <a href="/spark-inference/library/" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg><span data-i18n="nav.library">Library</span></a>
+                    <a href="/spark-inference/system/" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span data-i18n="nav.system">System</span></a>
+                    
+                </nav>
+                <h1><span data-i18n="system.title">System</span></h1>
+                
+                <span class="header-git-branch" title="Active git branch on this server" style="display: inline-flex; align-items: center; gap: 4px; margin-left: 12px; padding: 2px 10px; border-radius: 12px; background: var(--bg-alt); border: 1px solid var(--border); font-size: var(--text-xs); font-family: var(--mono); color: var(--text-muted); vertical-align: middle;">
+                    <span>🌿</span>HEAD
+                </span>
+                
+                <button id="spark-setup-status-btn" class="spark-status-pill" style="cursor: pointer; border: none; margin-left: 12px;" onclick="openSparkSetupStatusModal()" title="Check the real, live configuration state of Spark Control / Control">
+                    <span class="dot"></span>check it
+                </button>
+            </div>
+            <div class="header-right">
+                <!-- Telemetry (deployment / uptime / health) shrinks and clips
+                     BEFORE the action cluster (user / Logout / Settings), which
+                     stays fixed - so the header never pushes the actions off
+                     the monitor at any width. -->
+                <div class="header-telemetry">
+                <span id="deployment-info" title="Deployment mode (LOCAL / REMOTE, and remote host)" style="font-size: var(--text-sm); color: var(--text-muted); margin-right: 16px; min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Loading...</span>
+                <span id="server-uptime" title="How long the Spark control-plane server has been running" style="font-size: var(--text-sm); color: var(--text-muted); margin-right: 16px; font-family: var(--mono); min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Uptime: --:--:--</span>
+
+                <!-- Agent Health Indicator - three independent metrics (VRAM/
+                     Storage/CPU), each with its own dot colored by ITS OWN
+                     percentage (green <=50%, orange <=85%, red beyond) -
+                     replaces the old single combined dot, which only ever
+                     reflected memory pressure even though CPU was shown right
+                     next to it and could be under real load while the dot
+                     stayed green. "VRAM" (not "Memory"/"RAM") is accurate on
+                     this hardware, not just a relabel - spark's Grace-
+                     Blackwell unified memory means CPU and GPU genuinely
+                     share the one physical pool psutil reports, there's no
+                     separate discrete VRAM figure to report instead (confirmed
+                     live: nvidia-smi's own aggregate memory.used query returns
+                     "Not Supported" on this GPU). -->
+                <div id="agent-health-container" style="display: flex; align-items: center; gap: 12px; padding: 6px 14px; background: var(--bg-alt); border-radius: 6px; margin-right: 12px; cursor: pointer; flex-shrink: 0;" title="Click for details" onclick="showAgentHealthDetails()">
+                    <span style="display: flex; align-items: center; gap: 5px;">
+                        <span id="vram-health-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); display: inline-block; transition: background 0.3s; flex-shrink: 0;"></span>
+                        <span id="vram-health-text" style="font-size: var(--text-sm); color: var(--text-muted); white-space: nowrap; display: inline-block; min-width: 138px; font-variant-numeric: tabular-nums;" title="Unified memory (Grace-Blackwell) - shared between CPU and GPU, this is the real VRAM figure on this hardware">VRAM: --</span>
+                    </span>
+                    <span style="color: var(--border); font-size: var(--text-2xs);">•</span>
+                    <span style="display: flex; align-items: center; gap: 5px;">
+                        <span id="storage-health-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); display: inline-block; transition: background 0.3s; flex-shrink: 0;"></span>
+                        <span id="storage-health-text" style="font-size: var(--text-sm); color: var(--text-muted); white-space: nowrap; display: inline-block; min-width: 150px; font-variant-numeric: tabular-nums;">Storage: --</span>
+                    </span>
+                    <span style="color: var(--border); font-size: var(--text-2xs);">•</span>
+                    <span style="display: flex; align-items: center; gap: 5px;">
+                        <span id="cpu-health-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); display: inline-block; transition: background 0.3s; flex-shrink: 0;"></span>
+                        <span id="cpu-health-text" style="font-size: var(--text-sm); color: var(--text-muted); white-space: nowrap; display: inline-block; min-width: 70px; font-variant-numeric: tabular-nums;">CPU: --</span>
+                    </span>
+                </div>
+                </div><!-- /.header-telemetry -->
+
+                
+                <span id="agent-status" title="Click for details" style="font-size: var(--text-lg); color: var(--primary); cursor: pointer;">● Online</span>
+                <div class="lang-switch top-lang" role="group" aria-label="Language" data-i18n-aria="lang.toggle">
+                    <button type="button" data-lang-choice="en" onclick="SparkI18n.setLang('en')">EN</button>
+                    <button type="button" data-lang-choice="es" onclick="SparkI18n.setLang('es')">ES</button>
+                </div>
+                
+            </div>
+        </header>
+
+        
+
+        <div id="spark-setup-status-modal-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 20000; padding: 20px;">
+            <div class="card" style="max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto;">
+                <h3 style="margin-top: 0; color: var(--text-primary);">Configuration Status</h3>
+                <p style="color: var(--text-muted); font-size: var(--text-sm); margin-bottom: 4px;">Live check against spark - not a cached guess. Configured from Spark Control / Control. <span style="color: var(--success);">●</span> configured &nbsp; <span style="color: var(--warning);">●</span> needs attention (optional items just mean "not set up", not broken).</p>
+                <div id="spark-setup-status-list" style="margin-top: 10px;"><p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Checking...</p></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="closeSparkSetupStatusModal(); openOnboardingRoadmap();" title="The full from-zero setup roadmap: box + agent, then the Hermes crew — with the next step to take">Setup Roadmap</button>
+                        <button class="btn btn-secondary" onclick="openConfigWizardFromStatus()" title="Open the guided First Boot Wizard in Control → System Configuration">First Boot Wizard</button>
+                    </div>
+                    <button class="btn btn-secondary" onclick="closeSparkSetupStatusModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- Unified Setup Roadmap: bridges the app First Boot Wizard (box+agent)
+             and the Hermes First Start (crew) into one ordered, phased checklist
+             so a from-zero install always knows the next step. Read-only; each
+             item links to where it's actually configured. -->
+        <div id="onboarding-roadmap-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 20050; padding: 20px;">
+            <div class="card" style="max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto;">
+                <h3 style="margin-top: 0; color: var(--text-primary);">Setup Roadmap</h3>
+                <p style="color: var(--text-muted); font-size: var(--text-sm); margin-bottom: 10px;">From zero to a working crew, in order. Live check against spark — not a cached guess. Nothing here changes anything; each step links to where it's set up.</p>
+                <div id="onboarding-roadmap-progress" style="margin-bottom: 12px;"></div>
+                <div id="onboarding-roadmap-body"><p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Checking…</p></div>
+                <div id="onboarding-roadmap-next" style="margin-top: 12px;"></div>
+                <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-secondary" onclick="loadOnboardingRoadmap()" title="Re-run the live check">Recheck</button>
+                    <button class="btn btn-secondary" onclick="closeOnboardingRoadmap()">Close</button>
+                </div>
+            </div>
+        </div>
+        
+
+        
+
+        
+
+        <!-- Main Content -->
+        <main class="app-main">
+            
+
+
+
+
+
+
+<div class="hub sys" id="sys">
+    <div class="sys-split">
+        <nav class="sys-side" aria-label="Settings" data-i18n-aria="system.title">
+            <label class="hub-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="hub-filter" type="search" placeholder="Search settings" data-i18n-placeholder="system.search" aria-label="Search settings" data-i18n-aria="system.search" oninput="filterHub(this.value)">
+            </label>
+
+            
+            
+            
+            
+            <section class="hub-group">
+                <h3 class="hub-group-title" data-i18n="system.g.sparky">Sparky</h3>
+                <div class="hub-list">
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=brain" data-s="brain" data-color="var(--primary)" onclick="return pickSystemSection('brain', event)">
+                        <span class="nav-chip" style="background: var(--primary);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.brain">Brain (model)</span>
+                        <span class="hub-item-desc" data-i18n="system.s.brain.d" hidden>The model Sparky thinks with, and the crew&#39;s</span>
+                        <span class="sys-val" id="sys-val-brain"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=lens" data-s="lens" data-color="#6366f1" onclick="return pickSystemSection('lens', event)">
+                        <span class="nav-chip" style="background: #6366f1;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.lens">Model Lens</span>
+                        <span class="hub-item-desc" data-i18n="system.s.lens.d" hidden>One view of how each model thinks: reasoning, behaviour, strengths and weak spots</span>
+                        <span class="sys-val" id="sys-val-lens"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=trace" data-s="trace" data-color="#0ea5e9" onclick="return pickSystemSection('trace', event)">
+                        <span class="nav-chip" style="background: #0ea5e9;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.trace">Trace</span>
+                        <span class="hub-item-desc" data-i18n="system.s.trace.d" hidden>What the model is doing, unified: the live turn and the subagent runs it spawned</span>
+                        <span class="sys-val" id="sys-val-trace"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=soul" data-s="soul" data-color="#ec4899" onclick="return pickSystemSection('soul', event)">
+                        <span class="nav-chip" style="background: #ec4899;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.soul">Personality</span>
+                        <span class="hub-item-desc" data-i18n="system.s.soul.d" hidden>How Sparky talks and what it always keeps in mind</span>
+                        <span class="sys-val" id="sys-val-soul"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=memory" data-s="memory" data-color="#a855f7" onclick="return pickSystemSection('memory', event)">
+                        <span class="nav-chip" style="background: #a855f7;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-2 7 4 4 0 0 0 6 4V3zM12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2 7 4 4 0 0 1-6 4"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.memory">Memory</span>
+                        <span class="hub-item-desc" data-i18n="system.s.memory.d" hidden>What Sparky remembers about you and your home</span>
+                        <span class="sys-val" id="sys-val-memory"></span>
+                    </a>
+                    
+                    
+                </div>
+            </section>
+            
+            
+            
+            
+            
+            <section class="hub-group">
+                <h3 class="hub-group-title" data-i18n="system.g.home">Your home</h3>
+                <div class="hub-list">
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=devices" data-s="devices" data-color="#14b8a6" onclick="return pickSystemSection('devices', event)">
+                        <span class="nav-chip" style="background: #14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.devices">Devices</span>
+                        <span class="hub-item-desc" data-i18n="system.s.devices.d" hidden>The devices on your network Sparky handles</span>
+                        <span class="sys-val" id="sys-val-devices"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=credentials" data-s="credentials" data-color="#22c55e" onclick="return pickSystemSection('credentials', event)">
+                        <span class="nav-chip" style="background: #22c55e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.credentials">Credentials</span>
+                        <span class="hub-item-desc" data-i18n="system.s.credentials.d" hidden>Keys and passwords Sparky can use for you. Encrypted; never shown in the chat.</span>
+                        <span class="sys-val" id="sys-val-credentials"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=setup" data-s="setup" data-color="var(--warning)" onclick="return pickSystemSection('setup', event)">
+                        <span class="nav-chip" style="background: var(--warning);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.setup">Setup &amp; access</span>
+                        <span class="hub-item-desc" data-i18n="system.s.setup.d" hidden>What is set up and what is missing: tokens, accounts, tools, backups</span>
+                        <span class="sys-val" id="sys-val-setup"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=remote" data-s="remote" data-color="#3b82f6" onclick="return pickSystemSection('remote', event)">
+                        <span class="nav-chip" style="background: #3b82f6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.remote">Access from outside</span>
+                        <span class="hub-item-desc" data-i18n="system.s.remote.d" hidden>Reach Sparky from anywhere, privately (Tailscale)</span>
+                        <span class="sys-val" id="sys-val-remote"></span>
+                    </a>
+                    
+                    
+                </div>
+            </section>
+            
+            
+            
+            
+            
+            <section class="hub-group">
+                <h3 class="hub-group-title" data-i18n="system.g.connections">Connections</h3>
+                <div class="hub-list">
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=telegram" data-s="telegram" data-color="#0ea5e9" onclick="return pickSystemSection('telegram', event)">
+                        <span class="nav-chip" style="background: #0ea5e9;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.telegram">Telegram</span>
+                        <span class="hub-item-desc" data-i18n="system.s.telegram.d" hidden>Talk to Sparky from your phone and get its alerts</span>
+                        <span class="sys-val" id="sys-val-telegram"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=google" data-s="google" data-color="#ef4444" onclick="return pickSystemSection('google', event)">
+                        <span class="nav-chip" style="background: #ef4444;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.google">Mail &amp; calendar</span>
+                        <span class="hub-item-desc" data-i18n="system.s.google.d" hidden>The mail and calendar Sparky uses: Google, any other provider, or none</span>
+                        <span class="sys-val" id="sys-val-google"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=web" data-s="web" data-color="#f59e0b" onclick="return pickSystemSection('web', event)">
+                        <span class="nav-chip" style="background: #f59e0b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.web">Internet search</span>
+                        <span class="hub-item-desc" data-i18n="system.s.web.d" hidden>The search services Sparky uses to look things up</span>
+                        <span class="sys-val" id="sys-val-web"></span>
+                    </a>
+                    
+                    
+                </div>
+            </section>
+            
+            
+            
+            
+            
+            <section class="hub-group">
+                <h3 class="hub-group-title" data-i18n="system.g.data">Data</h3>
+                <div class="hub-list">
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=backups" data-s="backups" data-color="var(--primary)" onclick="return pickSystemSection('backups', event)">
+                        <span class="nav-chip" style="background: var(--primary);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.backups">Backups</span>
+                        <span class="hub-item-desc" data-i18n="system.s.backups.d" hidden>Copies of this app&#39;s data, to restore if something breaks</span>
+                        <span class="sys-val" id="sys-val-backups"></span>
+                    </a>
+                    
+                    
+                    
+                    <a class="hub-item sys-item" href="/spark-inference/system/?s=advanced" data-s="advanced" data-color="#64748b" onclick="return pickSystemSection('advanced', event)">
+                        <span class="nav-chip" style="background: #64748b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+                        <span class="hub-item-title" data-i18n="system.s.advanced">Advanced</span>
+                        <span class="hub-item-desc" data-i18n="system.s.advanced.d" hidden>Engines, logs, the crew and every full page</span>
+                        <span class="sys-val" id="sys-val-advanced"></span>
+                    </a>
+                    
+                    
+                </div>
+            </section>
+            
+            
+            <p id="hub-none" class="hub-empty" style="display: none;" data-i18n="system.none">Nothing matches the search.</p>
+        </nav>
+
+        <section class="sys-pane" aria-live="polite">
+            <button class="md-back sys-back" type="button" onclick="closeSystemSection()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="system.title">System</span></button>
+            <div class="sys-pane-head">
+                <span id="sys-pane-chip" class="nav-chip"></span>
+                <div>
+                    <h2 id="sys-pane-title"></h2>
+                    <p id="sys-pane-desc"></p>
+                </div>
+            </div>
+            <div id="sys-pane-body"></div>
+        </section>
+    </div>
+
+    
+    <template id="sys-advanced">
+        
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.models">Models</h3>
+            <div class="hub-list">
+                
+                
+                <a class="hub-item" href="/spark-inference/engines/">
+                    <span class="nav-chip" style="background: #22c55e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.engines">Brain &amp; engines</span>
+                        <span class="hub-item-desc" data-i18n="system.i.engines.d">Which model Sparky runs and on which engine</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/recipes/">
+                    <span class="nav-chip" style="background: #16a34a;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.recipes">Model recipes</span>
+                        <span class="hub-item-desc" data-i18n="system.i.recipes.d">Models ready to launch</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/benchmark/">
+                    <span class="nav-chip" style="background: #84cc16;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 18a10 10 0 1 1 17.4 0"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.benchmark">Benchmark</span>
+                        <span class="hub-item-desc" data-i18n="system.i.benchmark.d">Speed of each model</span>
+                    </span>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.crew">Crew</h3>
+            <div class="hub-list">
+                
+                
+                <a class="hub-item" href="/spark-inference/hermes/?view=control">
+                    <span class="nav-chip" style="background: #ec4899;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5a5 5 0 0 1 4 5"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.crew">Crew &amp; identity</span>
+                        <span class="hub-item-desc" data-i18n="system.i.crew.d">Working mode, per-agent models, personality</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/hermes/?view=agents">
+                    <span class="nav-chip" style="background: #a855f7;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.agents">Agents</span>
+                        <span class="hub-item-desc" data-i18n="system.i.agents.d">Status and activity of each agent</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/skills/">
+                    <span class="nav-chip" style="background: #f97316;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.skills">Skills &amp; tools</span>
+                        <span class="hub-item-desc" data-i18n="system.i.skills.d">What Sparky knows how to do</span>
+                    </span>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.work">Work tools</h3>
+            <div class="hub-list">
+                
+                
+                <a class="hub-item" href="/spark-inference/hermes/?view=home">
+                    <span class="nav-chip" style="background: #f59e0b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.home">Dashboard</span>
+                        <span class="hub-item-desc" data-i18n="system.i.home.d">What waits for you and what was done lately</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/work/?view=board">
+                    <span class="nav-chip" style="background: #eab308;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.kanban">Kanban board</span>
+                        <span class="hub-item-desc" data-i18n="system.i.kanban.d">The steps of each goal, in columns</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/schedule/">
+                    <span class="nav-chip" style="background: #f43f5e;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.schedule">Scheduled</span>
+                        <span class="hub-item-desc" data-i18n="system.i.schedule.d">Tasks that repeat</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/projects/">
+                    <span class="nav-chip" style="background: #3b82f6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.workspaces">Workspaces</span>
+                        <span class="hub-item-desc" data-i18n="system.i.workspaces.d">Project folders and repositories</span>
+                    </span>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.watch">Monitoring</h3>
+            <div class="hub-list">
+                
+                
+                <a class="hub-item" href="/spark-inference/observability/">
+                    <span class="nav-chip" style="background: #10b981;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.observability">Monitoring</span>
+                        <span class="hub-item-desc" data-i18n="system.i.observability.d">Performance, activity log, agent audit and the gateway, in one place</span>
+                    </span>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.full">Full pages</h3>
+            <div class="hub-list">
+                
+                
+                <a class="hub-item" href="/spark-inference/devices/">
+                    <span class="nav-chip" style="background: #14b8a6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.devices">Devices</span>
+                        <span class="hub-item-desc" data-i18n="system.i.devices.d">The devices on your network Sparky handles</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/memory/">
+                    <span class="nav-chip" style="background: #8b5cf6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-2 7 4 4 0 0 0 6 4V3zM12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2 7 4 4 0 0 1-6 4"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.memory">Memory</span>
+                        <span class="hub-item-desc" data-i18n="system.i.memory.d">What Sparky remembers: search, correct, forget</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/integrations/">
+                    <span class="nav-chip" style="background: #0ea5e9;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0zM12 17v4"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.integrations">Connections</span>
+                        <span class="hub-item-desc" data-i18n="system.i.integrations.d">Telegram, Google, web search, remote access, voice</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/setup/">
+                    <span class="nav-chip" style="background: var(--warning);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.setup">Guided setup</span>
+                        <span class="hub-item-desc" data-i18n="system.i.setup.d">Every token, account and check in one list, with what is missing</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/admin/">
+                    <span class="nav-chip" style="background: #64748b;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.admin">Administration</span>
+                        <span class="hub-item-desc" data-i18n="system.i.admin.d">Backups, accounts, updates, cleanup</span>
+                    </span>
+                </a>
+                
+                
+                
+                <a class="hub-item" href="/spark-inference/manuals/">
+                    <span class="nav-chip" style="background: #3b82f6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span>
+                    <span class="hub-item-text">
+                        <span class="hub-item-title" data-i18n="system.i.manuals">Manuals</span>
+                        <span class="hub-item-desc" data-i18n="system.i.manuals.d">How each part works</span>
+                    </span>
+                </a>
+                
+                
+            </div>
+        </section>
+        
+        
+        
+        <section class="work-section">
+            <h3 class="hub-group-title" data-i18n="system.g.app">This app</h3>
+            <div class="sys-actions">
+                <button class="work-btn" onclick="restartServer()" title="Restart this app (the box and Sparky keep running)" data-i18n="system.restart">Restart app</button>
+                <button class="work-btn" onclick="stopServer()" title="Stop this app" data-i18n="system.stop">Stop app</button>
+            </div>
+        </section>
+        
+    </template>
+</div>
+
+<style>
+    .sys { max-width: 1240px; }
+    .sys-split { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .sys-side { display: flex; flex-direction: column; gap: 18px; }
+    .sys-side .hub-search { max-width: none; }
+    .sys-side .hub-group { display: flex; flex-direction: column; }
+    .sys-item { padding: 8px 10px; gap: 12px; }
+    .sys-item .nav-chip { width: 28px; height: 28px; border-radius: 8px; flex: none; }
+    .sys-item .hub-item-title { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sys-val { font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 104px; flex: none; }
+    .sys-val.ok { color: var(--success); }
+    .sys-item.active { background: #1d7a3d; }
+    .sys-item.active .hub-item-title { color: #ffffff; font-weight: 600; }
+    .sys-item.active .sys-val { color: #dcfce7; }
+
+    .sys-pane { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .sys-back { display: none; background: none; border: none; padding: 0; cursor: pointer; font: inherit; font-size: var(--text-sm); }
+    .sys-pane-head { display: flex; align-items: center; gap: 14px; }
+    .sys-pane-head .nav-chip { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+    .sys-pane-head .nav-chip svg { width: 22px; height: 22px; }
+    .sys-pane-head h2 { margin: 0; font-size: 24px; }
+    .sys-pane-head p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--text-md); }
+    #sys-pane-body { display: flex; flex-direction: column; gap: 20px; }
+
+    .sys-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .sys-card {
+        display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px;
+        background: var(--bg-alt); border: 1px solid var(--border); color: var(--text-primary);
+        text-decoration: none; text-align: left; font: inherit; cursor: pointer;
+    }
+    a.sys-card:hover, button.sys-card:hover { border-color: var(--border-strong); background: var(--hover-bg); }
+    .sys-card b { font-size: var(--text-md); font-weight: 600; }
+    .sys-card span { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.5; }
+    .sys-card .sys-on { color: var(--success); font-weight: 600; }
+    .sys-card .sys-off { color: var(--warning); font-weight: 600; }
+    .sys-on { color: var(--success); font-weight: 600; }
+    .sys-autoboot { padding: 11px 14px; border-radius: 10px; margin: 0 0 14px; font-size: var(--text-sm); line-height: 1.6; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sys-autoboot.on { background: var(--success-bg, rgba(34,197,94,0.1)); border: 1px solid var(--success); color: var(--text-primary); }
+    .sys-autoboot.warn { background: var(--yellow-bg, rgba(234,179,8,0.1)); border: 1px solid var(--warning); color: var(--text-primary); }
+    .sys-autoboot .work-btn { margin-left: auto; }
+    .sys-model-picker { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin: -4px 0 14px; }
+    .sys-model-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+    .sys-model-row:last-of-type { border-bottom: none; }
+    /* Footer row of the change-model picker: the door to /recipes (operator,
+       15-dic). Tinted background so it reads as its own block under the model
+       rows instead of blending into them ("dale un color de fondo"). */
+    .sys-picker-footer { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(104, 202, 102, 0.08); }
+    /* Quick switch (System > Brain): slot cards mirroring /recipes' Model
+       Switcher look with local classes - neither page depends on the other. */
+    .sys-switcher-summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: var(--bg-alt); border: 1px solid rgba(104, 202, 102, 0.35); font-weight: 600; color: var(--text-primary); flex-wrap: wrap; }
+    .sys-switcher-summary::-webkit-details-marker { display: none; }
+    .sys-slot-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: var(--bg-alt); }
+    .sys-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 8px; }
+    .sys-slot-port { font-weight: 700; color: var(--text-primary); }
+    .sys-slot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sys-slot-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; background: var(--code-bg, rgba(255, 255, 255, 0.04)); border: 1px solid var(--border); font-size: var(--text-sm); }
+    .sys-slot-chip.is-serving { border-color: var(--success); }
+    .sys-model-name { font-size: var(--text-sm); min-width: 0; }
+
+    .sys-rows { padding: 0; overflow: hidden; }
+    .sys-row { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .sys-row:first-child { border-top: none; }
+    .sys-row .nav-chip { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+    .sys-row-text { display: flex; flex-direction: column; flex: 1 1 220px; min-width: 0; }
+    .sys-row-text b { font-size: var(--text-md); font-weight: 600; overflow-wrap: anywhere; }
+    .sys-row-text span { font-size: var(--text-xs); color: var(--text-muted); overflow-wrap: anywhere; }
+    .sys-row-meta { font-size: var(--text-xs); color: var(--text-muted); }
+    .sys-row .work-btn { height: 32px; padding: 0 12px; font-size: var(--text-sm); }
+    .sys-note { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+    .sys-quiet { padding: 16px; color: var(--text-muted); font-size: var(--text-md); }
+    .sys-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sys-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+    .sys-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-xs); color: var(--text-muted); }
+    .sys-form input, .sys-soul textarea {
+        height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--page-bg); color: var(--text-primary); font: inherit; font-size: var(--text-md);
+    }
+    .sys-form input::placeholder { color: var(--text-muted); opacity: 0.6; font-weight: 400; }
+    .sys-form .sys-wide { grid-column: 1 / -1; }
+    .sys-form-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .sys-form-foot .work-btn { flex: none; }
+    .sys-soul { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+    .sys-soul textarea { height: auto; min-height: 220px; padding: 12px; line-height: 1.55; resize: vertical; }
+    .sys-msg { font-size: var(--text-sm); color: var(--text-muted); }
+    .sys-msg.bad { color: var(--danger); }
+    .sys-switch { min-width: 64px; }
+    .sys-switch.on { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+
+    /* Model Lens */
+    .sys-lens-roles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+    .sys-lens-role { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); font-size: var(--text-sm); cursor: pointer; }
+    .sys-lens-role:hover { border-color: var(--text-muted); color: var(--text-primary); }
+    .sys-lens-role.active { background: rgba(99,102,241,0.14); border-color: rgba(99,102,241,0.55); color: var(--text-primary); }
+    .sys-lens-h { margin: 18px 0 -8px 6px; }
+    .sys-lens-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
+    .sys-lens-tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg-alt); display: flex; flex-direction: column; gap: 2px; }
+    .sys-lens-val { font-size: var(--type-stat); font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .sys-lens-lbl { font-size: var(--text-xs); color: var(--text-muted); }
+    .sys-lens-hint { font-size: var(--text-2xs); color: var(--text-muted); opacity: 0.75; }
+    .sys-lens-reason { white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; font-size: 12.5px; line-height: 1.5; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 14px 0 0; color: var(--text-primary); }
+    .sys-lens-notes { margin-top: 18px; font-size: 12.5px; color: var(--text-muted); }
+    .sys-lens-notes summary { cursor: pointer; }
+    .sys-lens-notes ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; }
+
+    /* Trace (Phase 2) - normalized rows, shared vocabulary with Comms */
+    .sys-trace-list { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .sys-trace-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); font-size: var(--text-sm); flex-wrap: wrap; }
+    .sys-trace-row:first-child { border-top: 0; }
+    .sys-trace-row.bad { background: rgba(239,68,68,0.06); }
+    .sys-trace-ic { flex: none; width: 1.2em; text-align: center; color: var(--text-muted); }
+    .sys-trace-row.bad .sys-trace-ic { color: var(--danger); }
+    .sys-trace-name { font-weight: 600; color: var(--text-primary); font-family: var(--mono, monospace); }
+    .sys-trace-detail { color: var(--text-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .sys-trace-dur { margin-left: auto; flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: var(--text-xs); }
+    .sys-trace-err { padding: 4px 12px 8px 34px; color: var(--danger); font-size: var(--text-xs); }
+    .sys-trace-kind { flex: none; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; padding: 1px 5px; border-radius: 5px; border: 1px solid currentColor; opacity: 0.85; }
+    .sys-trace-kind.subagent { color: #a855f7; }
+    .sys-trace-kind.background { color: #f59e0b; }
+    .sys-trace-kind.approval { color: #ef4444; }
+    .tl-spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--text-muted); border-top-color: transparent; border-radius: 50%; animation: sysspin 0.7s linear infinite; }
+    @keyframes sysspin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+        .sys-split { grid-template-columns: minmax(0, 1fr); }
+        /* phone: the list is the page; a section opens over it */
+        .sys-pane { display: none; }
+        .sys.open .sys-side { display: none; }
+        .sys.open .sys-pane { display: flex; }
+        .sys-back { display: inline-flex; }
+        /* nothing is "chosen" while the list is the page */
+        .sys:not(.open) .sys-item.active { background: transparent; }
+        .sys:not(.open) .sys-item.active .hub-item-title { color: var(--text-primary); font-weight: 500; }
+        .sys:not(.open) .sys-item.active .sys-val { color: var(--text-muted); }
+        .sys-val { max-width: 110px; }
+        .sys-form { grid-template-columns: 1fr; }
+    }
+</style>
+
+            
+            <footer class="app-footer">
+                Spark Inference · v1.0.902 · HEAD
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Styled replacement for the native window.alert() - browser alerts
+        // can't be themed at all (OS chrome), so every call site in the app
+        // uses this instead, for a consistent dark-card look.
+        function _escapeForAppAlert(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Real bug this works around (same fix already applied per-page in
+        // dashboard/hermes/admin's own copies of this function, but never
+        // here in base.html itself - the actual gap this closes, since
+        // loadSparkSetupStatus() below runs on EVERY page via base.html,
+        // including ones with no local copy of this helper, like Recipes):
+        // the port multiplexer in front of Flask (app/port_multiplexer.py)
+        // proxies each client TLS connection over its own raw TCP relay to
+        // Flask's internal port - if that relay's backend side goes idle
+        // long enough and Werkzeug's dev server closes the connection
+        // first, the relay tears down BOTH sides immediately. The browser
+        // doesn't know yet and can try to reuse that now-dead keep-alive
+        // connection for the next fetch, which fails with a bare
+        // NetworkError - a stale-keep-alive race, not a real backend failure.
+        //
+        // Install the mitigation at the ONE real choke point: wrap window.fetch
+        // so every same-origin GET on EVERY page (this shell and the standalone
+        // iframe pages - missions/kanban/agent-audit - that call raw fetch())
+        // survives the teardown. Retry ONLY idempotent GETs, never a POST
+        // (retrying could double-send a write). Idempotent install so the Comms
+        // SPA, which wraps fetch too, doesn't double-wrap. This is why the
+        // standalone pages used to surface "Failed to load X / NetworkError"
+        // right after a restart/First Start while the SPA didn't.
+        if (!window.__muxFetchRetry) {
+            window.__muxFetchRetry = true;
+            const _rawFetch = window.fetch.bind(window);
+            window.fetch = function (input, init) {
+                const method = ((init && init.method)
+                    || (input && typeof input === 'object' && input.method) || 'GET').toUpperCase();
+                const url = typeof input === 'string' ? input : (input && input.url) || '';
+                const sameOrigin = url.startsWith('/') || url.startsWith(location.origin);
+                if (method !== 'GET' || !sameOrigin) return _rawFetch(input, init);
+                const attempt = (n) => _rawFetch(input, init).catch(err => {
+                    if (n > 0 && err instanceof TypeError) {
+                        return new Promise(r => setTimeout(r, 300)).then(() => attempt(n - 1));
+                    }
+                    throw err;
+                });
+                return attempt(2);
+            };
+        }
+
+        // Kept for callers that use it explicitly; the global wrap above already
+        // covers raw fetch(), so this is now just an extra, harmless layer.
+        async function fetchWithRetry(url, options, retries = 1) {
+            try {
+                return await fetch(url, options);
+            } catch (e) {
+                if (retries > 0) {
+                    await new Promise(r => setTimeout(r, 300));
+                    return fetchWithRetry(url, options, retries - 1);
+                }
+                throw e;
+            }
+        }
+
+        // Shared thresholds for any usage-percent bar/indicator in this app:
+        // green up to 50%, orange up to 85%, red beyond that. Global (not
+        // page-scoped) since it's used by both Spark Control's Memory card
+        // and Control's Disk Storage card.
+        function usagePercentColor(percent) {
+            if (percent > 85) return SPARK_TOKENS['danger'];
+            if (percent > 50) return SPARK_TOKENS['warning'];
+            return 'var(--primary)';
+        }
+
+        function showAppAlert(message) {
+            document.querySelectorAll('.app-alert-overlay').forEach(m => m.remove());
+
+            let text = String(message);
+            // First-boot friendliness: the raw "Cannot connect to agent at
+            // host:port (after N attempts)" is expected before the Spark Agent
+            // is installed - reword it into a calm setup hint (info, not a red
+            // error) pointing at where to install it, instead of alarming a
+            // brand-new user mid-setup. Applies wherever this error surfaces.
+            const _agentDown = text.match(/Cannot connect to agent at\s+([^\s(]+)\s*\(after \d+ attempts?\)/i);
+            if (_agentDown) {
+                text = `The Spark Agent isn't reachable yet (${_agentDown[1]}).\n\n`
+                    + `If you're still setting up, install and start it first: `
+                    + `Control → 🤖 Telemetry Agent → Install Agent. The crew and `
+                    + `models run through the agent, so it comes before the Hermes steps.`;
+            }
+            const firstLine = text.split('\n')[0];
+            let variant = 'info';
+            if (/^(✅|✓)/.test(firstLine) || /success/i.test(firstLine)) variant = 'success';
+            else if (/^(❌|⚠️)/.test(firstLine) || /error|fail/i.test(firstLine)) variant = 'error';
+
+            const icons = { success: '✅', error: '⚠️', info: 'ℹ️' };
+            const borderColors = { success: SPARK_TOKENS['primary'], error: SPARK_TOKENS['danger'], info: SPARK_TOKENS['info'] };
+
+            const overlay = document.createElement('div');
+            overlay.className = 'app-alert-overlay';
+            overlay.style.cssText = `
+                position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+                display: flex; align-items: center; justify-content: center;
+                z-index: 20000; padding: 20px;
+            `;
+
+            const box = document.createElement('div');
+            box.className = 'card';
+            box.style.cssText = `max-width: 420px; width: 100%; border-left: 3px solid ${borderColors[variant]};`;
+
+            box.innerHTML = `
+                <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px;">
+                    <div style="font-size: 1.4rem; line-height: 1;">${icons[variant]}</div>
+                    <div style="flex: 1; min-width: 0; color: var(--text-primary); font-size: var(--text-lg); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;">${_escapeForAppAlert(text)}</div>
+                </div>
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="btn btn-primary" id="app-alert-ok" style="min-width: 90px;">OK</button>
+                </div>
+            `;
+
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+
+            const close = () => {
+                overlay.remove();
+                document.removeEventListener('keydown', escHandler);
+            };
+            const escHandler = (e) => { if (e.key === 'Escape') close(); };
+            document.getElementById('app-alert-ok').onclick = close;
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+            document.addEventListener('keydown', escHandler);
+            document.getElementById('app-alert-ok').focus();
+        }
+
+        // Styled replacement for the native window.confirm() - same card
+        // look as showAppAlert above, but with Cancel/Confirm buttons.
+        // Returns a Promise<boolean> so call sites can `await` it.
+        function showAppConfirm(message, confirmLabel = 'Confirm', danger = true) {
+            return new Promise((resolve) => {
+                document.querySelectorAll('.app-alert-overlay').forEach(m => m.remove());
+
+                const overlay = document.createElement('div');
+                overlay.className = 'app-alert-overlay';
+                overlay.style.cssText = `
+                    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+                    display: flex; align-items: center; justify-content: center;
+                    z-index: 20000; padding: 20px;
+                `;
+
+                const box = document.createElement('div');
+                box.className = 'card';
+                box.style.cssText = `max-width: 420px; width: 100%; border-left: 3px solid ${danger ? SPARK_TOKENS['danger'] : SPARK_TOKENS['info']};`;
+
+                box.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px;">
+                        <div style="font-size: 1.4rem; line-height: 1;">${danger ? '⚠️' : 'ℹ️'}</div>
+                        <div style="flex: 1; min-width: 0; color: var(--text-primary); font-size: var(--text-lg); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;">${_escapeForAppAlert(message)}</div>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                        <button class="btn btn-secondary" id="app-confirm-cancel" style="min-width: 90px;">Cancel</button>
+                        <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="app-confirm-ok" style="min-width: 90px;">${confirmLabel}</button>
+                    </div>
+                `;
+
+                overlay.appendChild(box);
+                document.body.appendChild(overlay);
+
+                const finish = (result) => {
+                    overlay.remove();
+                    document.removeEventListener('keydown', escHandler);
+                    resolve(result);
+                };
+                const escHandler = (e) => { if (e.key === 'Escape') finish(false); };
+                document.getElementById('app-confirm-cancel').onclick = () => finish(false);
+                document.getElementById('app-confirm-ok').onclick = () => finish(true);
+                overlay.addEventListener('click', (e) => { if (e.target === overlay) finish(false); });
+                document.addEventListener('keydown', escHandler);
+                document.getElementById('app-confirm-ok').focus();
+            });
+        }
+
+        // Single-line text input, same visual language as showAppConfirm -
+        // resolves the typed string, or null on Cancel/Escape (never an
+        // empty string vs. null ambiguity). placeholder pre-fills the
+        // input so a fast Enter still submits something sensible.
+        function showAppPrompt(message, confirmLabel = 'OK', placeholder = '') {
+            return new Promise((resolve) => {
+                document.querySelectorAll('.app-alert-overlay').forEach(m => m.remove());
+
+                const overlay = document.createElement('div');
+                overlay.className = 'app-alert-overlay';
+                overlay.style.cssText = `
+                    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+                    display: flex; align-items: center; justify-content: center;
+                    z-index: 20000; padding: 20px;
+                `;
+
+                const box = document.createElement('div');
+                box.className = 'card';
+                box.style.cssText = `max-width: 420px; width: 100%; border-left: 3px solid var(--info);`;
+
+                box.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px;">
+                        <div style="font-size: 1.4rem; line-height: 1;">ℹ️</div>
+                        <div style="flex: 1; min-width: 0; color: var(--text-primary); font-size: var(--text-lg); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;">${_escapeForAppAlert(message)}</div>
+                    </div>
+                    <input type="text" id="app-prompt-input" placeholder="${_escapeForAppAlert(placeholder)}" style="width: 100%; box-sizing: border-box; padding: 9px 12px; margin-bottom: 16px; background: var(--bg-alt); border: 1px solid var(--border-strong); border-radius: 4px; color: var(--text-primary); font-size: var(--text-lg);">
+                    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                        <button class="btn btn-secondary" id="app-prompt-cancel" style="min-width: 90px;">Cancel</button>
+                        <button class="btn btn-primary" id="app-prompt-ok" style="min-width: 90px;">${confirmLabel}</button>
+                    </div>
+                `;
+
+                overlay.appendChild(box);
+                document.body.appendChild(overlay);
+
+                const input = document.getElementById('app-prompt-input');
+                const finish = (result) => {
+                    overlay.remove();
+                    document.removeEventListener('keydown', escHandler);
+                    resolve(result);
+                };
+                const escHandler = (e) => { if (e.key === 'Escape') finish(null); };
+                document.getElementById('app-prompt-cancel').onclick = () => finish(null);
+                document.getElementById('app-prompt-ok').onclick = () => finish(input.value.trim());
+                input.addEventListener('keydown', (e) => { if (e.key === 'Enter') finish(input.value.trim()); });
+                overlay.addEventListener('click', (e) => { if (e.target === overlay) finish(null); });
+                document.addEventListener('keydown', escHandler);
+                input.focus();
+            });
+        }
+
+        // Stronger variant of showAppConfirm() for genuinely irreversible,
+        // wide-blast-radius actions (Control's Purge buttons) - the Confirm
+        // button stays disabled until the exact requiredText is typed, so a
+        // reflexive click/Enter can't trigger it the way a plain Cancel/
+        // Confirm dialog can.
+        function showAppConfirmTyped(message, confirmLabel, requiredText) {
+            return new Promise((resolve) => {
+                document.querySelectorAll('.app-alert-overlay').forEach(m => m.remove());
+
+                const overlay = document.createElement('div');
+                overlay.className = 'app-alert-overlay';
+                overlay.style.cssText = `
+                    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+                    display: flex; align-items: center; justify-content: center;
+                    z-index: 20000; padding: 20px;
+                `;
+
+                const box = document.createElement('div');
+                box.className = 'card';
+                box.style.cssText = `max-width: 420px; width: 100%; border-left: 3px solid var(--danger);`;
+
+                box.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 1.4rem; line-height: 1;">⚠️</div>
+                        <div style="flex: 1; min-width: 0; color: var(--text-primary); font-size: var(--text-lg); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;">${_escapeForAppAlert(message)}</div>
+                    </div>
+                    <p style="margin: 0 0 8px 0; font-size: var(--text-md); color: var(--text-muted);">Type <strong style="color: var(--danger);">${requiredText}</strong> to confirm:</p>
+                    <input type="text" id="app-confirm-typed-input" autocomplete="off" spellcheck="false" style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--palette-75); color: var(--text-primary); margin-bottom: 16px; box-sizing: border-box; font-family: var(--mono);">
+                    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                        <button class="btn btn-secondary" id="app-confirm-typed-cancel" style="min-width: 90px;">Cancel</button>
+                        <button class="btn btn-danger" id="app-confirm-typed-ok" style="min-width: 90px;" disabled>${confirmLabel}</button>
+                    </div>
+                `;
+
+                overlay.appendChild(box);
+                document.body.appendChild(overlay);
+
+                const input = document.getElementById('app-confirm-typed-input');
+                const okBtn = document.getElementById('app-confirm-typed-ok');
+
+                const finish = (result) => {
+                    overlay.remove();
+                    document.removeEventListener('keydown', escHandler);
+                    resolve(result);
+                };
+                const escHandler = (e) => { if (e.key === 'Escape') finish(false); };
+
+                input.addEventListener('input', () => {
+                    okBtn.disabled = input.value !== requiredText;
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && input.value === requiredText) finish(true);
+                });
+
+                document.getElementById('app-confirm-typed-cancel').onclick = () => finish(false);
+                okBtn.onclick = () => { if (input.value === requiredText) finish(true); };
+                overlay.addEventListener('click', (e) => { if (e.target === overlay) finish(false); });
+                document.addEventListener('keydown', escHandler);
+                input.focus();
+            });
+        }
+
+        async function loadDeploymentInfo() {
+            try {
+                const response = await fetchWithRetry('/spark-inference/api/admin/config/settings');
+                const data = await response.json();
+
+                if (data.success && data.settings.deployment) {
+                    const mode = (data.settings.deployment.mode || 'LOCAL').toUpperCase();
+                    const host = data.settings.deployment.target_host || '';
+                    // Show the host only when it adds information (REMOTE) - in
+                    // LOCAL it's just "localhost", which is noise.
+                    const showHost = mode !== 'LOCAL' && host && host !== 'localhost';
+                    const infoText = showHost ? `MODE: ${mode} • ${host}` : `MODE: ${mode}`;
+                    const di = document.getElementById('deployment-info');
+                    di.textContent = infoText;
+                    // Full value in a tooltip - the strip truncates with an
+                    // ellipsis when the header is tight, so hover shows it whole.
+                    di.title = `Deployment ${infoText}`;
+                }
+            } catch (error) {
+                console.error('Error loading deployment info:', error);
+                const di = document.getElementById('deployment-info');
+                di.textContent = 'Config: Error';
+                di.title = 'Deployment config could not be read';
+            }
+        }
+
+        let agentHealthData = null;
+
+        async function checkAgentHealth() {
+            try {
+                const healthResponse = await fetchWithRetry('/spark-inference/api/admin/agent/health');
+                const healthData = await healthResponse.json();
+
+                if (healthData.status === 'healthy') {
+                    agentHealthData = healthData;
+                    const memory = healthData.metrics?.memory || {};
+                    const cpu = healthData.metrics?.cpu || {};
+                    const disk = healthData.metrics?.disk || {};
+
+                    updateMetricIndicator('vram', memory.percent || 0, `VRAM: ${(memory.used_gb || 0).toFixed(1)}/${(memory.total_gb || 0).toFixed(1)}GB`);
+                    updateMetricIndicator('storage', disk.percent || 0, `Storage: ${(disk.used_gb || 0).toFixed(0)}/${(disk.total_gb || 0).toFixed(0)}GB`);
+                    updateMetricIndicator('cpu', cpu.percent || 0, `CPU: ${cpu.percent || 0}%`);
+                    updateAgentStatusIndicator('online', healthData);
+                } else if (healthData.status === 'unhealthy') {
+                    setAllMetricsStatus('warning', 'Unhealthy');
+                    updateAgentStatusIndicator('unhealthy', healthData);
+                } else {
+                    setAllMetricsStatus('offline', healthData.error || 'Offline');
+                    updateAgentStatusIndicator('offline', healthData);
+                }
+            } catch (error) {
+                setAllMetricsStatus('offline', 'Offline');
+                updateAgentStatusIndicator('offline', null);
+            }
+        }
+
+        // Real, confirmed gap this fixes: "● Online" in the header was a
+        // static string in the HTML, never touched by any script anywhere -
+        // it always showed green regardless of whether the Spark Agent was
+        // actually reachable. Now driven by the same health check that
+        // already runs every 5s for the Memory/CPU indicator next to it;
+        // clicking it opens a real modal (showAgentStatusModal below) with
+        // connectivity, running models, and both processes' own memory.
+        let _lastAgentStatusConnectivity = 'unknown';
+        let _lastAgentStatusHealthData = null;
+        let _lastAgentStatusModelsLine = 'Models loaded: checking...';
+
+        async function updateAgentStatusIndicator(connectivity, healthData) {
+            const el = document.getElementById('agent-status');
+            if (!el) return;
+
+            const labels = { online: '● Online', unhealthy: '● Degraded', offline: '● Offline' };
+            const colors = { online: 'var(--primary)', unhealthy: SPARK_TOKENS['warning'], offline: SPARK_TOKENS['danger'] };
+            el.textContent = labels[connectivity] || '● Unknown';
+            el.style.color = colors[connectivity] || SPARK_TOKENS['text-dim'];
+            el.onclick = showAgentStatusModal;
+
+            _lastAgentStatusConnectivity = connectivity;
+            _lastAgentStatusHealthData = healthData;
+
+            try {
+                // Self-improvement scan round 3: this used to call the
+                // full /api/recipes/list (whole-table load + an N+1 per
+                // preset) every 5s just to read is_running off whichever
+                // presets happened to be running - running-summary is a
+                // short-TTL cached, single-join endpoint built for exactly
+                // this.
+                const res = await fetch('/spark-inference/api/recipes/running-summary');
+                const data = await res.json();
+                const running = data.running || [];
+                if (running.length === 0) {
+                    _lastAgentStatusModelsLine = 'Models loaded: none currently running';
+                } else {
+                    const lines = running.map(r => `  • ${r.name} (${r.model_name || 'unknown model'}) - ${r.engine_name || 'unknown engine'}, port ${r.engine_base_port || '?'}`);
+                    _lastAgentStatusModelsLine = `Models loaded (${running.length}):\n${lines.join('\n')}`;
+                }
+            } catch (e) {
+                // Keep whatever the previous successful check found - a
+                // transient failed models lookup shouldn't blank out
+                // otherwise-good information the next modal open would show.
+            }
+        }
+
+        function _procMemSummary(proc) {
+            if (!proc || proc.rss_mb == null) return 'unavailable';
+            const uptimeStr = proc.uptime_seconds != null ? formatUptime(proc.uptime_seconds) : '?';
+            return `${proc.rss_mb} MB RSS · PID ${proc.pid ?? '?'} · up ${uptimeStr}`;
+        }
+
+        // formatUptime already exists in admin/index.html for the same
+        // purpose but this header is shared by every page - can't assume
+        // that script is loaded, so a small local copy lives here too.
+        function formatUptime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            if (h > 0) return `${h}h ${m}m`;
+            return `${m}m`;
+        }
+
+        async function showAgentStatusModal() {
+            document.querySelectorAll('.app-alert-overlay').forEach(m => m.remove());
+
+            const connectivity = _lastAgentStatusConnectivity;
+            const healthData = _lastAgentStatusHealthData;
+            const connectivityLine = {
+                online: '✅ Spark Agent: reachable and healthy',
+                unhealthy: '⚠️ Spark Agent: reachable but reporting unhealthy',
+                offline: '❌ Spark Agent: unreachable'
+            }[connectivity] || 'Spark Agent: status unknown';
+
+            // Deployment mode/host - explains WHERE each process below is
+            // actually running (in LOCAL mode both are the same machine;
+            // in REMOTE mode this app and the Spark Agent are on two
+            // different hosts entirely).
+            let modeLine = 'Deployment mode: unknown';
+            try {
+                const cfgRes = await fetch('/spark-inference/api/admin/config/settings');
+                const cfgData = await cfgRes.json();
+                const dep = cfgData.settings?.deployment || {};
+                const mode = dep.mode || 'LOCAL';
+                modeLine = mode === 'REMOTE'
+                    ? `Deployment mode: REMOTE - this app runs separately from spark (${dep.target_host || '?'})`
+                    : 'Deployment mode: LOCAL - this app and the Spark Agent run on the same machine';
+            } catch (e) {
+                // Keep the "unknown" fallback.
+            }
+
+            const agentProc = healthData?.agent_process;
+            const appProc = healthData?.flask_app_process;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'app-alert-overlay';
+            overlay.style.cssText = `
+                position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+                display: flex; align-items: center; justify-content: center;
+                z-index: 20000; padding: 20px;
+            `;
+            const box = document.createElement('div');
+            box.className = 'card';
+            box.style.cssText = 'max-width: 480px; width: 100%; border-left: 3px solid var(--primary);';
+            box.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 style="margin: 0; font-size: var(--text-xl);">Spark Agent Status</h3>
+                    <button id="agent-status-modal-close-x" style="background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; line-height: 1;">×</button>
+                </div>
+                <div style="font-size: var(--text-md); color: var(--text-primary); line-height: 1.7; white-space: pre-wrap;">${_escapeForAppAlert(connectivityLine)}
+
+${_escapeForAppAlert(modeLine)}
+
+${_escapeForAppAlert(_lastAgentStatusModelsLine)}
+
+<strong>Process memory:</strong>
+  • Spark Agent (spark): ${_escapeForAppAlert(_procMemSummary(agentProc))}
+  • This app / Flask (wherever it runs): ${_escapeForAppAlert(_procMemSummary(appProc))}</div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                    <button class="btn btn-primary" id="agent-status-modal-close" style="min-width: 90px;">Close</button>
+                </div>
+            `;
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+
+            const close = () => overlay.remove();
+            document.getElementById('agent-status-modal-close').onclick = close;
+            document.getElementById('agent-status-modal-close-x').onclick = close;
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        }
+
+        const METRIC_STATUS_COLORS = {
+            'healthy': SPARK_TOKENS['success'],
+            'warning': SPARK_TOKENS['warning'],
+            'critical': SPARK_TOKENS['danger'],
+            'offline': SPARK_TOKENS['danger']
+        };
+
+        // Each of the 3 header metrics (VRAM/Storage/CPU) is judged only by
+        // its OWN percentage now, not a single combined dot borrowing
+        // memory's color for all three - real, confirmed gap this fixes:
+        // CPU could be pegged at 100% while the shared dot stayed green
+        // because it only ever reflected memory pressure.
+        function updateMetricIndicator(prefix, percent, text) {
+            const dot = document.getElementById(`${prefix}-health-dot`);
+            const label = document.getElementById(`${prefix}-health-text`);
+            if (!dot || !label) return;
+            const status = percent > 85 ? 'critical' : (percent > 50 ? 'warning' : 'healthy');
+            dot.style.background = METRIC_STATUS_COLORS[status];
+            label.textContent = text;
+        }
+
+        // Agent unreachable/unhealthy - no real per-metric percentages to
+        // judge, so all three dots share the same status color instead of
+        // showing stale numbers next to a dot that no longer means anything.
+        function setAllMetricsStatus(status, text) {
+            ['vram', 'storage', 'cpu'].forEach(prefix => {
+                const dot = document.getElementById(`${prefix}-health-dot`);
+                const label = document.getElementById(`${prefix}-health-text`);
+                if (!dot || !label) return;
+                dot.style.background = METRIC_STATUS_COLORS[status] || SPARK_TOKENS['text-dim'];
+                label.textContent = text;
+            });
+        }
+
+        function showAgentHealthDetails() {
+            if (!agentHealthData) {
+                showAppAlert('Agent health data not available yet. Please wait a moment.');
+                return;
+            }
+
+            const modalId = 'agent-health-modal-' + Date.now();
+            const modal = document.createElement('div');
+            modal.id = modalId;
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.85);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                padding: 20px;
+            `;
+
+            const closeModal = () => {
+                const el = document.getElementById(modalId);
+                if (el) el.remove();
+            };
+
+            const metrics = agentHealthData.metrics || {};
+            const memory = metrics.memory || {};
+            const cpu = metrics.cpu || {};
+            const disk = metrics.disk || {};
+
+            modal.innerHTML = `
+                <div style="background: var(--on-primary); border-radius: 12px; padding: 24px; max-width: 600px; width: 100%; border: 1px solid rgba(76,175,80,0.2);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0; color: var(--success);">Spark Agent Health</h2>
+                        <button onclick="document.getElementById('${modalId}').remove()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: var(--text-dim);">✕</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div style="background: var(--panel-bg); padding: 12px; border-radius: 8px;">
+                            <p style="margin: 0 0 8px 0; color: var(--text-dim); font-size: var(--text-xs); text-transform: uppercase;">Memory</p>
+                            <p style="margin: 0; color: ${usagePercentColor(memory.percent || 0)}; font-weight: 600; font-size: var(--text-xl);">${memory.used_gb?.toFixed(1) || 0}/${memory.total_gb?.toFixed(1) || 0} GB</p>
+                            <div style="width: 100%; height: 4px; background: var(--border-strong); border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                <div style="width: ${((memory.used_gb || 0) / (memory.total_gb || 1)) * 100}%; height: 100%; background: ${usagePercentColor(memory.percent || 0)};"></div>
+                            </div>
+                            <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: var(--text-sm);">${memory.percent || 0}% used</p>
+                        </div>
+
+                        <div style="background: var(--panel-bg); padding: 12px; border-radius: 8px;">
+                            <p style="margin: 0 0 8px 0; color: var(--text-dim); font-size: var(--text-xs); text-transform: uppercase;">CPU</p>
+                            <p style="margin: 0; color: var(--success); font-weight: 600; font-size: var(--text-xl);">${cpu.percent || 0}%</p>
+                            <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: var(--text-sm);">Cores: ${cpu.cores || 0}</p>
+                        </div>
+
+                        <div style="background: var(--panel-bg); padding: 12px; border-radius: 8px;">
+                            <p style="margin: 0 0 8px 0; color: var(--text-dim); font-size: var(--text-xs); text-transform: uppercase;">Disk</p>
+                            <p style="margin: 0; color: ${usagePercentColor(disk.percent || 0)}; font-weight: 600; font-size: var(--text-xl);">${disk.used_gb?.toFixed(1) || 0}/${disk.total_gb?.toFixed(1) || 0} GB</p>
+                            <div style="width: 100%; height: 4px; background: var(--border-strong); border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                                <div style="width: ${((disk.used_gb || 0) / (disk.total_gb || 1)) * 100}%; height: 100%; background: ${usagePercentColor(disk.percent || 0)};"></div>
+                            </div>
+                            <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: var(--text-sm);">${disk.percent || 0}% used</p>
+                        </div>
+
+                        <div style="background: var(--panel-bg); padding: 12px; border-radius: 8px;">
+                            <p style="margin: 0 0 8px 0; color: var(--text-dim); font-size: var(--text-xs); text-transform: uppercase;">Load Average</p>
+                            <p style="margin: 0; color: var(--success); font-weight: 600; font-size: var(--text-lg);">${(cpu.load_avg?.[0] || 0).toFixed(2)}</p>
+                            <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: var(--text-sm);">1m avg</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                        <button class="btn btn-primary" onclick="document.getElementById('${modalId}').remove()" style="width: 100%;">Close</button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        // Check agent health every 5 seconds
+        // Real, confirmed waste this fixes: a since-removed refreshStatus()
+        // duplicated this exact same call (it did nothing but call
+        // checkAgentHealth() itself) on its own separate 5s interval AND
+        // its own initial call - every page in the whole app was firing
+        // checkAgentHealth() (and everything it fetches, including
+        // /api/recipes/list for the header's "Models loaded" count) TWICE
+        // every 5 seconds, indefinitely, for as long as the tab stayed
+        // open. Confirmed live via an instrumented fetch() wrapper.
+        setInterval(checkAgentHealth, 5000);
+
+        // Initial checks
+        checkAgentHealth();
+        loadDeploymentInfo();
+        setInterval(loadDeploymentInfo, 30000);
+
+        // Global "Check Configuration" pill - configured from Spark Control
+        // (engine/deployment checks) and Control (tokens/connection), but
+        // shown in the header on every page so it never disappears just
+        // because you navigated away from either of those.
+        async function loadSparkSetupStatus() {
+            const btn = document.getElementById('spark-setup-status-btn');
+            const listEl = document.getElementById('spark-setup-status-list');
+            if (listEl) listEl.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Checking...</p>';
+            try {
+                const res = await fetchWithRetry('/spark-inference/api/engines/setup-status');
+                const data = await res.json();
+                const checks = data.checks || [];
+                const requiredAttention = checks.some(c => !c.optional && c.status !== 'ok');
+
+                // First-boot gate: the very first time status loads in a
+                // session, auto-open the guided wizard if a core blocker is
+                // unmet (mode / remote connection / agent). Runs once per load,
+                // respects a session dismiss, and never nags for merely-missing
+                // optional items or an engine you simply haven't launched yet.
+                if (!window.__fbwAutoChecked) {
+                    window.__fbwAutoChecked = true;
+                    maybeAutoOpenRoadmap(checks);
+                }
+
+                if (btn) {
+                    btn.className = `spark-status-pill ${requiredAttention ? 'warn' : 'on'}`;
+                    btn.innerHTML = requiredAttention
+                        ? '<span class="dot"></span>check it'
+                        : '<span class="dot"></span>Configured';
+                }
+                if (listEl) {
+                    listEl.innerHTML = checks.map(c => {
+                        // An unmet OPTIONAL item is "configure later", not a
+                        // fault: neutral grey dot, not the yellow attention one.
+                        const neutral = c.optional && c.status !== 'ok';
+                        const dotCls = (c.status === 'ok' || neutral) ? '' : 'attention';
+                        const dotStyle = neutral ? 'style="background: var(--text-muted); opacity: 0.5;"' : '';
+                        return `
+                        <div class="spark-setup-check-row">
+                            <span class="spark-setup-check-dot ${dotCls}" ${dotStyle}></span>
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary); font-size: var(--text-md);">${_escapeForAppAlert(c.label)}${c.optional ? ' <span style="color: var(--text-muted); font-weight: 400;">(optional)</span>' : ''}</div>
+                                <div style="color: var(--text-muted); font-size: var(--text-sm);">${_escapeForAppAlert(c.detail)}</div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Error loading setup status:', error);
+                if (listEl) listEl.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Failed to check configuration.</p>';
+            }
+        }
+
+        function openSparkSetupStatusModal() {
+            document.getElementById('spark-setup-status-modal-overlay').style.display = 'flex';
+            loadSparkSetupStatus();
+        }
+
+        function closeSparkSetupStatusModal() {
+            document.getElementById('spark-setup-status-modal-overlay').style.display = 'none';
+        }
+
+        // Launch the guided wizard from the status modal. If we are already on
+        // the admin page its wizard exists in the DOM - open it directly;
+        // otherwise navigate to Control with a hash the admin page acts on.
+        function openConfigWizardFromStatus() {
+            closeSparkSetupStatusModal();
+            if (typeof openConfigWizard === 'function'
+                && document.getElementById('config-wizard-modal-overlay')) {
+                if (typeof switchAdminTab === 'function') switchAdminTab('connection');
+                openConfigWizard();
+            } else {
+                window.location.href = '/spark-inference/admin/?tab=connection&wizard=1';
+            }
+        }
+
+        
+        // ---- Unified Setup Roadmap (bridges First Boot Wizard + Hermes First Start) ----
+        // Decide, once per session, whether to auto-open the roadmap. Reuses the
+        // box checks already fetched for the header pill: if a box blocker is
+        // unmet we KNOW setup isn't done and open straight away (the modal
+        // fetches full detail); only when the box side looks complete do we pay
+        // for the extra roadmap round trip to check the Hermes side.
+        function goToGuidedSetup() {
+            if (window.location.pathname !== '/spark-inference/setup/') window.location.href = '/spark-inference/setup/';
+        }
+
+        // Intentionally does NOT auto-navigate anywhere. The guided /setup page
+        // is reachable from the header setup pill, the /system group and any
+        // explicit "open setup" — but auto-redirecting the landing hijacked a
+        // working install: the roadmap can read "not ready" even when the crew
+        // works (e.g. recipe_configured checks an app-side recipe_id that is
+        // empty when Sparky is served via a custom provider), which bounced the
+        // operator off their landing so Sparky never loaded. Kept as a no-op so
+        // existing callers stay valid.
+        function maybeAutoOpenRoadmap(boxChecks) { /* no auto-open / no redirect */ }
+
+        // The old read-only roadmap modal is replaced by the guided /setup page;
+        // every explicit "open setup" now sends you there.
+        function openOnboardingRoadmap(preloaded) {
+            goToGuidedSetup();
+        }
+
+        function closeOnboardingRoadmap() {
+            const ov = document.getElementById('onboarding-roadmap-overlay');
+            if (ov) ov.style.display = 'none';
+            try { sessionStorage.setItem('onboarding-dismissed', '1'); } catch (e) {}
+        }
+
+        async function loadOnboardingRoadmap() {
+            const body = document.getElementById('onboarding-roadmap-body');
+            if (body) body.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Checking…</p>';
+            try {
+                const res = await fetch('/spark-inference/api/onboarding/roadmap');
+                renderOnboardingRoadmap(await res.json());
+            } catch (e) {
+                if (body) body.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Failed to load the roadmap.</p>';
+            }
+        }
+
+        function _onbItemRow(it) {
+            const neutral = it.optional && it.status !== 'ok';
+            const color = it.status === 'ok' ? 'var(--success)' : (neutral ? 'var(--text-muted)' : SPARK_TOKENS['warning']);
+            const opacity = neutral ? '0.5' : '1';
+            const mark = it.status === 'ok' ? '✓' : (neutral ? '○' : '!');
+            return `<div style="display: flex; gap: 10px; align-items: flex-start; padding: 5px 0;">
+                <span style="flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: ${color}; opacity: ${opacity}; color: var(--palette-60); font-weight: 700; font-size: var(--text-2xs); display: inline-flex; align-items: center; justify-content: center;">${mark}</span>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 600; color: var(--text-primary); font-size: var(--text-md);">${_escapeForAppAlert(it.label)}${it.optional ? ' <span style="color: var(--text-muted); font-weight: 400;">(optional)</span>' : ''}</div>
+                    <div style="color: var(--text-muted); font-size: var(--text-xs);">${_escapeForAppAlert(it.detail || '')}</div>
+                </div>
+            </div>`;
+        }
+
+        function renderOnboardingRoadmap(d) {
+            const prog = document.getElementById('onboarding-roadmap-progress');
+            const body = document.getElementById('onboarding-roadmap-body');
+            const next = document.getElementById('onboarding-roadmap-next');
+            if (!d || d.read_ok === false) {
+                if (prog) prog.innerHTML = '';
+                if (body) body.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 16px 0;">Couldn\'t read setup status right now — try Recheck.</p>';
+                if (next) next.innerHTML = '';
+                return;
+            }
+            const pct = d.percent || 0;
+            if (prog) {
+                prog.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 4px;">
+                        <span>${d.required_done} / ${d.required_total} required</span><span>${pct}%</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-alt); border-radius: 5px; overflow: hidden;">
+                        <div style="height: 100%; width: ${pct}%; background: ${d.ready ? 'var(--success)' : 'var(--primary)'}; transition: width 0.3s;"></div>
+                    </div>`;
+            }
+            if (body) {
+                body.innerHTML = (d.phases || []).map((ph, i) => {
+                    const icon = ph.done ? '✅' : (ph.blocked ? '🔒' : '⏳');
+                    const gotoLabel = ph.goto === 'wizard' ? 'Open First Boot Wizard' : 'Go to Hermes → Control';
+                    let inner;
+                    if (ph.blocked) {
+                        inner = '<p style="color: var(--text-muted); font-size: var(--text-sm); margin: 4px 0 0;">Finish Phase 1 first — the agent must be reachable before the crew can be set up.</p>';
+                    } else if (!ph.items || !ph.items.length) {
+                        inner = '<p style="color: var(--text-muted); font-size: var(--text-sm);">No checks.</p>';
+                    } else {
+                        inner = ph.items.map(_onbItemRow).join('');
+                    }
+                    return `<div style="border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; ${ph.blocked ? 'opacity: 0.75;' : ''}">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+                            <div style="font-weight: 700; color: var(--text-primary);">${icon} Phase ${i + 1} · ${_escapeForAppAlert(ph.label)}${ph.required_total ? ` <span style="color: var(--text-muted); font-weight: 400; font-size: var(--text-sm);">(${ph.required_done}/${ph.required_total})</span>` : ''}</div>
+                            ${ph.blocked ? '' : `<button class="btn btn-secondary" style="padding: 2px 10px; font-size: var(--text-xs);" onclick="onboardingGoto('${ph.goto}')">${gotoLabel} ↗</button>`}
+                        </div>
+                        ${inner}
+                    </div>`;
+                }).join('');
+            }
+            if (next) {
+                if (d.ready) {
+                    next.innerHTML = '<div style="background: rgba(104,202,102,0.12); border: 1px solid rgba(104,202,102,0.4); border-radius: 8px; padding: 10px 12px; color: var(--success); font-weight: 600;">✅ Setup complete — your crew is ready to work.</div>';
+                } else if (d.next) {
+                    const g = d.next.goto;
+                    next.innerHTML = `<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(104,202,102,0.10); border: 1px solid rgba(104,202,102,0.35); border-radius: 8px; padding: 10px 12px; flex-wrap: wrap;">
+                        <span style="color: var(--text-primary); font-size: var(--text-md);">▶ Next step: <strong>${_escapeForAppAlert(d.next.label)}</strong></span>
+                        <button class="btn btn-primary" style="padding: 4px 14px;" onclick="onboardingGoto('${g}')">${g === 'wizard' ? 'Open First Boot Wizard' : 'Go to Hermes'} ↗</button>
+                    </div>`;
+                } else {
+                    next.innerHTML = '';
+                }
+            }
+        }
+
+        function onboardingGoto(target) {
+            if (target === 'wizard') {
+                // Phase 1 is configured inline in the First Boot Wizard.
+                if (typeof openConfigWizard === 'function' && document.getElementById('config-wizard-modal-overlay')) {
+                    document.getElementById('onboarding-roadmap-overlay').style.display = 'none';
+                    if (typeof switchAdminTab === 'function') switchAdminTab('connection');
+                    openConfigWizard();
+                } else {
+                    window.location.href = '/spark-inference/admin/?tab=connection&wizard=1';
+                }
+            } else {
+                // Phase 2 (Hermes crew) is configured on the Hermes → Control view.
+                window.location.href = '/spark-inference/hermes/';
+            }
+        }
+        
+
+        loadSparkSetupStatus();
+        setInterval(loadSparkSetupStatus, 30000);
+
+        // Server Uptime function
+        let serverStartTime = null;
+
+        async function loadServerUptime() {
+            try {
+                const response = await fetch('/spark-inference/api/admin/server-uptime');
+                const data = await response.json();
+                if (data.start_time) {
+                    // Real, confirmed bug this fixes: SERVER_START_TIME (admin/
+                    // routes.py) is built with datetime.now(timezone.utc) - unlike
+                    // every other timestamp this app emits, it's ALREADY
+                    // timezone-aware, so .isoformat() already ends in "+00:00".
+                    // Blindly appending 'Z' here (the right fix for every OTHER,
+                    // naive timestamp in this app) produced "...+00:00Z" - not a
+                    // valid ISO string, a value AND a UTC designator at once -
+                    // which Date silently parses as Invalid Date, corrupting every
+                    // uptime field into NaN:NaN:NaN. Only append 'Z' when the
+                    // string doesn't already carry a timezone of its own.
+                    const hasTz = /[Zz]|[+-]\d{2}:?\d{2}$/.test(data.start_time);
+                    serverStartTime = new Date(hasTz ? data.start_time : data.start_time + 'Z');
+                    updateUptimeDisplay();
+                }
+            } catch (error) {
+                console.error('Error loading server uptime:', error);
+            }
+        }
+
+        function updateUptimeDisplay() {
+            if (!serverStartTime) return;
+
+            const now = new Date();
+            const diffMs = now - serverStartTime;
+            const diffSecs = Math.floor(diffMs / 1000);
+
+            const hours = Math.floor(diffSecs / 3600);
+            const minutes = Math.floor((diffSecs % 3600) / 60);
+            const seconds = diffSecs % 60;
+
+            const uptime = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const su = document.getElementById('server-uptime');
+            su.textContent = `Uptime: ${uptime}`;
+            su.title = `Server uptime: ${uptime} (hh:mm:ss)`;
+        }
+
+        // Load uptime and refresh every second
+        loadServerUptime();
+        setInterval(updateUptimeDisplay, 1000);
+
+        // ── Mobile navigation drawer ─────────────────────────────────────
+        // The sidebar is off-canvas <=768px; toggling `nav-open` on #app slides
+        // it in and shows the scrim. Closing on any nav tap keeps a phone from
+        // being stuck behind an open drawer after navigating.
+        function _mobileNavRoot() { return document.getElementById('app'); }
+        function _mobileNavToggleBtn() { return document.querySelector('.mobile-nav-toggle'); }
+        function openMobileNav() {
+            const app = _mobileNavRoot(); if (!app) return;
+            app.classList.add('nav-open');
+            // Without this, the background page can still scroll behind the
+            // fixed-position drawer while it's open - on a long page (like
+            // Comms) that reads as the drawer itself "not staying put"
+            // (momentum/rubber-band scroll bleeding through, content
+            // shifting behind the scrim). Lock it while open, restore the
+            // exact previous value on close rather than assuming ''.
+            document.body.dataset.mobileNavPrevOverflow = document.body.style.overflow || '';
+            document.body.style.overflow = 'hidden';
+            const btn = _mobileNavToggleBtn(); if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+        function closeMobileNav() {
+            const app = _mobileNavRoot(); if (!app) return;
+            app.classList.remove('nav-open');
+            document.body.style.overflow = document.body.dataset.mobileNavPrevOverflow || '';
+            delete document.body.dataset.mobileNavPrevOverflow;
+            const btn = _mobileNavToggleBtn(); if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+        function toggleMobileNav() {
+            const app = _mobileNavRoot(); if (!app) return;
+            (app.classList.contains('nav-open') ? closeMobileNav : openMobileNav)();
+        }
+        // Tapping a real navigation link closes the drawer (the action buttons in
+        // the footer - restart/stop - keep it open so the result is visible).
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.sidebar-nav a.nav-item').forEach(a =>
+                a.addEventListener('click', closeMobileNav));
+        });
+        // Esc closes it; a resize back to desktop clears any leftover open state.
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileNav(); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMobileNav(); });
+
+        // Restart Server function
+        async function restartServer() {
+            const confirmed = await showAppConfirm(
+                '🔄 Restart the Flask server?\n\nThe server will be temporarily unavailable while it restarts.',
+                'Restart'
+            );
+            if (!confirmed) return;
+
+            fetch('/spark-inference/api/admin/restart-server', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => {
+                if (response.ok) {
+                    showAppAlert('✓ Server is restarting... Please wait.');
+                    // Disable all buttons to prevent further actions
+                    document.querySelectorAll('button').forEach(btn => btn.disabled = true);
+                    // Try to reconnect after 5 seconds
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 5000);
+                } else {
+                    showAppAlert('Error: Failed to restart server');
+                }
+            })
+            .catch(error => {
+                showAppAlert('Error: ' + error.message);
+            });
+        }
+
+        // Stop Server function
+        async function stopServer() {
+            const confirmed = await showAppConfirm(
+                '🛑 Stop the Flask server?\n\nDeployments will continue running on the Spark Agent - only this web UI stops.',
+                'Stop'
+            );
+            if (!confirmed) return;
+
+            fetch('/spark-inference/api/admin/stop-server', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => {
+                if (response.ok) {
+                    showAppAlert('✓ Server is stopping. This page will go offline in a moment — start it again on the box with ./run.sh.');
+                    // Disable all buttons to prevent further actions. No redirect:
+                    // the server is going down, so there's nothing to navigate to.
+                    document.querySelectorAll('button').forEach(btn => btn.disabled = true);
+                } else {
+                    showAppAlert('Error: Failed to stop server');
+                }
+            })
+            .catch(error => {
+                showAppAlert('Error: ' + error.message);
+            });
+        }
+
+        // The page title truncates with an ellipsis when the header runs
+        // out of room, so "Hermes Agent" can render as "Hermes A...".
+        // The tooltip is set from the element's OWN text rather than from
+        // the page_title block, so it can never disagree with what is on
+        // screen and no page has to remember to pass it twice.
+        //
+        // Only when it is actually cut off: a tooltip that repeats text
+        // you can already read in full is noise, and noise is how people
+        // learn to ignore tooltips that do matter.
+        // Escapes text for insertion into innerHTML. Lives here, in the
+        // base every page extends, because it was defined separately in
+        // several page templates and simply missing from others - which
+        // fails at runtime, not at parse time, so a page can look fine
+        // until the one branch that calls it runs. A page that defines its
+        // own keeps working: this only fills the gap.
+        if (typeof window.escapeHtml !== 'function') {
+            window.escapeHtml = function (text) {
+                const d = document.createElement('div');
+                d.textContent = text == null ? '' : String(text);
+                return d.innerHTML;
+            };
+        }
+
+        function syncHeaderTitleTooltip() {
+            const h1 = document.querySelector('.app-header .header-left h1');
+            if (!h1) return;
+            const truncated = h1.scrollWidth > h1.clientWidth + 1;
+            if (truncated) {
+                h1.title = h1.textContent.trim();
+            } else {
+                h1.removeAttribute('title');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', syncHeaderTitleTooltip);
+
+        // The page name sits after the top-bar tabs as a quiet crumb; when it
+        // only repeats the active tab ("Work" under Work) it is hidden. Kept
+        // in step when a page renames itself (/spark-inference/hermes views, language switch).
+        function syncHeaderTitleCrumb() {
+            const h1 = document.querySelector('.header-left h1');
+            const tab = document.querySelector('.top-nav a.active');
+            if (!h1) return;
+            const same = tab && h1.textContent.trim().toLowerCase() === tab.textContent.trim().toLowerCase();
+            h1.classList.toggle('same-as-tab', !!same || !h1.textContent.trim());
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            syncHeaderTitleCrumb();
+            const h1 = document.querySelector('.header-left h1');
+            if (h1) new MutationObserver(syncHeaderTitleCrumb).observe(h1, { childList: true, characterData: true, subtree: true });
+        });
+        document.addEventListener('spark:lang', syncHeaderTitleCrumb);
+        window.addEventListener('resize', () => {
+            clearTimeout(window._headerTitleTooltipTimer);
+            window._headerTitleTooltipTimer = setTimeout(syncHeaderTitleTooltip, 150);
+        });
+    </script>
+
+<script>
+// ---- Unread replies from the agents ----
+//
+// Polled from EVERY page, not just Comms. Comms' own poller runs only
+// while its view is on screen, which is exactly when a badge would be
+// pointless - and it misses the case that matters most: Sparky also
+// answers on Telegram and from cron, so a reply can arrive through a
+// channel this app never looked at until you happened to open the tab.
+//
+// The read marker is per agent and per browser (localStorage), because
+// "have I read this" is a fact about a person at a screen, not about the
+// installation - two people on the same install have different answers.
+const HERMES_UNREAD_POLL_MS = 30000;
+
+function hermesLastReadKey(agent) { return 'hermesLastRead:' + agent; }
+
+function hermesLastReadId(agent) {
+    const raw = localStorage.getItem(hermesLastReadKey(agent));
+    return raw ? Number(raw) || 0 : 0;
+}
+
+function markHermesAgentRead(agent, messageId) {
+    if (!agent || !messageId) return;
+    if (messageId > hermesLastReadId(agent)) {
+        localStorage.setItem(hermesLastReadKey(agent), String(messageId));
+    }
+}
+
+async function refreshHermesUnread() {
+    const badge = document.getElementById('nav-unread-hermes');
+    try {
+        const res = await fetch('/spark-inference/api/hermes/latest-messages');
+        if (!res.ok) return;               // a role without access, or the agent is down
+        const data = await res.json();
+        const agents = data.agents || {};
+        window.hermesLatestMessages = agents;
+
+        paintHermesNavBadge(agents);
+        if (typeof onHermesUnreadRefreshed === 'function') onHermesUnreadRefreshed(agents);
+    } catch (e) { /* a badge is never worth an error on screen */ }
+}
+
+// Paint just the sidebar "Hermes Agent" unread badge from a set of latest
+// messages already in hand - no fetch. Split out so marking the open
+// conversation read (in the Hermes page) can update this badge IMMEDIATELY,
+// instead of it lingering until the next 30s poll while the tab counter and
+// the per-agent dots have already cleared - which read as "the badge is stuck".
+function paintHermesNavBadge(agents) {
+    const badge = document.getElementById('nav-unread-hermes');
+    // A first load has no marker for anything. Treating that as unread would
+    // open the app showing a badge of four on conversations the user has
+    // already read, so the first sighting seeds the marker instead of counting.
+    let unreadAgents = 0;
+    Object.keys(agents || {}).forEach(agent => {
+        const info = agents[agent];
+        const seen = hermesLastReadId(agent);
+        if (!seen) { markHermesAgentRead(agent, info.id); return; }
+        if (info.id > seen) unreadAgents += 1;
+    });
+    if (badge) {
+        badge.style.display = unreadAgents ? '' : 'none';
+        badge.textContent = unreadAgents || '';
+        badge.title = unreadAgents
+            ? unreadAgents + ' conversation(s) with a reply you have not read'
+            : '';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    refreshHermesUnread();
+    setInterval(refreshHermesUnread, HERMES_UNREAD_POLL_MS);
+});
+</script>
+
+
+<script>
+// Blink every loading placeholder app-wide. The placeholders are hand-written
+// in dozens of templates and JS renderers ("Loading...", "⏳ Loading missions…"),
+// so instead of tagging each one, mark any short text node that starts with
+// "Loading" and unmark it once its text changes to the real content.
+(function () {
+    const LOADING_RE = /^[^\p{L}\p{N}]*loading\b.{0,60}$/iu;
+    const CLS = 'is-loading-text';
+    function isLoading(text) { return LOADING_RE.test((text || '').trim()); }
+    function markText(node) {
+        const el = node.parentElement;
+        if (el && !el.closest('script,style,textarea') && isLoading(node.nodeValue)
+                && isLoading(el.textContent)) {
+            el.classList.add(CLS);
+        }
+    }
+    function scan(root) {
+        if (root.nodeType === Node.TEXT_NODE) { markText(root); return; }
+        if (root.nodeType !== Node.ELEMENT_NODE) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) markText(n);
+    }
+    function recheck(el) {
+        for (let e = el; e && e !== document.body; e = e.parentElement) {
+            if (e.classList && e.classList.contains(CLS) && !isLoading(e.textContent)) {
+                e.classList.remove(CLS);
+            }
+        }
+    }
+    function start() {
+        scan(document.body);
+        new MutationObserver(muts => {
+            for (const m of muts) {
+                const target = m.type === 'characterData' ? m.target.parentElement : m.target;
+                if (target) recheck(target);
+                if (m.type === 'characterData') markText(m.target);
+                else m.addedNodes.forEach(scan);
+            }
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+})();
+</script>
+    
+<script>
+function sysT(key, en) { return window.SparkI18n ? SparkI18n.t(key, en) : en; }
+function sysEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function sysAgo(iso) {
+    const t = Date.parse(iso);
+    if (!t) return '';
+    const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 60) return sysT('system.ago.m', '{n} min ago').replace('{n}', m);
+    const h = Math.round(m / 60);
+    if (h < 48) return sysT('system.ago.h', '{n} h ago').replace('{n}', h);
+    return sysT('system.ago.d', '{n} days ago').replace('{n}', Math.round(h / 24));
+}
+async function sysGet(url) {
+    try {
+        const r = await fetch(url);
+        const j = await r.json().catch(() => null);
+        return r.ok ? j : (j && j.error ? { error: j.error } : { error: 'HTTP ' + r.status });
+    } catch (e) { return { error: String(e) }; }
+}
+
+// Search filters by what each entry says, in whichever language is showing.
+function filterHub(q) {
+    const needle = (q || '').trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.sys-side .hub-group').forEach(group => {
+        let inGroup = 0;
+        group.querySelectorAll('.sys-item').forEach(item => {
+            const hit = !needle || item.textContent.toLowerCase().includes(needle);
+            item.style.display = hit ? '' : 'none';
+            if (hit) inGroup++;
+        });
+        group.style.display = inGroup ? '' : 'none';
+        shown += inGroup;
+    });
+    document.getElementById('hub-none').style.display = shown ? 'none' : '';
+}
+
+// ---- data, fetched once and shared by the list's values and the panels ----
+const SYS_DATA = {};
+function sysLoad(name, url) {
+    if (!SYS_DATA[name]) SYS_DATA[name] = sysGet(url);
+    return SYS_DATA[name];
+}
+const SYS_SOURCES = {
+    status: '/spark-inference/api/hermes/agent/status',
+    devices: '/spark-inference/api/devices',
+    secrets: '/spark-inference/api/vault/secrets',
+    tailscale: '/spark-inference/api/integrations/agent/tailscale-status',
+    telegram: '/spark-inference/api/integrations/agent/telegram-settings',
+    google: '/spark-inference/api/integrations/agent/google-workspace-status',
+    web: '/spark-inference/api/integrations/agent/web-providers',
+    backups: '/spark-inference/api/admin/backup/list',
+    caps: '/spark-inference/api/onboarding/capabilities',
+    mail: '/spark-inference/api/integrations/agent/mail',
+};
+function sysModelName(m) { return String(m || '').split('/').pop(); }
+// The REAL loaded model on Sparky's port, not just the ambiguous alias
+// (operator 2026-12-21: recipes 4/5/6 all serve alias "Qwen4-35B-A3B", so the
+// bare alias can't tell which is actually loaded). Reads the serving recipe
+// straight from comms/model-status: recipe name · engine · model id · state · :port.
+function sysServingDesc(model) {
+    const av = (model && model.available) || [];
+    const s = av.find(a => a.is_current) || (model && model.serving) || null;
+    if (!s) return null;
+    const bits = [];
+    if (s.name) bits.push(s.name);                            // recipe
+    if (s.engine) bits.push(s.engine);                        // engine
+    if (s.model && s.model !== s.name) bits.push(s.model);    // served model id
+    if (s.state) bits.push(s.state);                          // running/starting
+    if (s.port) bits.push(':' + s.port);                      // port
+    return bits.length ? bits.join('  ·  ') : null;
+}
+function sysSparkyProfile(st) {
+    const list = (st && st.profiles) || [];
+    return list.find(p => p.name === 'default') || list[0] || null;
+}
+
+function setVal(id, text, ok) {
+    const el = document.getElementById('sys-val-' + id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.title = text || '';
+    el.classList.toggle('ok', !!ok);
+}
+function fillSystemValues() {
+    const has = id => !!document.getElementById('sys-val-' + id);
+    if (has('brain')) sysLoad('status', SYS_SOURCES.status).then(st => {
+        const p = sysSparkyProfile(st);
+        setVal('brain', p ? sysModelName(p.model) : '');
+    });
+    if (has('devices')) sysLoad('devices', SYS_SOURCES.devices).then(d => setVal('devices', d && d.devices ? String(d.devices.length) : ''));
+    if (has('credentials')) sysLoad('secrets', SYS_SOURCES.secrets).then(d => setVal('credentials', d && d.secrets ? String(d.secrets.length) : ''));
+    if (has('setup')) sysLoad('caps', SYS_SOURCES.caps).then(d => {
+        if (!d || d.error) return;
+        setVal('setup', d.attention ? sysT('system.v.attention', '{n} to check').replace('{n}', d.attention) : sysT('system.v.allgood', 'All good'), !d.attention);
+    });
+    if (has('remote')) sysLoad('tailscale', SYS_SOURCES.tailscale).then(d => {
+        if (!d || d.error) return;
+        setVal('remote', d.connected ? sysT('system.v.on', 'On') : sysT('system.v.off', 'Off'), d.connected);
+    });
+    if (has('telegram')) sysLoad('telegram', SYS_SOURCES.telegram).then(d => {
+        if (!d || d.error) return;
+        setVal('telegram', d.bot_token_configured ? sysT('system.v.connected', 'Connected') : sysT('system.v.notset', 'Not set up'), d.bot_token_configured);
+    });
+    if (has('google')) sysLoad('mail', SYS_SOURCES.mail).then(m => {
+        const prov = m && !m.error ? m.provider : null;
+        if (prov === 'none') return setVal('google', sysT('system.v.notused', 'Not used'));
+        if (prov === 'imap') return setVal('google', (m.imap && m.imap.email) || sysT('system.v.notset', 'Not set up'), !!(m.imap && m.imap.email));
+        sysLoad('google', SYS_SOURCES.google).then(d => {
+            if (!d || d.error) return;
+            setVal('google', d.authenticated ? 'Google' : sysT('system.v.notset', 'Not set up'), d.authenticated);
+        });
+    });
+    if (has('web')) sysLoad('web', SYS_SOURCES.web).then(d => {
+        if (!d || d.error) return;
+        const on = (d.providers || []).filter(p => p.enabled && p.has_key).length;
+        setVal('web', on ? sysT('system.v.services', '{n} on').replace('{n}', on) : sysT('system.v.notset', 'Not set up'), on > 0);
+    });
+    if (has('backups')) sysLoad('backups', SYS_SOURCES.backups).then(d => {
+        const last = d && d.backups && d.backups[0];
+        setVal('backups', last ? sysAgo(last.mtime) : sysT('system.v.never', 'never'));
+    });
+    if (has('advanced')) setVal('advanced', sysT('system.v.advanced', 'engines, logs…'));
+}
+
+// ---- the panels ----
+function sysCard(title, text, opts) {
+    opts = opts || {};
+    const extra = opts.state ? `<span class="${opts.on ? 'sys-on' : 'sys-off'}">${sysEsc(opts.state)}</span>` : '';
+    const inner = `<b>${sysEsc(title)}</b><span>${sysEsc(text)}</span>${extra}`;
+    if (opts.href) return `<a class="sys-card" href="${sysEsc(opts.href)}">${inner}</a>`;
+    if (opts.onclick) return `<button type="button" class="sys-card" onclick="${opts.onclick}">${inner}</button>`;
+    return `<div class="sys-card">${inner}</div>`;
+}
+function sysRow(color, title, sub, meta, action) {
+    return `<div class="sys-row">
+        <span class="nav-chip" style="background:${sysEsc(color)}"></span>
+        <div class="sys-row-text"><b>${sysEsc(title)}</b>${sub ? `<span>${sysEsc(sub)}</span>` : ''}</div>
+        ${meta ? `<span class="sys-row-meta">${sysEsc(meta)}</span>` : ''}${action || ''}
+    </div>`;
+}
+function sysRows(html, empty) {
+    return `<div class="hub-list sys-rows">${html || `<p class="sys-quiet">${sysEsc(empty)}</p>`}</div>`;
+}
+function sysError(d) {
+    return `<p class="sys-msg bad">${sysEsc(sysT('system.p.unreachable', 'Could not read this from the box right now.'))} ${sysEsc(d && d.error || '')}</p>`;
+}
+const SYS_COLORS = ['#f59e0b', '#a855f7', '#0ea5e9', '#ef4444', '#14b8a6', '#ec4899', '#22c55e', '#3b82f6'];
+function sysColor(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return SYS_COLORS[h % SYS_COLORS.length]; }
+const SYS_GATEWAY = { running: 'running', stopped: 'stopped' };
+const SYS_ROLE = { default: 'Sparky', dev: 'Dev', research: 'Research', assistant: 'Assistant', reviewer: 'Reviewer' };
+
+const SYS_PANELS = {
+    async brain(body) {
+        const [st, crew, autoboot, model] = await Promise.all([
+            sysLoad('status', SYS_SOURCES.status),
+            sysGet('/spark-inference/api/hermes/agent/crew-members'),
+            sysGet('/spark-inference/api/admin/autoboot/config'),
+            sysGet('/spark-inference/api/hermes/comms/model-status?agent=sparky'),
+        ]);
+        // Auto-launch on reboot: ONE app-level ON/OFF switch (operator
+        // 2026-12-15) - independent of which model is loaded; when ON it mirrors
+        // whatever is running, so a reboot brings exactly that back. Unified with
+        // /admin → "Auto-boot on spark restart" (same switch). recovery = the one
+        // true state from /api/admin/autoboot/config.
+        const rec = (autoboot && autoboot.recovery) || { enabled: false, ready: false, running: [], blockers: [] };
+        const abOn = !!rec.enabled;
+        const toggleBtn = `<button class="work-btn" type="button" onclick="setAutoboot(${abOn ? 'false' : 'true'}, this)">${abOn ? 'Turn OFF' : 'Turn ON'}</button>`;
+        let banner;
+        if (!abOn) {
+            banner = `<div class="sys-autoboot warn">⚠️ <b>Auto-launch is OFF.</b> After a reboot the model stays <b>DOWN</b> until launched by hand. Turn it on and whatever is running is brought back automatically on every reboot. ${toggleBtn}</div>`;
+        } else if (rec.ready && rec.aligned === false) {
+            // Drift: ON and every running model is capturable, but the ARMED
+            // model (autoboot.json) no longer matches what Sparky runs - a reboot
+            // would bring back the wrong model. Warn + one-click reconcile
+            // (re-mirror the armed set onto what's running) (operator 2026-12-21).
+            const armedNames = (rec.armed || []).map(a => `“${sysEsc(a.name || ('recipe ' + a.recipe_id))}”`).join(', ') || sysT('system.p.brain.autoload_none', 'another model');
+            const runNames = (rec.running || []).map(r => `“${sysEsc(r.name)}”`).join(', ') || sysT('system.p.brain.running_none', 'the running model');
+            const reconcileBtn = `<button class="work-btn" type="button" onclick="reconcileAutoboot(this)">${sysEsc(sysT('system.p.brain.reconcile', 'Point it at the running model'))}</button>`;
+            banner = `<div class="sys-autoboot warn">⚠️ ${sysT('system.p.brain.autoload_drift', 'Auto-launch is <b>ON</b> but armed for {armed} — Sparky is running {run}. After a reboot the wrong model would come up.').replace(/\{armed\}/g, armedNames).replace(/\{run\}/g, runNames)} ${reconcileBtn} ${toggleBtn}</div>`;
+        } else if (rec.ready) {
+            const names = (rec.running || []).map(r => `“${sysEsc(r.name)}”`).join(', ') || 'the current model';
+            banner = `<div class="sys-autoboot on">✅ Auto-launch is <b>ON</b> — ${names} starts automatically after a reboot. ${toggleBtn}</div>`;
+        } else {
+            const stuck = (rec.blockers || []).map(sysEsc).join(', ');
+            banner = `<div class="sys-autoboot warn">⚠️ Auto-launch is <b>ON</b>, but ${stuck ? `<b>${stuck}</b> can't auto-recover yet (launched before its command was captured).` : `the running model can't auto-recover yet.`} Re-load it below to arm it. ${toggleBtn}</div>`;
+        }
+        // Change the model WITHOUT going to Recipes: an inline picker of
+        // ready-to-load models (weights on disk / launched before). The empty
+        // strip under the rows doubles as the door to the full page (operator,
+        // 15-dic): "añade un acceso a la vista avanzada .../recipes".
+        const avail = (model && model.available) || [];
+        // Clear default indication (operator 2026-12-21): mark the crew default
+        // (principal) with a ★, and warn loudly when the RUNNING model isn't the
+        // default - the exact drift we hit (censored running, uncensored default,
+        // nothing saying so). Load aligns them (set_as_model), so this clears.
+        const _defStar = ` <span style="color:var(--primary);font-weight:600;white-space:nowrap;" title="${sysEsc(sysT('system.p.brain.default', 'crew default'))}">★ ${sysEsc(sysT('system.p.brain.default', 'crew default'))}</span>`;
+        const _servingM = avail.find(a => a.is_current);
+        const _defM = avail.find(a => a.is_principal);
+        const defMismatch = (_servingM && _defM && _servingM.recipe_id !== _defM.recipe_id)
+            ? `<div class="sys-autoboot warn">${sysT('system.p.brain.mismatch', '⚠️ The running model ({run}) is not the crew default ({def}). Click “Load” on “{def}” to align them.').replace(/\{run\}/g, sysEsc(_servingM.name)).replace(/\{def\}/g, sysEsc(_defM.name))}</div>`
+            : '';
+        const pickerRows = avail.length ? avail.map(a => `
+            <div class="sys-model-row">
+                <span class="sys-model-name"><b>${sysEsc(a.name)}</b>${a.is_current ? ' <span class="sys-on">· current</span>' : ''}${a.is_principal ? _defStar : ''}
+                    <span class="hermes-hint" style="display:block;">${sysEsc(a.engine || '')}${a.model ? ' · ' + sysEsc(a.model) : ''}</span></span>
+                ${a.is_current ? '<span class="sys-on">running</span>'
+                    : `<button class="work-btn" type="button" onclick="systemLoadModel(${a.recipe_id}, this)">Load</button>`}
+            </div>`).join('') : `<p class="sys-note">No ready-to-load models here (weights on disk / launched before). Add one in Recipes.</p>`;
+        const pickerFooter = `
+            <div class="sys-model-row sys-picker-footer">
+                <span class="sys-model-name"><b>${sysEsc(sysT('system.p.brain.advanced', 'Advanced view'))}</b>
+                    <span class="hermes-hint" style="display:block;">${sysEsc(sysT('system.p.brain.advanced.d', 'Every recipe with table / list / card modes, tested configs and full guides.'))}</span></span>
+                <a class="work-btn" href="/spark-inference/recipes/">${sysEsc(sysT('system.p.brain.open_recipes', 'Open recipes'))} ↗</a>
+            </div>`;
+        const picker = `<div id="sys-model-picker" class="sys-model-picker" style="display:none;">${pickerRows}${pickerFooter}<p id="sys-model-msg" class="sys-msg"></p></div>`;
+        // Quick switch (operator, 15-dic: "añade el switch rápido en la misma
+        // página"): the same slot/port flow that lives on /recipes, right here
+        // next to the model picker - one click takes over a serving port.
+        const switcher = `
+            <details id="sys-switcher-panel" style="display:none;">
+                <summary class="sys-switcher-summary">
+                    ⇄ ${sysEsc(sysT('system.p.brain.switcher', 'Quick switch'))}
+                    <span class="hermes-hint" style="font-weight:400;">${sysEsc(sysT('system.p.brain.switcher.d', 'One serving port at a time. Switching stops whatever holds the port, frees memory and launches the pick.'))}</span>
+                </summary>
+                <div id="sys-switcher-slots" style="margin-top:10px;"></div>
+            </details>`;
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.brain.change', 'Change the model'), sysT('system.p.brain.change.d', 'Pick another ready-made model and launch it — here, no trip to Recipes.'), { onclick: "toggleSysModelPicker()" })}
+            ${sysCard(sysT('system.p.brain.engines', 'Engines'), sysT('system.p.brain.engines.d', 'What is running on the box, and its memory.'), { href: '/' })}
+            ${sysCard(sysT('system.p.brain.speed', 'Speed'), sysT('system.p.brain.speed.d', 'How fast each model answers.'), { href: '/spark-inference/benchmark/' })}
+        </div>`;
+        const sparky = sysSparkyProfile(st);
+        // Show the REAL loaded recipe/engine/model Sparky is running on, not the
+        // bare alias (operator 2026-12-21). Falls back to the configured model
+        // name only when nothing is serving.
+        const sparkyReal = sysServingDesc(model) || (sparky ? sysModelName(sparky.model) : sysT('system.p.brain.none', 'No model'));
+        const rows = [sysRow('#22c55e', 'Sparky', sparkyReal,
+            sysT('system.v.always', 'always on'))];
+        // The crew: off by default; a member is switched on here, and only
+        // with a model of its own, different from Sparky's (operator,
+        // 2026-11-24). The reviewer only works when you ask for a review.
+        ((crew && crew.members) || []).forEach(m => {
+            const sub = m.on_request_only
+                ? (m.model ? sysModelName(m.model) + ' · ' : '') + sysT('system.p.crew.reviewer', 'Only when you ask for a review')
+                : (m.own_model ? m.model : sysT('system.p.crew.nomodel', 'Needs a model of its own, different from Sparky\'s'));
+            const btn = `<button class="work-btn sys-switch${m.enabled ? ' on' : ''}" type="button" aria-pressed="${m.enabled}"
+                onclick="setSystemCrewMember('${sysEsc(m.role)}', ${!m.enabled}, this)">${sysEsc(m.enabled ? sysT('system.v.on', 'On') : sysT('system.v.off', 'Off'))}</button>`;
+            rows.push(sysRow(sysColor(m.role), SYS_ROLE[m.role] || m.role, sub, '', btn));
+        });
+        return banner + defMismatch + cards + picker + switcher + `<h3 class="hub-group-title" style="margin:0 0 -12px 6px">${sysEsc(sysT('system.p.brain.who', 'Who thinks with what'))}</h3>`
+            + sysRows(rows.join(''), '') + `<p id="sys-crew-msg" class="sys-msg"></p>`
+            + `<p class="sys-note">${sysEsc(sysT('system.p.crew.note', 'Sparky does all the work. Another agent only helps if you switch it on and give it a different model - on the same model it would just be Sparky again.'))}</p>`;
+    },
+
+    async lens(body) {
+        return await buildLensHtml();
+    },
+
+    async trace(body) {
+        const html = await buildTraceHtml();
+        scheduleTraceRefresh();   // live turn axis refreshes while this is open
+        return html;
+    },
+
+    async soul(body) {
+        const d = await sysGet('/spark-inference/api/hermes/agent/soul?agent=sparky');
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.soul.crew', 'Crew & working mode'), sysT('system.p.soul.crew.d', 'One lead or a crew, and each agent\'s identity.'), { href: '/spark-inference/hermes/?view=control' })}
+            ${sysCard(sysT('system.p.soul.full', 'Full editor'), sysT('system.p.soul.full.d', 'Every part of the personality file, with its history.'), { href: '/spark-inference/soul-editor/' })}
+        </div>`;
+        if (!d || d.error) return cards + sysError(d);
+        const added = (d.zones && d.zones.added) || '';
+        return `<div class="hub-list sys-soul">
+            <label for="sys-soul-text" class="sys-note">${sysEsc(sysT('system.p.soul.lead', 'What you want Sparky to always keep in mind - how to talk to you, what to avoid, what matters at home. Plain words are fine.'))}</label>
+            <textarea id="sys-soul-text">${sysEsc(added.trim())}</textarea>
+            <div class="sys-actions"><button class="work-btn work-new" type="button" onclick="saveSystemSoul(this)">${sysEsc(sysT('system.p.save', 'Save'))}</button><span id="sys-soul-msg" class="sys-msg"></span></div>
+        </div>` + cards;
+    },
+
+    async memory(body) {
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.mem.open', 'Look through the memory'), sysT('system.p.mem.open.d', 'Search what Sparky remembers, correct it or make it forget.'), { href: '/spark-inference/memory/' })}
+        </div>`;
+        const d = await sysGet('/spark-inference/api/hermes/agent/memory-audit');
+        if (!d || d.error) return cards + sysError(d);
+        if (!d.available) return cards + `<p class="sys-note">${sysEsc(sysT('system.p.mem.none', 'Sparky has nothing in memory yet.'))}</p>`;
+        const rows = (d.findings || []).slice(0, 8).map(f => sysRow(f.level === 'stale' ? '#f59e0b' : '#ef4444', f.fact, f.reason, f.file)).join('');
+        return cards + `<h3 class="hub-group-title" style="margin:0 0 -12px 6px">${sysEsc(sysT('system.p.mem.review', 'Worth a look'))}</h3>`
+            + sysRows(rows, sysT('system.p.mem.clean', 'Nothing looks out of date.'));
+    },
+
+    async devices(body) {
+        const d = await sysLoad('devices', SYS_SOURCES.devices);
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.dev.add', 'Add a device'), sysT('system.p.dev.add.d', 'A TV, a router, a speaker... Sparky can also add them itself when it finds one.'), { href: '/spark-inference/devices/' })}
+        </div>`;
+        if (!d || d.error) return cards + sysError(d);
+        const rows = (d.devices || []).map(x => sysRow(sysColor(x.category || x.name), x.name,
+            [x.category, x.ip_address].filter(Boolean).join(' · '), x.skill_name || x.mcp_name || '')).join('');
+        return cards + sysRows(rows, sysT('system.p.dev.empty', 'No devices yet.'));
+    },
+
+    async credentials(body) {
+        const d = await sysLoad('secrets', SYS_SOURCES.secrets);
+        const form = `<form class="hub-list sys-form" onsubmit="return addSystemSecret(event)">
+            <label>${sysEsc(sysT('system.p.cred.name', 'Name'))}<input name="key" required pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="OPENSUBTITLES_PASSWORD" autocomplete="off"></label>
+            <label>${sysEsc(sysT('system.p.cred.value', 'Password or key'))}<input name="value" type="password" required autocomplete="new-password"></label>
+            <label class="sys-wide">${sysEsc(sysT('system.p.cred.what', 'What it is for (optional)'))}<input name="description" placeholder="${sysEsc(sysT('system.p.cred.what.ph', 'Username and password for OpenSubtitles.com'))}" autocomplete="off"></label>
+            <div class="sys-form-foot"><button class="work-btn work-new" type="submit">${sysEsc(sysT('system.p.cred.add', 'Add credential'))}</button><span id="sys-cred-msg" class="sys-msg">${sysEsc(sysT('system.p.cred.safe', 'Saved encrypted on your Spark. Nobody sees it again, not even here.'))}</span></div>
+        </form>`;
+        const missing = await sysMissingCredentials();
+        if (!d || d.error) return missing + form + sysError(d);
+        const rows = (d.secrets || []).map(s => sysRow(sysColor(s.key), s.key, s.description || '',
+            s.updated_at || s.created_at ? sysT('system.p.cred.saved', 'saved {t}').replace('{t}', sysAgo(s.updated_at || s.created_at)) : '',
+            `<button class="work-btn" type="button" onclick="deleteSystemSecret('${sysEsc(s.key)}')">${sysEsc(sysT('system.p.delete', 'Delete'))}</button>`)).join('');
+        return missing + form + sysRows(rows, sysT('system.p.cred.empty', 'No credentials yet.'));
+    },
+
+    async setup(body) {
+        const d = await sysLoad('caps', SYS_SOURCES.caps);
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.setup.open', 'Open guided setup'), sysT('system.p.setup.open.d', 'The full list: paste tokens, verify backups, declare the services this installation uses.'), { href: '/spark-inference/setup/' })}
+            ${sysCard(sysT('system.p.setup.recheck', 'Check again'), sysT('system.p.setup.recheck.d', 'Read everything from the box again, now.'), { onclick: 'recheckSystemSetup(this)' })}
+        </div>`;
+        if (!d || d.error) return cards + sysError(d);
+        const todo = (d.items || []).filter(i => i.status === 'missing' || i.status === 'error');
+        const rows = todo.map(i => sysRow(i.status === 'error' ? 'var(--danger)' : (i.optional ? 'var(--text-muted)' : 'var(--warning)'),
+            i.label, [i.detail, i.needed_for ? sysT('system.p.setup.for', 'for {x}').replace('{x}', i.needed_for) : ''].filter(Boolean).join(' · '),
+            i.optional ? sysT('system.p.setup.optional', 'optional') : (i.status === 'error' ? sysT('system.p.setup.error', 'not working') : sysT('system.p.setup.missing', 'missing')),
+            sysSetupAction(i))).join('');
+        return cards + sysRows(rows, sysT('system.p.setup.none', 'Nothing is missing.'));
+    },
+
+    async remote(body) {
+        const d = await sysLoad('tailscale', SYS_SOURCES.tailscale);
+        const link = sysCard(sysT('system.p.setup', 'Set it up'), sysT('system.p.remote.setup.d', 'Install, switch on or off. Needs the box\'s root password each time; it is never stored.'), { href: '/spark-inference/integrations/?tab=network' });
+        if (!d || d.error) return `<div class="sys-cards">${link}</div>` + sysError(d);
+        const state = !d.installed ? sysT('system.p.remote.notinstalled', 'Not installed')
+            : d.connected ? sysT('system.v.on', 'On') : sysT('system.v.off', 'Off');
+        return `<div class="sys-cards">
+            ${sysCard(sysT('system.p.remote.now', 'Right now'), d.connected
+                ? sysT('system.p.remote.on.d', 'Sparky can be reached from your other devices on your private network.')
+                : sysT('system.p.remote.off.d', 'Sparky is only reachable from home.'), { state, on: d.connected })}
+            ${link}
+        </div>`;
+    },
+
+    async telegram(body) {
+        const d = await sysLoad('telegram', SYS_SOURCES.telegram);
+        const link = sysCard(sysT('system.p.settings', 'Settings'), sysT('system.p.tg.settings.d', 'The bot, who may talk to it, and where alerts go.'), { href: '/spark-inference/integrations/?tab=messaging' });
+        if (!d || d.error) return `<div class="sys-cards">${link}</div>` + sysError(d);
+        const users = String(d.allowed_users || '').split(',').map(s => s.trim()).filter(Boolean).length;
+        return `<div class="sys-cards">
+            ${sysCard(sysT('system.p.tg.bot', 'The bot'), d.bot_token_configured ? sysT('system.p.tg.bot.on', 'Sparky answers on Telegram.') : sysT('system.p.tg.bot.off', 'No bot yet. Create one with @BotFather and paste its token in Settings.'),
+                { state: d.bot_token_configured ? sysT('system.v.connected', 'Connected') : sysT('system.v.notset', 'Not set up'), on: d.bot_token_configured })}
+            ${sysCard(sysT('system.p.tg.who', 'Who may talk to it'), d.allow_all_users ? sysT('system.p.tg.all', 'Anyone - better to limit it to you.') : sysT('system.p.tg.some', '{n} allowed').replace('{n}', users))}
+            ${sysCard(sysT('system.p.tg.alerts', 'Alerts'), d.home_channel ? sysT('system.p.tg.alerts.on', 'Finished tasks and warnings arrive in your chat.') : sysT('system.p.tg.alerts.off', 'No chat set for alerts yet.'))}
+            ${link}
+        </div>`;
+    },
+
+    async google(body) {
+        const m = await sysLoad('mail', SYS_SOURCES.mail);
+        const prov = m && !m.error ? m.provider : null;
+        const choose = sysCard(sysT('system.p.mail.choose', 'Change mail or calendar'),
+            sysT('system.p.mail.choose.d', 'Google, another provider (Outlook, iCloud, Fastmail... over IMAP), or no mail.'), { href: '/spark-inference/integrations/?tab=productivity' });
+        const cal = (m && m.calendar) || {};
+        const calOn = cal.provider === 'google' || (cal.provider === 'caldav' && cal.caldav && cal.caldav.url);
+        const calCard = sysCard(sysT('system.p.cal.now', 'Calendar'),
+            cal.provider === 'google' ? sysT('system.p.cal.google', 'Your Google calendar.')
+            : cal.provider === 'caldav' ? ((cal.caldav && cal.caldav.username) ? sysT('system.p.cal.caldav', 'CalDAV calendar of {u}.').replace('{u}', cal.caldav.username) : sysT('system.p.mail.imap.unset', 'Not configured yet.'))
+            : cal.provider === 'none' ? sysT('system.p.cal.none', 'No calendar - Sparky stays off calendars.')
+            : sysT('system.p.cal.unset', 'Not chosen yet.'),
+            { state: calOn ? sysT('system.v.connected', 'Connected') : (cal.provider === 'none' ? sysT('system.v.notused', 'Not used') : sysT('system.v.notset', 'Not set up')), on: !!calOn });
+        if (prov === 'none') return `<div class="sys-cards">
+            ${sysCard(sysT('system.p.mail.now', 'Mail'), sysT('system.p.mail.none', 'No mail account - Sparky stays off mail.'), { state: sysT('system.v.notused', 'Not used'), on: false })}
+            ${calCard}${choose}</div>`;
+        if (prov === 'imap') {
+            const a = m.imap || {};
+            return `<div class="sys-cards">
+            ${sysCard(a.email || sysT('system.p.mail.now', 'Mail'), a.email ? sysT('system.p.mail.imap', 'Sparky reads and sends your mail over IMAP.') : sysT('system.p.mail.imap.unset', 'Not configured yet.'),
+                { state: a.email ? sysT('system.v.connected', 'Connected') : sysT('system.v.notset', 'Not set up'), on: !!a.email })}
+            ${calCard}${choose}</div>`;
+        }
+        const d = await sysLoad('google', SYS_SOURCES.google);
+        const link = sysCard(d && d.authenticated ? sysT('system.p.settings', 'Settings') : sysT('system.p.connect', 'Connect'),
+            sysT('system.p.google.d', 'Sign in with Google once; Sparky keeps the access on your Spark.'), { href: '/spark-inference/integrations/?tab=productivity' });
+        if (!d || d.error) return `<div class="sys-cards">${link}${calCard}${choose}</div>` + sysError(d);
+        return `<div class="sys-cards">
+            ${sysCard(sysT('system.p.google.now', 'Your Google account'), d.authenticated ? sysT('system.p.google.on', 'Sparky can use your mail, calendar and Drive.') : sysT('system.p.google.off', 'Not connected.'),
+                { state: d.authenticated ? sysT('system.v.connected', 'Connected') : sysT('system.v.notset', 'Not set up'), on: d.authenticated })}
+            ${link}
+            ${calCard}
+            ${choose}
+        </div>`;
+    },
+
+    async web(body) {
+        const d = await sysLoad('web', SYS_SOURCES.web);
+        const link = sysCard(sysT('system.p.settings', 'Settings'), sysT('system.p.web.d', 'Add a service\'s free key, or change the order they are used in.'), { href: '/spark-inference/integrations/?tab=productivity' });
+        if (!d || d.error) return `<div class="sys-cards">${link}</div>` + sysError(d);
+        const rows = (d.providers || []).map(p => sysRow(sysColor(p.backend), p.label || p.backend,
+            !p.has_key ? sysT('system.p.web.nokey', 'No key') : p.exhausted ? sysT('system.p.web.used', 'Used up this month') : (p.enabled ? sysT('system.v.on', 'On') : sysT('system.v.off', 'Off')),
+            p.monthly_limit ? `${p.usage || 0} / ${p.monthly_limit}` : (p.is_active ? sysT('system.p.web.active', 'in use') : ''))).join('');
+        return `<div class="sys-cards">${link}</div>` + sysRows(rows, sysT('system.p.web.empty', 'No search service yet.'))
+            + `<p class="sys-note">${sysEsc(sysT('system.p.web.note', 'When one runs out of free searches for the month, Sparky moves on to the next.'))}</p>`;
+    },
+
+    async backups(body) {
+        const d = await sysLoad('backups', SYS_SOURCES.backups);
+        const cards = `<div class="sys-cards">
+            ${sysCard(sysT('system.p.bk.now', 'Back up now'), sysT('system.p.bk.now.d', 'A copy of this app\'s data, kept on this machine.'), { onclick: 'createSystemBackup(this)' })}
+            ${sysCard(sysT('system.p.bk.more', 'Restore and destinations'), sysT('system.p.bk.more.d', 'Bring a copy back, schedule them, or send them elsewhere.'), { href: '/spark-inference/admin/' })}
+        </div>`;
+        if (!d || d.error) return cards + sysError(d);
+        const rows = (d.backups || []).slice(0, 6).map(b => sysRow(b.kind === 'hermes' ? '#a855f7' : '#22c55e',
+            b.kind === 'hermes' ? sysT('system.p.bk.hermes', 'Sparky\'s files') : sysT('system.p.bk.app', 'This app'),
+            `${b.size_mb} MB${b.encrypted ? ' · ' + sysT('system.p.bk.enc', 'encrypted') : ''}`, sysAgo(b.mtime))).join('');
+        return cards + `<p id="sys-bk-msg" class="sys-msg"></p>` + sysRows(rows, sysT('system.p.bk.empty', 'No backups yet.'));
+    },
+
+    async advanced(body) {
+        return document.getElementById('sys-advanced').innerHTML;
+    },
+};
+
+// ---- Model Lens: one normalized view of how a role's model behaves ----
+// Reads /api/hermes/model-lens/<role> (identity/live/behavior/profile/
+// failures) and folds the four sources into one surface. Read-only.
+const LENS_ROLES = [['sparky', 'Sparky'], ['dev', 'Dev'], ['research', 'Research'], ['assistant', 'Assistant'], ['reviewer', 'Reviewer']];
+let _lensRole = 'sparky';
+function lensNum(n) { return (n === null || n === undefined) ? '—' : Number(n).toLocaleString(); }
+function lensTile(label, value, hint) {
+    return `<div class="sys-lens-tile"><span class="sys-lens-val">${sysEsc(value)}</span><span class="sys-lens-lbl">${sysEsc(label)}</span>${hint ? `<span class="sys-lens-hint">${sysEsc(hint)}</span>` : ''}</div>`;
+}
+function lensSwitcher() {
+    const btns = LENS_ROLES.map(([k, name]) =>
+        `<button type="button" class="sys-lens-role${k === _lensRole ? ' active' : ''}" onclick="selectLensRole('${k}')">${sysEsc(name)}</button>`).join('');
+    return `<div class="sys-lens-roles">${btns}</div>`;
+}
+function buildLensIdentity(id) {
+    const model = id.provider_model || (id.recipe_id ? sysT('system.p.lens.recipe', 'recipe {n}').replace('{n}', id.recipe_id) : sysT('system.p.lens.shared', 'shares Sparky\'s model'));
+    const eff = (id.effective_role && id.effective_role !== id.role)
+        ? ` <span class="hermes-hint">→ ${sysEsc(sysT('system.p.lens.routed', 'routed to {r}').replace('{r}', id.effective_role))}</span>` : '';
+    const effort = id.reasoning_effort ? sysEsc(id.reasoning_effort) : '—';
+    return sysRow('#6366f1', model + ' ', sysT('system.p.lens.effort', 'Reasoning effort: {e}').replace('{e}', effort), '', eff);
+}
+function buildLensBehavior(b) {
+    if (!b || !Object.keys(b).length) return '';
+    const ratioPct = (b.reasoning_ratio === null || b.reasoning_ratio === undefined) ? '—' : Math.round(b.reasoning_ratio * 100) + '%';
+    const tiles = [
+        lensTile(sysT('system.p.lens.b.think', 'Thinking share'), ratioPct, sysT('system.p.lens.b.think.d', 'reasoning ÷ output tokens')),
+        lensTile(sysT('system.p.lens.b.msgs', 'Conversation msgs'), lensNum(b.conversation_messages)),
+        lensTile(sysT('system.p.lens.b.tools', 'Tool calls'), lensNum(b.tool_calls)),
+        lensTile(sysT('system.p.lens.b.tin', 'Tokens in'), lensNum(b.tokens_input)),
+        lensTile(sysT('system.p.lens.b.tout', 'Tokens out'), lensNum(b.tokens_output)),
+        lensTile(sysT('system.p.lens.b.treason', 'Reasoning tokens'), lensNum(b.tokens_reasoning)),
+    ].join('');
+    const last = b.last_active ? `<p class="sys-note">${sysEsc(sysT('system.p.lens.b.last', 'Last active: {t}').replace('{t}', new Date(b.last_active).toLocaleString()))}</p>` : '';
+    return `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.behavior', 'Behaviour (lifetime)'))}</h3><div class="sys-lens-tiles">${tiles}</div>${last}`;
+}
+function buildLensLive(live) {
+    if (live && live.in_flight) {
+        const r = live.reasoning_chars ? `<pre class="sys-lens-reason">${sysEsc(live.reasoning_excerpt || '')}${live.reasoning_chars > (live.reasoning_excerpt || '').length ? ' …' : ''}</pre>` : '';
+        const tools = (live.tool_calls || []).length ? `<p class="sys-note">${sysEsc(sysT('system.p.lens.live.tools', '{n} tool call(s) this turn').replace('{n}', live.tool_calls.length))}</p>` : '';
+        return `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.live', 'Live turn'))}</h3>${r || `<p class="sys-quiet">${sysEsc(sysT('system.p.lens.live.noreason', 'No separate reasoning emitted.'))}</p>`}${tools}`;
+    }
+    return `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.live', 'Live turn'))}</h3><p class="sys-quiet">${sysEsc(sysT('system.p.lens.live.idle', 'Idle — reasoning shows here only while a turn runs.'))}</p>`;
+}
+function buildLensProfile(p) {
+    const head = `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.profile', 'Capability (benchmark)'))}</h3>`;
+    if (!p || !p.metrics) {
+        return head + `<div class="sys-cards">${sysCard(sysT('system.p.lens.profile.run', 'Run a benchmark'), sysT('system.p.lens.profile.none', 'No saved report yet, so strengths and weak spots are unknown. Run one to fill this in.'), { href: '/spark-inference/benchmark/' })}</div>`;
+    }
+    const m = p.metrics, rows = [];
+    const push = (color, label, val, unit) => { if (val !== null && val !== undefined) rows.push(sysRow(color, label, '', val + (unit ? ' ' + unit : ''))); };
+    push('#22c55e', sysT('system.p.lens.m.gen', 'Generation speed'), m.generation_tok_s, 'tok/s');
+    push('#84cc16', sysT('system.p.lens.m.tools', 'Tool calling'), m.tool_calling_cases_passed, sysT('system.p.lens.m.cases', 'cases'));
+    push('#a855f7', sysT('system.p.lens.m.reason', 'Reasoning separated'), m.reasoning_separated, sysT('system.p.lens.m.cases', 'cases'));
+    push('#a855f7', sysT('system.p.lens.m.correct', 'Answers correct'), m.reasoning_answers_correct, sysT('system.p.lens.m.cases', 'cases'));
+    push('#0ea5e9', sysT('system.p.lens.m.ctx', 'Usable context'), m.usable_context_tokens ? lensNum(m.usable_context_tokens) : null, 'tok');
+    push('#f59e0b', sysT('system.p.lens.m.mem', 'Memory across sessions'), m.memory_cases_passed, sysT('system.p.lens.m.cases', 'cases'));
+    const src = `<p class="sys-note">${sysEsc(sysT('system.p.lens.profile.src', 'From report “{n}” ({m}){x}').replace('{n}', p.report_name || '?').replace('{m}', p.model || '?').replace('{x}', p.matched_role_model ? '' : ' — ' + sysT('system.p.lens.profile.mismatch', 'different model than this role runs')))}</p>`;
+    return head + sysRows(rows.join(''), sysT('system.p.lens.profile.empty', 'The report has no capability metrics.')) + src;
+}
+function buildLensFailures(f) {
+    const head = `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.failures', 'Recent failures (crew-wide)'))}</h3>`;
+    if (!f || !f.available || !f.causes || !Object.keys(f.causes).length) {
+        return head + `<p class="sys-quiet">${sysEsc(sysT('system.p.lens.failures.none', 'No recent failures recorded.'))}</p>`;
+    }
+    const rows = Object.entries(f.causes).sort((a, b) => (b[1].count || 0) - (a[1].count || 0)).map(([cause, info]) =>
+        sysRow('#ef4444', cause.replace(/_/g, ' '), info.fix || '', (info.count || 0) + '×')).join('');
+    const tail = f.unresolved ? `<p class="sys-note">${sysEsc(sysT('system.p.lens.failures.unresolved', '{n} more with no stated cause (left unresolved, not guessed).').replace('{n}', f.unresolved))}</p>` : '';
+    return head + sysRows(rows, '') + tail;
+}
+async function buildLensHtml() {
+    const d = await sysGet('/spark-inference/api/hermes/model-lens/' + encodeURIComponent(_lensRole));
+    if (!d || d.error) return lensSwitcher() + sysError(d);
+    const notes = (d.notes || []).length ? `<details class="sys-lens-notes"><summary>${sysEsc(sysT('system.p.lens.notes', 'How to read this'))}</summary><ul>${d.notes.map(n => `<li>${sysEsc(n)}</li>`).join('')}</ul></details>` : '';
+    return lensSwitcher()
+        + `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.lens.identity', 'Model'))}</h3>` + sysRows(buildLensIdentity(d.identity || {}), '')
+        + buildLensBehavior(d.behavior)
+        + buildLensLive(d.live)
+        + buildLensProfile(d.profile)
+        + buildLensFailures(d.failures)
+        + notes;
+}
+async function selectLensRole(role) {
+    _lensRole = role;
+    const body = document.getElementById('sys-pane-body');
+    if (!body) return;
+    body.innerHTML = `<p class="sys-msg">${sysEsc(sysT('system.p.loading', 'Loading…'))}</p>`;
+    body.innerHTML = await buildLensHtml();
+    if (window.SparkI18n) SparkI18n.apply(body);
+}
+
+// ---- Trace: the unified model trace (Phase 2) ----
+// Two axes in one normalized event vocabulary: the live turn (ephemeral) and
+// the subagent runs it spawned (durable). Reads /api/hermes/trace/<role>.
+let _traceRole = 'sparky';
+let _traceTimer = null;
+const TRACE_KIND_LABEL = { subagent: 'subagent', background: 'background', approval: 'approval' };
+function traceStatusIcon(s) { return s === 'error' ? '✗' : (s === 'ok' ? '✓' : '<span class="tl-spin"></span>'); }
+function traceRow(ev) {
+    const kind = ev.kind || 'tool';
+    const tag = TRACE_KIND_LABEL[kind] ? `<span class="sys-trace-kind ${kind}">${TRACE_KIND_LABEL[kind]}</span>` : '';
+    const dur = (ev.duration_seconds != null) ? `<span class="sys-trace-dur">${ev.duration_seconds}s</span>` : '';
+    const name = ev.name || ev.title || 'step';
+    const detail = ev.title || ev.detail || '';
+    const err = ev.error ? `<div class="sys-trace-err">${sysEsc(ev.error)}</div>` : '';
+    return `<div class="sys-trace-row ${ev.status === 'error' ? 'bad' : ''}" data-kind="${kind}">
+        <span class="sys-trace-ic">${traceStatusIcon(ev.status)}</span>${tag}
+        <span class="sys-trace-name">${sysEsc(name)}</span>
+        ${detail && detail !== name ? `<span class="sys-trace-detail">${sysEsc(String(detail).slice(0, 160))}</span>` : ''}
+        ${dur}</div>${err}`;
+}
+function traceSwitcher() {
+    const btns = LENS_ROLES.map(([k, name]) =>
+        `<button type="button" class="sys-lens-role${k === _traceRole ? ' active' : ''}" onclick="selectTraceRole('${k}')">${sysEsc(name)}</button>`).join('');
+    return `<div class="sys-lens-roles">${btns}</div>`;
+}
+async function buildTraceHtml() {
+    const d = await sysGet('/spark-inference/api/hermes/trace/' + encodeURIComponent(_traceRole));
+    if (!d || d.error) return traceSwitcher() + sysError(d);
+    const turn = d.turn || {};
+    // Turn axis
+    let turnHtml;
+    if (turn.in_flight) {
+        const reason = turn.reasoning_chars
+            ? `<p class="sys-note">${sysEsc(sysT('system.p.trace.reasoning', '{n} chars of reasoning this turn').replace('{n}', turn.reasoning_chars))}</p>` : '';
+        const evs = (turn.events || []).map(traceRow).join('');
+        turnHtml = (evs ? `<div class="sys-trace-list">${evs}</div>` : `<p class="sys-quiet">${sysEsc(sysT('system.p.trace.turn.nosteps', 'No tool steps yet this turn.'))}</p>`) + reason;
+    } else {
+        turnHtml = `<p class="sys-quiet">${sysEsc(sysT('system.p.trace.idle', 'Idle — no turn running right now.'))}</p>`;
+    }
+    // Run axis
+    const runs = d.runs || [];
+    const runHtml = runs.length
+        ? `<div class="sys-trace-list">${runs.map(traceRow).join('')}</div>`
+        : `<p class="sys-quiet">${sysEsc(sysT('system.p.trace.runs.none', 'No background runs recorded for this role.'))}</p>`;
+    return traceSwitcher()
+        + `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.trace.turn', 'Live turn'))}</h3>` + turnHtml
+        + `<h3 class="hub-group-title sys-lens-h">${sysEsc(sysT('system.p.trace.runs', 'Background runs'))}</h3>` + runHtml
+        + `<details class="sys-lens-notes"><summary>${sysEsc(sysT('system.p.lens.notes', 'How to read this'))}</summary><ul>${(d.notes || []).map(n => `<li>${sysEsc(n)}</li>`).join('')}</ul></details>`;
+}
+let _traceRefreshing = false;
+async function selectTraceRole(role) {
+    _traceRole = role;
+    const body = document.getElementById('sys-pane-body');
+    if (!body) return;
+    body.innerHTML = `<p class="sys-msg">${sysEsc(sysT('system.p.loading', 'Loading…'))}</p>`;
+    const html = await buildTraceHtml();
+    // The run-axis fetch is slow (remote reads); only write if still on this
+    // role and section, so a stale response can't overwrite a newer view.
+    if (sysCurrent !== 'trace' || _traceRole !== role) return;
+    body.innerHTML = html;
+    if (window.SparkI18n) SparkI18n.apply(body);
+    scheduleTraceRefresh();
+}
+function scheduleTraceRefresh() {
+    if (_traceTimer) clearTimeout(_traceTimer);
+    _traceTimer = setTimeout(async () => {
+        if (sysCurrent !== 'trace' || _traceRefreshing) { scheduleTraceRefresh(); return; }
+        _traceRefreshing = true;
+        const role = _traceRole;
+        let html;
+        try { html = await buildTraceHtml(); } finally { _traceRefreshing = false; }
+        // Guard against overlap / a role or section change mid-fetch.
+        if (sysCurrent === 'trace' && _traceRole === role) {
+            const body = document.getElementById('sys-pane-body');
+            if (body) { body.innerHTML = html; if (window.SparkI18n) SparkI18n.apply(body); }
+        }
+        scheduleTraceRefresh();
+    }, 8000);
+}
+
+// ---- actions ----
+async function setSystemCrewMember(role, enabled, btn) {
+    const msg = document.getElementById('sys-crew-msg');
+    btn.disabled = true; msg.className = 'sys-msg'; msg.textContent = sysT('system.p.saving', 'Saving…');
+    try {
+        const r = await fetch('/spark-inference/api/hermes/agent/crew-members', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role, enabled }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+        await showSystemSection('brain');
+    } catch (e) { msg.className = 'sys-msg bad'; msg.textContent = String(e.message || e); btn.disabled = false; }
+}
+async function saveSystemSoul(btn) {
+    const msg = document.getElementById('sys-soul-msg');
+    btn.disabled = true; msg.className = 'sys-msg'; msg.textContent = sysT('system.p.saving', 'Saving…');
+    try {
+        const r = await fetch('/spark-inference/api/hermes/agent/soul/added', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ agent: 'sparky', content: document.getElementById('sys-soul-text').value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+        msg.textContent = sysT('system.p.saved', 'Saved. Sparky uses it from the next message.');
+    } catch (e) { msg.className = 'sys-msg bad'; msg.textContent = String(e.message || e); }
+    btn.disabled = false;
+}
+// One "fix it" button per missing item: a token goes to Credentials with its
+// name filled in; anything else opens the page that owns it (or Setup).
+function sysSetupAction(i) {
+    if (i.vault_key) return `<button class="work-btn" type="button" onclick="sysAddCredential('${sysEsc(i.vault_key)}')">${sysEsc(sysT('system.p.setup.add', 'Add it'))}</button>`;
+    const href = (i.fix || '').startsWith('/') || (i.fix || '').startsWith('http') ? i.fix : '/spark-inference/setup/';
+    const ext = href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="work-btn" href="${sysEsc(href)}"${ext}>${sysEsc(i.fix_label || sysT('system.p.setup.fix', 'Fix it'))}</a>`;
+}
+// Credentials the agent or this installation expects but the vault lacks.
+async function sysMissingCredentials() {
+    const d = await sysLoad('caps', SYS_SOURCES.caps);
+    const miss = ((d && d.items) || []).filter(i => i.vault_key && (i.status === 'missing' || i.status === 'error'));
+    if (!miss.length) return '';
+    const rows = miss.map(i => sysRow(i.optional ? 'var(--text-muted)' : 'var(--warning)', i.label,
+        [i.vault_key, i.needed_for ? sysT('system.p.setup.for', 'for {x}').replace('{x}', i.needed_for) : ''].filter(Boolean).join(' · '),
+        i.optional ? sysT('system.p.setup.optional', 'optional') : sysT('system.p.setup.missing', 'missing'),
+        `<button class="work-btn" type="button" onclick="sysFillCredential('${sysEsc(i.vault_key)}')">${sysEsc(sysT('system.p.setup.add', 'Add it'))}</button>`)).join('');
+    return `<p class="sys-note">${sysEsc(sysT('system.p.cred.missing', 'Missing - something on this box expects these.'))} <a href="/spark-inference/setup/">${sysEsc(sysT('system.p.setup.open', 'Open guided setup'))}</a></p>` + sysRows(rows, '');
+}
+function sysFillCredential(key) {
+    const f = document.querySelector('form.sys-form');
+    if (!f) return;
+    f.key.value = key;
+    f.value.focus();
+}
+async function sysAddCredential(key) {
+    await showSystemSection('credentials');
+    sysFillCredential(key);
+}
+async function recheckSystemSetup(btn) {
+    btn.disabled = true;
+    SYS_DATA.caps = sysGet(SYS_SOURCES.caps + '?refresh=1');
+    await showSystemSection('setup');
+    fillSystemValues();
+}
+async function addSystemSecret(ev) {
+    ev.preventDefault();
+    const f = ev.target, msg = document.getElementById('sys-cred-msg');
+    const body = { key: f.key.value.trim(), value: f.value.value, description: f.description.value.trim() };
+    msg.className = 'sys-msg'; msg.textContent = sysT('system.p.saving', 'Saving…');
+    try {
+        const r = await fetch('/spark-inference/api/vault/secrets', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status);
+        delete SYS_DATA.secrets;
+        SYS_DATA.caps = sysGet(SYS_SOURCES.caps + '?refresh=1');
+        await showSystemSection('credentials');
+        fillSystemValues();
+    } catch (e) { msg.className = 'sys-msg bad'; msg.textContent = String(e.message || e); }
+    return false;
+}
+async function deleteSystemSecret(key) {
+    if (!confirm(sysT('system.p.cred.confirm', 'Delete {k}? Sparky will no longer be able to use it.').replace('{k}', key))) return;
+    const r = await fetch('/spark-inference/api/vault/secrets/' + encodeURIComponent(key), { method: 'DELETE' });
+    if (!r.ok) { alert((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status); return; }
+    delete SYS_DATA.secrets;
+    SYS_DATA.caps = sysGet(SYS_SOURCES.caps + '?refresh=1');
+    await showSystemSection('credentials');
+    fillSystemValues();
+}
+async function createSystemBackup(btn) {
+    btn.disabled = true;
+    const msg = document.getElementById('sys-bk-msg');
+    if (msg) { msg.className = 'sys-msg'; msg.textContent = sysT('system.p.bk.working', 'Making the copy…'); }
+    try {
+        const r = await fetch('/spark-inference/api/admin/backup/create', { method: 'POST' });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error(j.error || 'HTTP ' + r.status);
+        delete SYS_DATA.backups;
+        await showSystemSection('backups');
+        fillSystemValues();
+    } catch (e) { if (msg) { msg.className = 'sys-msg bad'; msg.textContent = String(e.message || e); } btn.disabled = false; }
+}
+
+// ---- Brain: auto-launch master switch + change-model (operator 2026-12-15) ----
+// ONE app-level ON/OFF; ON mirrors whatever is running (reconcile_to_running).
+// Same switch as /admin → "Auto-boot on spark restart".
+async function setAutoboot(enabled, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = enabled ? 'Turning on…' : 'Turning off…'; }
+    try {
+        const r = await (await fetch('/spark-inference/api/admin/autoboot/enabled', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ enabled: !!enabled })
+        })).json();
+        if (r && r.ok) { await showSystemSection('brain'); return; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Retry'; }
+        alert('Could not change auto-launch: ' + ((r && (r.error || (r.result && r.result.sync && r.result.sync.detail))) || 'failed'));
+    } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Retry'; }
+        alert('Could not change auto-launch: ' + (e.message || e));
+    }
+}
+// Fix autoboot drift: re-mirror the armed set onto whatever is running now, so
+// a reboot brings back the model Sparky actually runs (operator 2026-12-21).
+async function reconcileAutoboot(btn) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Aligning…'; }
+    try {
+        const r = await (await fetch('/spark-inference/api/admin/autoboot/reconcile', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }
+        })).json();
+        if (r && r.ok) { await showSystemSection('brain'); return; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Retry'; }
+        alert('Could not align auto-launch: ' + ((r && (r.error || (r.result && r.result.sync && r.result.sync.detail))) || 'failed'));
+    } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Retry'; }
+        alert('Could not align auto-launch: ' + (e.message || e));
+    }
+}
+function toggleSysModelPicker() {
+    const p = document.getElementById('sys-model-picker');
+    if (p) p.style.display = p.style.display === 'none' ? '' : 'none';
+}
+async function systemLoadModel(recipeId, btn) {
+    // Load here ALSO makes it the crew's model (operator 2026-12-21): pass
+    // set_as_model so comms/model-load marks the recipe principal and repoints
+    // Sparky + every profile still sharing its endpoint - the same change the
+    // Control > Crew & Identity "Save & Configure" on Sparky's row does, and
+    // what the "Switch here" switcher below already did. One click = launched
+    // AND set as default; a sub-agent pinned to its own model stays untouched.
+    if (!confirm('Load this model now and make it the crew’s model? It replaces what’s running (takes about a minute, interrupts any in-flight turn), then Sparky and every role still sharing its model point at it. Survives reboots.')) return;
+    const msg = document.getElementById('sys-model-msg');
+    if (btn) { btn.disabled = true; btn.textContent = 'Loading…'; }
+    if (msg) { msg.className = 'sys-msg'; msg.textContent = 'Launching… this can take a minute.'; }
+    try {
+        const r = await (await fetch('/spark-inference/api/hermes/comms/model-load', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ recipe_id: recipeId, set_as_model: true })
+        })).json();
+        if (r && r.error) {
+            if (msg) { msg.className = 'sys-msg bad'; msg.textContent = '❌ ' + r.error; }
+            if (btn) { btn.disabled = false; btn.textContent = 'Load'; }
+            return;
+        }
+        const okBase = r.set_principal
+            ? sysT('system.p.brain.load_set', '✅ “{name}” is now the crew’s model.').replace('{name}', r.recipe_name || '')
+            : '✅ Launching.';
+        if (msg) msg.textContent = okBase + ' It will be ready shortly; the panel refreshes in a moment.';
+        setTimeout(() => showSystemSection('brain'), 5000);
+    } catch (e) {
+        if (msg) { msg.className = 'sys-msg bad'; msg.textContent = '❌ ' + (e.message || e); }
+        if (btn) { btn.disabled = false; btn.textContent = 'Load'; }
+    }
+}
+
+// ---- Brain: quick switch (operator 2026-12-15) ----
+// Same slot/port flow as /recipes' Model Switcher, inline in System > Brain:
+// one click takes over a serving port with the pick. Mirrors loadServiceSlots/
+// switchToRecipe there; kept independent so neither page depends on the other.
+let _sysSwitchInFlight = false;
+async function loadSysSwitcher() {
+    const panel = document.getElementById('sys-switcher-panel');
+    const host = document.getElementById('sys-switcher-slots');
+    if (!panel || !host || _sysSwitchInFlight) return;
+    try {
+        const res = await fetch('/spark-inference/api/recipes/slots');
+        const data = await res.json();
+        const slots = (data.slots || []).filter(s => (s.recipes || []).length > 0);
+        if (!slots.length) { panel.style.display = 'none'; return; }
+        panel.style.display = '';
+        host.innerHTML = slots.map(s => {
+            const serving = s.serving
+                ? `serving: <strong>${sysEsc(s.serving.name || s.serving.model || '')}</strong>${s.serving.engine ? ' · ' + sysEsc(s.serving.engine) : ''} <span class="hermes-hint">(${sysEsc(s.serving.state)})</span>`
+                : '<span class="hermes-hint">nothing loaded</span>';
+            const chips = (s.recipes || []).map(r => {
+                const star = r.is_principal ? ' <span title="Sparky&#39;s model — crew auto-points here" style="color:var(--primary)">★</span>' : '';
+                if (r.is_serving) {
+                    return `<div class="sys-slot-chip is-serving">
+                        <span><b>✓ ${sysEsc(r.name)}</b>${star}</span>
+                        <span class="hermes-hint">${sysEsc(r.engine || '')}</span></div>`;
+                }
+                const disabled = r.ready ? '' : 'disabled title="Weights not on disk yet"';
+                const nameArg = (r.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `<div class="sys-slot-chip">
+                    <span><b>${sysEsc(r.name)}</b>${star}</span>
+                    <span class="hermes-hint">${sysEsc(r.engine || '')}</span>
+                    <button class="work-btn" type="button" ${disabled} onclick="systemSwitchToRecipe(${r.recipe_id}, '${nameArg}', ${s.port})">${sysEsc(sysT('system.p.brain.switch_here', 'Switch here'))}</button></div>`;
+            }).join('');
+            return `<div class="sys-slot-card">
+                <div class="sys-slot-head"><span class="sys-slot-port">Slot :${s.port}</span><span>${serving}</span></div>
+                <div class="sys-slot-chips">${chips}</div></div>`;
+        }).join('');
+    } catch (e) {
+        console.error('loadSysSwitcher failed', e);
+    }
+}
+async function systemSwitchToRecipe(recipeId, recipeName, port) {
+    if (_sysSwitchInFlight) return;
+    if (!confirm(`Switch slot :${port} to "${recipeName}"?\n\nThis stops whatever currently serves :${port}, frees memory, and launches "${recipeName}", then makes it Sparky's model (the crew auto-points at it once it's ready, and it survives reboots). It can take 30–90 s.`)) return;
+    _sysSwitchInFlight = true;
+    const host = document.getElementById('sys-switcher-slots');
+    const prev = host ? host.innerHTML : '';
+    if (host) host.innerHTML = `<p class="sys-msg">⏳ Switching :${port} to “${sysEsc(recipeName)}” — stopping current server, freeing memory, launching…</p>`;
+    try {
+        const res = await fetch('/spark-inference/api/hermes/comms/model-load', {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({recipe_id: recipeId, set_as_model: true})
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            alert(`Switch failed: ${data.error || res.status}`);
+            if (host) host.innerHTML = prev;
+        } else if (host) {
+            host.innerHTML = `<p class="sys-msg" style="color:var(--success)">✓ Launching “${sysEsc(recipeName)}” on :${port}${data.mem_after_stop_gib ? ' · freed to ' + data.mem_after_stop_gib + ' GiB' : ''}${data.set_principal ? ' · set as Sparky’s model' : ''}. It becomes active once it finishes loading.</p>`;
+        }
+    } catch (e) {
+        alert(`Switch failed: ${e}`);
+        if (host) host.innerHTML = prev;
+    } finally {
+        _sysSwitchInFlight = false;
+        setTimeout(() => loadSysSwitcher(), 2500);
+    }
+}
+
+// ---- choosing a section ----
+let sysCurrent = null;
+async function showSystemSection(id) {
+    const link = document.querySelector(`.sys-item[data-s="${id}"]`);
+    if (!link) return;
+    sysCurrent = id;
+    document.querySelectorAll('.sys-item.active').forEach(a => a.classList.remove('active'));
+    link.classList.add('active');
+    const chip = document.getElementById('sys-pane-chip');
+    chip.style.background = link.dataset.color;
+    chip.innerHTML = link.querySelector('.nav-chip').innerHTML;
+    // the head takes the entry's own i18n keys, so it follows EN/ES too
+    [['sys-pane-title', '.hub-item-title'], ['sys-pane-desc', '.hub-item-desc']].forEach(([id, sel]) => {
+        const src = link.querySelector(sel), dst = document.getElementById(id);
+        dst.textContent = src.dataset.i18nEnText !== undefined ? src.dataset.i18nEnText : src.textContent;
+        delete dst.dataset.i18nEnText;
+        dst.dataset.i18n = src.dataset.i18n;
+    });
+    if (window.SparkI18n) SparkI18n.apply(document.querySelector('.sys-pane-head'));
+    const body = document.getElementById('sys-pane-body');
+    body.innerHTML = `<p class="sys-msg">${sysEsc(sysT('system.p.loading', 'Loading…'))}</p>`;
+    const html = await SYS_PANELS[id](body);
+    if (sysCurrent !== id) return;   // another section was picked meanwhile
+    body.innerHTML = html;
+    if (window.SparkI18n) SparkI18n.apply(body);
+    if (id === 'brain') loadSysSwitcher();   // slots live outside the panel HTML
+}
+function pickSystemSection(id, event) {
+    if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1)) return true;
+    history.replaceState(null, '', '/spark-inference/system/?s=' + id);
+    document.getElementById('sys').classList.add('open');
+    showSystemSection(id);
+    window.scrollTo(0, 0);
+    return false;
+}
+function closeSystemSection() {
+    document.getElementById('sys').classList.remove('open');
+    history.replaceState(null, '', '/spark-inference/system/');
+}
+
+document.addEventListener('spark:lang', () => { fillSystemValues(); if (sysCurrent) showSystemSection(sysCurrent); });
+
+(function initSystem() {
+    fillSystemValues();
+    const params = new URLSearchParams(location.search);
+    const want = params.get('s');
+    // ?role= scopes the Trace/Model Lens to one agent (e.g. the Crew-monitor
+    // redirect from Comms carries the current agent).
+    const role = params.get('role');
+    if (role) {
+        if (['sparky', 'dev', 'research', 'assistant', 'reviewer'].includes(role)) {
+            _traceRole = role; _lensRole = role;
+        }
+    }
+    const first = document.querySelector('.sys-item');
+    const id = (want && document.querySelector(`.sys-item[data-s="${CSS.escape(want)}"]`)) ? want : (first && first.dataset.s);
+    if (want && id === want) document.getElementById('sys').classList.add('open');
+    if (id) showSystemSection(id);
+})();
+</script>
+
+</body>
+</html>

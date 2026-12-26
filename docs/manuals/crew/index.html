@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew, skills &amp; memory — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-capabilities {  caret-color: transparent;  }
+.mpart-capabilities { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-capabilities { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-capabilities { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-capabilities * {  box-sizing: border-box;  }
+.mpart-capabilities, .mpart-capabilities {  margin: 0; background: var(--bg);  }
+.mpart-capabilities {  color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-capabilities code, .mpart-capabilities .mono, .mpart-capabilities kbd {  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-capabilities h1, .mpart-capabilities h2, .mpart-capabilities h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-capabilities a {  color: var(--primary);  }
+.mpart-capabilities a:focus-visible, .mpart-capabilities button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-capabilities .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-capabilities .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: 0.82rem; border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-capabilities .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-capabilities .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-capabilities .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-capabilities .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-capabilities .toc-brand .dot {  color: var(--primary);  }
+.mpart-capabilities .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-capabilities .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-capabilities .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-capabilities .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-capabilities .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-capabilities main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-capabilities .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-capabilities h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-capabilities .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-capabilities section.step {  max-width: 70ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-capabilities section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-capabilities .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-capabilities .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-capabilities h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-capabilities h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-capabilities p {  margin: 0 0 16px 0;  }
+.mpart-capabilities ul, .mpart-capabilities ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-capabilities li {  margin-bottom: 6px;  }
+.mpart-capabilities .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-capabilities .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-capabilities .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-capabilities .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-capabilities code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-capabilities .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-capabilities .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-capabilities .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-capabilities .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-capabilities .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-capabilities .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-capabilities table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-capabilities th, .mpart-capabilities td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-capabilities th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-capabilities td code {  font-size: 0.85em;  }
+.mpart-capabilities .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-capabilities .call.fix {  background: var(--ok-soft);  }
+.mpart-capabilities .call.watch {  background: var(--warn-soft);  }
+.mpart-capabilities .call.crit {  background: var(--crit-soft);  }
+.mpart-capabilities .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-capabilities .call.fix .call-label {  color: var(--ok);  }
+.mpart-capabilities .call.watch .call-label {  color: var(--warn);  }
+.mpart-capabilities .call.crit .call-label {  color: var(--crit);  }
+.mpart-capabilities .call p:last-child {  margin-bottom: 0;  }
+.mpart-capabilities footer.doc {  max-width: 70ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-capabilities [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-capabilities .shell {  grid-template-columns: 1fr;  }
+.mpart-capabilities .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-capabilities * {  transition: none !important;  } }
+
+.mpart-skills {  caret-color: transparent;  }
+.mpart-skills { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-skills { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-skills { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-skills * {  box-sizing: border-box;  }
+.mpart-skills, .mpart-skills {  margin: 0; background: var(--bg);  }
+.mpart-skills { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-skills .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-skills code, .mpart-skills .mono, .mpart-skills kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-skills h1, .mpart-skills h2, .mpart-skills h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-skills a {  color: var(--primary);  }
+.mpart-skills a:focus-visible, .mpart-skills button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-skills .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-skills .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-skills .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-skills .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-skills .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-skills .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-skills .toc-brand .dot {  color: var(--primary);  }
+.mpart-skills .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-skills .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-skills .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-skills .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-skills .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-skills main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-skills .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-skills h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-skills .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-skills section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-skills section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-skills .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-skills .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-skills h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-skills h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-skills p {  margin: 0 0 16px 0;  }
+.mpart-skills ul, .mpart-skills ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-skills li {  margin-bottom: 6px;  }
+.mpart-skills .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-skills .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-skills .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-skills .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-skills code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-skills .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-skills .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-skills .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-skills .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-skills .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-skills .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-skills table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-skills th, .mpart-skills td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-skills th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-skills td code {  font-size: 0.85em;  }
+.mpart-skills .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-skills .call.fix {  background: var(--ok-soft);  }
+.mpart-skills .call.watch {  background: var(--warn-soft);  }
+.mpart-skills .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-skills .call.fix .call-label {  color: var(--ok);  }
+.mpart-skills .call.watch .call-label {  color: var(--warn);  }
+.mpart-skills .call p:last-child {  margin-bottom: 0;  }
+.mpart-skills .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-skills .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-skills .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-skills .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-skills .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-skills footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-skills [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-skills .shell {  grid-template-columns: 1fr;  }
+.mpart-skills .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-skills * {  transition: none !important;  } }
+
+.mpart-memory {  caret-color: transparent;  }
+.mpart-memory { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-memory { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-memory { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-memory * {  box-sizing: border-box;  }
+.mpart-memory, .mpart-memory {  margin: 0; background: var(--bg);  }
+.mpart-memory { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-memory .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-memory code, .mpart-memory .mono, .mpart-memory kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-memory h1, .mpart-memory h2, .mpart-memory h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-memory a {  color: var(--primary);  }
+.mpart-memory a:focus-visible, .mpart-memory button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-memory .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-memory .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-memory .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-memory .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-memory .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-memory .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-memory .toc-brand .dot {  color: var(--primary);  }
+.mpart-memory .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-memory .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-memory .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-memory .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-memory .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-memory main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-memory .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-memory h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-memory .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-memory section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-memory section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-memory .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-memory .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-memory h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-memory h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-memory p {  margin: 0 0 16px 0;  }
+.mpart-memory ul, .mpart-memory ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-memory li {  margin-bottom: 6px;  }
+.mpart-memory .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-memory .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-memory .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-memory .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-memory code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-memory .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-memory .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-memory .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-memory .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-memory .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-memory .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-memory table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-memory th, .mpart-memory td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-memory th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-memory td code {  font-size: 0.85em;  }
+.mpart-memory .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-memory .call.fix {  background: var(--ok-soft);  }
+.mpart-memory .call.watch {  background: var(--warn-soft);  }
+.mpart-memory .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-memory .call.fix .call-label {  color: var(--ok);  }
+.mpart-memory .call.watch .call-label {  color: var(--warn);  }
+.mpart-memory .call p:last-child {  margin-bottom: 0;  }
+.mpart-memory .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-memory .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-memory .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-memory .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-memory .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-memory footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-memory [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-memory .shell {  grid-template-columns: 1fr;  }
+.mpart-memory .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-memory * {  transition: none !important;  } }
+
+.mpart-learning {  caret-color: transparent;  }
+.mpart-learning { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-learning { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-learning { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-learning * {  box-sizing: border-box;  }
+.mpart-learning, .mpart-learning {  margin: 0; background: var(--bg);  }
+.mpart-learning { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-learning .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-learning code, .mpart-learning .mono, .mpart-learning kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-learning h1, .mpart-learning h2, .mpart-learning h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-learning a {  color: var(--primary);  }
+.mpart-learning a:focus-visible, .mpart-learning button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-learning .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-learning .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-learning .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-learning .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-learning .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-learning .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-learning .toc-brand .dot {  color: var(--primary);  }
+.mpart-learning .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-learning .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-learning .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-learning .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-learning .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-learning main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-learning .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-learning h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-learning .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-learning section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-learning section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-learning .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-learning .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-learning h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-learning h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-learning p {  margin: 0 0 16px 0;  }
+.mpart-learning ul, .mpart-learning ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-learning li {  margin-bottom: 6px;  }
+.mpart-learning .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-learning .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-learning .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-learning .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-learning code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-learning .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-learning .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-learning .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-learning .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-learning .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-learning .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-learning table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-learning th, .mpart-learning td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-learning th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-learning td code {  font-size: 0.85em;  }
+.mpart-learning .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-learning .call.fix {  background: var(--ok-soft);  }
+.mpart-learning .call.watch {  background: var(--warn-soft);  }
+.mpart-learning .call.crit {  background: var(--crit-soft);  }
+.mpart-learning .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-learning .call.fix .call-label {  color: var(--ok);  }
+.mpart-learning .call.watch .call-label {  color: var(--warn);  }
+.mpart-learning .call.crit .call-label {  color: var(--crit);  }
+.mpart-learning .call p:last-child {  margin-bottom: 0;  }
+.mpart-learning .flow {  display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 20px 0;  }
+.mpart-learning .flow .node {  flex: 1 1 150px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--primary); border-radius: 6px; padding: 12px 14px;  }
+.mpart-learning .flow .node .fn {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); margin-bottom: 4px;  }
+.mpart-learning .flow .node p {  font-size: 0.85rem; color: var(--muted); margin: 0;  }
+.mpart-learning footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-learning [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-learning .shell {  grid-template-columns: 1fr;  }
+.mpart-learning .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-learning * {  transition: none !important;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">🦾 Crew, skills &amp; memory</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#capabilities">1. Crew capabilities</a>
+        <ol>
+          
+          <li><a href="#capabilities-en-1">The crew, provisioned from install</a></li>
+          
+          <li><a href="#capabilities-en-2">Toolsets per role</a></li>
+          
+          <li><a href="#capabilities-en-3">Tools on the box</a></li>
+          
+          <li><a href="#capabilities-en-4">Methodology &amp; standard reports</a></li>
+          
+          <li><a href="#capabilities-en-5">Driving DEV from an IDE</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#skills">2. Skills &amp; toolsets</a>
+        <ol>
+          
+          <li><a href="#skills-en-two">Two layers</a></li>
+          
+          <li><a href="#skills-en-pick">How a skill gets picked</a></li>
+          
+          <li><a href="#skills-en-managing">Managing skills</a></li>
+          
+          <li><a href="#skills-en-toolsets">Toolsets: two switches</a></li>
+          
+          <li><a href="#skills-en-decide">Deciding from use, not from role</a></li>
+          
+          <li><a href="#skills-en-adding">Adding capability</a></li>
+          
+          <li><a href="#skills-en-validate">Validation</a></li>
+          
+          <li><a href="#skills-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#memory">3. Memory</a>
+        <ol>
+          
+          <li><a href="#memory-en-claim">The claim, split in two</a></li>
+          
+          <li><a href="#memory-en-stores">Two stores, three writers</a></li>
+          
+          <li><a href="#memory-en-back">How it comes back</a></li>
+          
+          <li><a href="#memory-en-loop">The loop that never closes</a></li>
+          
+          <li><a href="#memory-en-cost">What it costs every turn</a></li>
+          
+          <li><a href="#memory-en-operate">Operating it</a></li>
+          
+          <li><a href="#memory-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#learning">4. Learning</a>
+        <ol>
+          
+          <li><a href="#learning-en-what">What it is</a></li>
+          
+          <li><a href="#learning-en-trigger">How the trigger fires</a></li>
+          
+          <li><a href="#learning-en-card">The confirmation card</a></li>
+          
+          <li><a href="#learning-en-study">The study turn</a></li>
+          
+          <li><a href="#learning-en-store">What gets stored</a></li>
+          
+          <li><a href="#learning-en-provenance">Provenance &amp; the fiscal rule</a></li>
+          
+          <li><a href="#learning-en-lands">Where it lands</a></li>
+          
+          <li><a href="#learning-en-api">Endpoints</a></li>
+          
+          <li><a href="#learning-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="is-current">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Crew, skills &amp; memory</h1>
+    <p class="ch-dek">What the crew can do, what it remembers and how it learns.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#capabilities">1. Crew capabilities</a></li><li><a href="#skills">2. Skills &amp; toolsets</a></li><li><a href="#memory">3. Memory</a></li><li><a href="#learning">4. Learning</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="capabilities">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>What the crew can do, and how to use it</h2>
+      
+      <p>Sparky and the specialists — DEV, RESEARCH, ASSISTANT — are provisioned as real specialists from install: each with its own tools, skills and a fixed method, applied automatically. This is what each has and how it is used.</p>
+    </div>
+    <div class="mpart-capabilities">
+      <section class="step" id="capabilities-en-1">
+      <div class="step-head"><span class="step-num">01</span><h2>The crew, provisioned from install</h2></div>
+      <p class="lede">The four profiles are no longer near-identical clones. Each is shaped along four axes, all applied the moment the crew is configured (and re-asserted at boot).</p>
+      <ul>
+        <li><strong>Identity &amp; methodology</strong> — a per-role SOUL harness, re-sent every turn.</li>
+        <li><strong>Skills</strong> — a per-role catalog, enabled for that profile only.</li>
+        <li><strong>Toolsets</strong> — each role reaches only the capabilities its work needs.</li>
+        <li><strong>Tools on the box</strong> — the CLI binaries a role's skills actually shell out to.</li>
+      </ul>
+      <p>You do not run any of this by hand: it is applied when you Configure Model / Write Identity, and a boot loop is the safety net. Nothing here changes the scope or approval of anything dangerous.</p>
+    </section>
+
+    <section class="step" id="capabilities-en-2">
+      <div class="step-head"><span class="step-num">02</span><h2>Toolsets per role</h2></div>
+      <p>A model reaches for whatever it holds, so each profile keeps only what its job needs. The cloud <code class="inline">browser</code> toolset is off crew-wide (it would send page content off the box — the on-box render MCP is the path instead).</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Profile</th><th>Keeps</th><th>Off</th></tr></thead>
+        <tbody>
+          <tr><td><strong>sparky</strong></td><td>all local toolsets</td><td>cloud browser</td></tr>
+          <tr><td><strong>dev</strong></td><td>terminal, file, code_execution, skills, todo, memory, session_search</td><td>web, delegation, browser</td></tr>
+          <tr><td><strong>research</strong></td><td>web, terminal, file, code_execution, skills, todo, memory, session_search</td><td>delegation, browser</td></tr>
+          <tr><td><strong>assistant</strong></td><td>file, skills, todo, memory, session_search</td><td>web, terminal, code_execution, delegation, browser</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="capabilities-en-3">
+      <div class="step-head"><span class="step-num">03</span><h2>Tools on the box</h2></div>
+      <p>A skill that shells out to a binary needs that binary on PATH. The app provisions a curated, pinned per-role toolchain into <code class="inline">~/.local/bin</code> (the one user dir on the gateway's PATH; installs live under <code class="inline">~/spark-inference/sparky-agent/tools/</code>).</p>
+      <p><strong>DEV</strong> gets <code class="inline">ast-grep</code> (structural search/refactor), <code class="inline">prettier</code> (multi-language formatter) and <code class="inline">ruff</code> (Python lint + format), on top of <code class="inline">git</code>/<code class="inline">rg</code>/<code class="inline">node</code>. Use them by bare name.</p>
+      <div class="call watch"><span class="call-label">For the crew</span><p>Install a CLI only where it belongs: app-provisioned tools are already on PATH. If you install one yourself, put it under <code class="inline">tools/</code> and never scatter it in <code class="inline">$HOME</code>. <code class="inline">pip install</code> fails here (PEP 668).</p></div>
+    </section>
+
+    <section class="step" id="capabilities-en-4">
+      <div class="step-head"><span class="step-num">04</span><h2>Methodology &amp; standard reports</h2></div>
+      <p>Method is fixed so work is done the same way every time, and any agent can hand off to any other.</p>
+      <h3>DEV — existing-code method</h3>
+      <p>Understand before changing: map with <code class="inline">ast-grep</code>/<code class="inline">rg</code>, make the smallest diff, match the surrounding style, format only what you touched (<code class="inline">ruff</code>/<code class="inline">prettier</code>), never a broad rewrite. Submit to review with <code class="inline">kanban_request_review(reviewer="default", …)</code>.</p>
+      <h3>RESEARCH — the standard report</h3>
+      <p>Every research deliverable follows ONE shape (also the <code class="inline">research-report</code> skill): <em>Question · Method &amp; sources · Findings (cited) · Confidence · Uncertainties · Recommended actions · a JSON Handoff block</em>. Cite every figure; never invent a source; write the report in the owner's language (only the Handoff JSON keys stay stable).</p>
+      <div class="panel">
+        <p class="cap">How to ask for a research / investigation (say it to Sparky in Comms)</p>
+        <pre>"Research the current rules for opening a small food business in the EU —
+ verified official sources only, and flag anything uncertain."
+
+"Investigate three open-source options for self-hosted analytics: compare
+ features, licence and maintenance activity, then recommend one."
+
+"Every Monday, compile a cited digest of this week's news in the renewables
+ sector and send it to Telegram."   (recurring -> ask for it as Work)</pre>
+      </div>
+      <p>Sparky routes it to RESEARCH and the answer comes back in the standard report shape above. A one-off question is answered in chat; ask for <a href="/spark-inference/work/how">Work</a> when you want it saved, scheduled, or delivered to a channel.</p>
+      <div class="call watch">
+        <span class="call-label">For research to perform well — register a web provider</span>
+        <p>RESEARCH leans on <code class="inline">web_search</code> and <code class="inline">web_extract</code>. With no provider key set, Hermes uses the <strong>keyless fallback</strong> — usable, but rate-limited and with <code class="inline">web_extract</code> degraded (most keyless backends can't extract). Register at least one extract-capable provider in <strong>Integrations → Web Search &amp; Extract Providers</strong> (Tavily/Exa have free tiers; Firecrawl for JS-heavy pages). Comms shows a one-time reminder when you open the Research chat with none configured.</p>
+      </div>
+      <h3>ASSISTANT — working method</h3>
+      <p>Confirm before anything irreversible (recipient/time/content), never fabricate a detail, verify dates and files, hand off the same way every time.</p>
+      <div class="call fix"><span class="call-label">Consuming a report</span><p>Read the report's <code class="inline">json</code> Handoff block first — it is the machine-readable summary. Honour its <code class="inline">confidence</code>; check claims against its <code class="inline">sources</code>.</p></div>
+    </section>
+
+    <section class="step" id="capabilities-en-5">
+      <div class="step-head"><span class="step-num">05</span><h2>Driving DEV from an IDE</h2></div>
+      <p class="lede">Attach your editor to the DEV specialist running on the box. There are two ways, and the difference is what does the work: a <strong>full agent</strong>, or just its <strong>model</strong>.</p>
+
+      <h3>A · Zed over ACP — the full agent <span class="pill ok">recommended</span></h3>
+      <p>The whole Hermes DEV agent attaches to the <strong>Zed</strong> editor over ACP: it runs on the box and edits the box's own files with <strong>its own tools and methodology</strong> — you drive it from Zed's agent panel, not as a plain autocomplete model. In <strong>Agents → DEV</strong>, click <strong>🖥️ Connect an IDE (Zed)</strong>: it hands you the exact block to paste into Zed's <strong>USER</strong> <code class="inline">settings.json</code> — <code class="inline">agent_servers</code> with <code class="inline">"type":"custom"</code>, the absolute <code class="inline">hermes</code> path, and <code class="inline">-p dev acp --accept-hooks</code>. Command approvals and file-edit approval (Zed's <em>Accept Edits</em>) apply exactly as in the CLI.</p>
+
+      <h3>B · OpenAI-compatible endpoint — just the model</h3>
+      <p>Any OpenAI-compatible editor client (<strong>Continue, Cline, aider</strong>) can instead use DEV purely as its inference <em>model</em>: the editor keeps its own tools and file access, and the box only supplies the model. The gateway multiplexes each profile at <code class="inline">/p/&lt;role&gt;/</code> with its own key.</p>
+      <div class="panel"><div class="cap">get the connection</div><pre>GET /api/hermes/agent/ide-connection/dev
+→ { base_url: "http://&lt;box&gt;:8642/p/dev/v1", api_key, model: "dev" }</pre></div>
+      <p>Point the client's OpenAI-compatible provider at <code class="inline">base_url</code> with that <code class="inline">api_key</code> and model <code class="inline">dev</code>.</p>
+
+      <div class="call watch"><span class="call-label">Either way</span><p>The box must be reachable on your LAN — it's <code class="inline">http://&lt;box&gt;:8642</code>, not <code class="inline">localhost</code>. The connection authorizes <strong>DEV only</strong>, never sparky. RESEARCH and ASSISTANT attach the same way, each with its own role.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Crew Capabilities — a living procedure: update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="skills">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Skills &amp; Toolsets</h2>
+      
+      <p>What an agent knows how to do, and what it is able to do — how each is configured, how the two interact, and why scoping a profile down makes it more predictable rather than less capable.</p>
+    </div>
+    <div class="mpart-skills">
+      <section class="step" id="skills-en-two">
+      <div class="step-head"><span class="step-num">00</span><h2>Two layers</h2></div>
+      <p class="lede">They are separate screens because they are separate things, and confusing them wastes time in both directions.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Layer</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Skill</strong></td><td>A procedure the agent <em>reads</em> when it decides one is relevant — a folder with a <code>SKILL.md</code>, loaded on demand.</td></tr>
+          <tr><td><strong>Toolset</strong></td><td>What the agent can actually <em>do</em> — terminal, files, web, delegation.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">The interaction that catches people out</span>
+        <p>A skill that says "run the deploy script" is useless to a profile with no terminal. The agent will still load it, follow it, and fail. Hermes makes this explicit through a skill's <code class="inline">requires_toolsets</code>, and §6 is the check that finds it.</p>
+      </div>
+      <p>Skills are an <strong>open standard</strong>, not a Hermes invention: written by Anthropic, released as a format, and read by around forty agents. A skill written here is portable to any of them.</p>
+    </section>
+
+    <section class="step" id="skills-en-pick">
+      <div class="step-head"><span class="step-num">01</span><h2>How a skill gets picked</h2></div>
+      <p class="lede">There is no <code class="inline">SKILLS.md</code>. The index the agent reads is <strong>generated</strong> from each skill's own frontmatter, never written as a file.</p>
+      <p>Selection happens in three stages — this is the standard's own model, and it matches what this install actually does:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Stage</th><th>What the agent has</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Discovery</strong></td><td>Only each skill's <em>name and description</em>, carried in the system prompt.</td></tr>
+          <tr><td><strong>Activation</strong></td><td>A task matches a description, so it reads that skill's full <code>SKILL.md</code>.</td></tr>
+          <tr><td><strong>Execution</strong></td><td>It follows the instructions, opening bundled scripts or references as needed.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix">
+        <span class="call-label">The description IS the selection</span>
+        <p>It is the only prose the agent sees before opening anything. A skill with no description can effectively only be found by someone naming it outright. That is why this app's own <code class="inline">new-work</code> skill opens its description with the phrases that should trigger it, in both languages — that is not decoration, it is the mechanism.</p>
+      </div>
+      <p>Measured on this install: the index costs about <strong>10.6 KB</strong> and the heaviest single skill's <code class="inline">SKILL.md</code> is <strong>34 KB</strong> — which sits in the index as <strong>65 bytes</strong> until the agent opens it. That contrast is what progressive disclosure buys, and why many skills are affordable.</p>
+    </section>
+
+    <section class="step" id="skills-en-managing">
+      <div class="step-head"><span class="step-num">02</span><h2>Managing skills</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Action</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td>Install / uninstall</td><td><strong>Shared by all four profiles</strong> — skills live in one directory on spark.</td></tr>
+          <tr><td>Enable / disable</td><td><strong>Per profile.</strong> A skill can be installed and still off for a given agent.</td></tr>
+        </tbody>
+      </table></div>
+      <p><em>Agent Skills</em> is this app's own shortlist per profile, which a fresh install tries to turn on by itself — that tab is where you check it actually landed. <em>Browse &amp; Install</em> searches the real catalogs for things not installed anywhere yet: install there first, then enable it under <em>Installed</em> for whoever should use it.</p>
+      <p>Each installed skill has a <strong>📄 SKILL.md</strong> button. It is <strong>read-only on purpose</strong>: these are Hermes's own files and an edit would be overwritten by the next update while looking as though it had saved. This app's own skills are written from source, which is where an edit belongs.</p>
+    </section>
+
+    <section class="step" id="skills-en-toolsets">
+      <div class="step-head"><span class="step-num">03</span><h2>Toolsets: two switches</h2></div>
+      <p class="lede">Every toolset has two, and <strong>both have to be on</strong>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Switch</th><th>What it decides</th></tr></thead>
+        <tbody>
+          <tr><td><strong>install</strong></td><td>Whether the toolset exists for this Hermes at all. Off here, nothing can reach it.</td></tr>
+          <tr><td><strong>profile</strong></td><td>Which agents may reach it. Stays disabled until the install switch is on — a profile cannot override the build.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix">
+        <span class="call-label">Why fewer tools is better</span>
+        <p>A model reaches for whatever it has, so a tool being <em>available</em> is how it ends up being <em>used</em>. Observed here: asked to schedule a job, the agent ignored the dedicated cron tool and drove the CLI through <code class="inline">terminal</code> instead — five times, across two transports, with every documented gate wide open. Scoping a profile down is not a restriction; it is what makes its behaviour predictable.</p>
+      </div>
+      <p>Switches write straight to that profile's real <code class="inline">config.yaml</code>, which is the single source of truth Hermes reads. The recommended policy lives in code as a default you can reset to — never as a second place the answer lives.</p>
+    </section>
+
+    <section class="step" id="skills-en-decide">
+      <div class="step-head"><span class="step-num">04</span><h2>Deciding from use, not from role</h2></div>
+      <p class="lede">Next to every switch is how many times that profile has really called it, read from its own session store.</p>
+      <p>That is how the current defaults were chosen, not from what a role sounds like it needs:</p>
+      <div class="panel">
+        <p class="cap">real calls per profile</p>
+        <pre>sparky     terminal 781 · execute_code 92 · web_search 69 · read_file 63 · kanban_* · memory 17
+dev        terminal 145 · kanban_show 24 · execute_code 13 · write_file 11   → zero web, ever
+research   web_search 45 · web_extract 20 · terminal 12 · execute_code 2     → zero kanban, zero memory
+assistant  (nothing — it has never called a tool at all)</pre>
+      </div>
+      <p>So <code class="inline">dev</code> lost <code class="inline">web</code> on a measured zero; the specialists lost <code class="inline">delegation</code>, because fanning out is the coordinator's job and a specialist spawning its own children is how a task tree stops being traceable; and <code class="inline">assistant</code>, which had never called anything, was cut back to the shape of its job instead of holding a terminal.</p>
+      <div class="call watch">
+        <span class="call-label">Unused is not surplus</span>
+        <p>Be conservative where the evidence is thin. <code class="inline">research</code> kept <code class="inline">code_execution</code> on two real uses, and kept <code class="inline">terminal</code> because reading a PDF here goes through <code class="inline">pdftotext</code>. A tool used even twice is not removed on a hunch — and a toolset never called may only mean the occasion has not come up.</p>
+      </div>
+      <p><strong>Reset stats</strong> starts the count from now so the numbers answer "is this still used <em>since I changed things</em>". It deletes nothing: the counts come from the agent's own message history, which is the conversation itself.</p>
+    </section>
+
+    <section class="step" id="skills-en-adding">
+      <div class="step-head"><span class="step-num">05</span><h2>Adding capability</h2></div>
+      <p class="lede">The built-in toolsets are fixed by the Hermes build. They can be switched, not added to.</p>
+      <p>What genuinely adds tools is an <strong>MCP server</strong>: Hermes builds an <code class="inline">mcp-&lt;server&gt;</code> toolset from it at runtime. This app already runs several that way, such as <code class="inline">spark-control</code> and <code class="inline">devices</code>. <em>Toolsets → Search &amp; add</em> searches the real catalogue.</p>
+      <div class="call watch">
+        <span class="call-label">Added is not working</span>
+        <p>Many catalogue entries need an OAuth login or an API key that cannot be supplied from a web form. When that happens the server is added but not usable until you finish it on the host — the result says so rather than reporting a success that is not one.</p>
+      </div>
+      <p>The <em>More toolsets</em> panel is the other direction: capabilities this build has but nobody uses — vision, browser, cron, Home Assistant. Turn one on install-wide first, then decide who gets it.</p>
+    </section>
+
+    <section class="step" id="skills-en-validate">
+      <div class="step-head"><span class="step-num">06</span><h2>Validation</h2></div>
+      <p class="lede">Skills and toolsets are configured on two screens and nothing compared them — so the failures below looked correct on both.</p>
+      <p>The <strong>🩺 Validate</strong> tab reads the real install: Hermes's own skill index, each profile's <code class="inline">config.yaml</code>, and the install-wide toolset state. Findings are grouped per profile and each one says what to do.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Finding</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Skills need a toolset this profile cannot reach</td><td>Actionable: either give the profile the toolset, or accept the skills are not for it — a normal outcome of scoping it down.</td></tr>
+          <tr><td>Skills that can never work on this build</td><td>Not actionable. They require a toolset this Hermes does not have at all, for any profile.</td></tr>
+          <tr><td>Skills with no description in the index</td><td>Check the <code>SKILL.md</code> first — the index is a cache and has been seen empty for skills whose file has one.</td></tr>
+          <tr><td>Skills for another platform</td><td>Nothing to do. Hermes filters them by <code>platforms</code>; listed so the count is not a surprise.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="skills-en-checklist">
+      <div class="step-head"><span class="step-num">07</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Wrote a skill and the agent never uses it? — read its <code class="inline">description</code>. That is the whole of the selection.</li>
+        <li>Turned a toolset on for a profile and nothing changed? — check the <strong>install</strong> switch; the profile one cannot override the build.</li>
+        <li>About to remove a toolset because it shows zero calls? — read what the profile gives up first. Zero can mean "no occasion yet".</li>
+        <li>Added an MCP server and its tools are missing? — it probably needs a login you have to finish on the host.</li>
+        <li>After changing any of this — run <strong>🩺 Validate</strong>. It is the only thing that looks at both layers together.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Skills &amp; Toolsets — a living procedure, update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="memory">
+      
+      <span class="ch-part-n">Part 3</span>
+      <h2>Persistent Memory</h2>
+      
+      <p>The premise is that earlier interactions and solutions are kept, so work does not restart after every session. Half of that is true on this install. This is which half, why, and what to do about it.</p>
+    </div>
+    <div class="mpart-memory">
+      <section class="step" id="memory-en-claim">
+      <div class="step-head"><span class="step-num">00</span><h2>The claim, split in two</h2></div>
+      <p class="lede">"Memory" is routinely sold as one feature. It is two, and they fail independently.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Claim</th><th>Status here</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Continuity</strong></td>
+            <td><span class="pill ok">works</span></td>
+            <td>A fact stated in one session comes back in a different one. Verified: planted, then recalled from a fresh session lane by exact token.</td>
+          </tr>
+          <tr>
+            <td><strong>Learning from outcomes</strong></td>
+            <td><span class="pill warn">only when asked</span></td>
+            <td>The mechanism works — a fact rated helpful moved from 0.5 to 0.55 — but the agent does it when told to, not on its own. Before this was checked, not one fact had ever been rated.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p>The distinction matters because the second is what makes the first <em>stay</em> good. Continuity with no feedback works fine on a small, tidy store and degrades quietly as the store fills — which is exactly what §3 describes.</p>
+    </section>
+
+    <section class="step" id="memory-en-stores">
+      <div class="step-head"><span class="step-num">01</span><h2>Two stores, three writers</h2></div>
+      <p class="lede">There is no single "memory". There are two independent stores and three things that write to them, and only two of the three are alive.</p>
+      <div class="toolgrid">
+        <div class="toolcard">
+          <div class="t-name">File memory</div>
+          <span class="t-loc">~/.hermes/memories/MEMORY.md · USER.md</span>
+          <p>Plain Markdown. Written by the agent's built-in <code>memory</code> tool. Injected into every prompt in full, bounded by <code>memory_char_limit</code> and <code>user_char_limit</code>.</p>
+        </div>
+        <div class="toolcard">
+          <div class="t-name">Fact store</div>
+          <span class="t-loc">~/.hermes/memory_store.db</span>
+          <p>SQLite + FTS5, from the <code>hermes-memory-store</code> plugin. Written by the <code>fact_store</code> tool. Retrieved by relevance, not injected wholesale.</p>
+        </div>
+      </div>
+      <h3>The three write paths</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Path</th><th>Trigger</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td><code>memory</code> tool</td><td>The agent decides something is worth keeping.</td><td><span class="pill ok">works</span></td></tr>
+          <tr><td><code>fact_store</code></td><td>Same, but into the fact store with tags and a trust score.</td><td><span class="pill ok">works</span></td></tr>
+          <tr><td>plugin <code>auto_extract</code></td><td>Sweeps the transcript at session end.</td><td><span class="pill ok">works</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">Why it used to never fire — and what fixed it</span>
+        <p>It runs from <code class="inline">on_session_end</code>. The plugin's <code class="inline">sync_turn</code> is a deliberate no-op, so there is no per-turn path. And a gateway session only ends when <code class="inline">session_reset</code> expires it — which with <code class="inline">mode: none</code> never happens, so the expiry watcher never finalizes the session and the hook is never reached. Measured before the change: not one fact had ever been auto-extracted through the gateway.</p>
+        <p><strong>Hermes contradicts itself here, and it is worth knowing which half to follow.</strong> Its quick-setup path writes <code class="inline">mode: none</code> and labels that option <em>"recommended"</em>. Its own how-to on session reset policies recommends <code class="inline">both</code> instead. This install follows the how-to (§5) — not as a preference, but because <code class="inline">both</code> is the only reading under which <code class="inline">auto_extract: true</code> means anything at all.</p>
+      </div>
+      <p>This is worth being precise about, because unprompted capture <strong>does</strong> happen — state something in passing and it often gets written down. That is the agent choosing to call <code class="inline">memory</code> mid-turn, not the plugin sweeping the transcript. The difference matters: one depends on the model deciding to bother, the other would be guaranteed.</p>
+    </section>
+
+    <section class="step" id="memory-en-back">
+      <div class="step-head"><span class="step-num">02</span><h2>How it comes back</h2></div>
+      <p class="lede">The two stores are read in completely different ways, and only one of them is selective.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Store</th><th>How it is read</th></tr></thead>
+        <tbody>
+          <tr><td>MEMORY.md / USER.md</td><td><strong>Wholesale.</strong> The whole block goes into every prompt, truncated at the char limit. Nothing chooses what is relevant, and nothing chooses what gets dropped when the limit is hit.</td></tr>
+          <tr><td>Fact store</td><td><strong>Ranked.</strong> <code>prefetch</code> runs FTS5 for candidates, reranks with Jaccard token overlap and an HRR vector similarity, weights the result by each fact's trust score, applies optional temporal decay, and injects the top <strong>five</strong>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>So the frequent claim that "memory is just dumped into the prompt" is only true of the file half. The fact store does real retrieval. Its scoring is <code class="inline">relevance × trust</code> — which is where §3 comes in.</p>
+      <h3>"Holographic" — check it, do not assume it</h3>
+      <p>The HRR component — the vector-similarity part the plugin is named after — needs two independent things to be true, and neither is a config flag. Both were false on this install until they were fixed:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Requirement</th><th>Reality</th></tr></thead>
+        <tbody>
+          <tr><td><code>numpy</code> importable in Hermes's venv</td><td><span class="pill ok">installed</span> — it was missing, and without it the retriever silently redistributes the weights to <code>fts 0.6 / jaccard 0.4 / <strong>hrr 0.0</strong></code>.</td></tr>
+          <tr><td>Facts carrying an <code>hrr_vector</code></td><td><span class="pill ok">all of them</span> — they were all NULL. The column is added without backfilling, so installing numpy alone would have changed nothing for anything already stored.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The degradation is deliberate and graceful, which is exactly what makes it dangerous: retrieval keeps working on FTS5 + Jaccard, nothing logs a warning, and <code class="inline">hrr_dim: 1024</code> sits in the config reading as though the vectors were doing something. Turning it on took <code class="inline">pip install numpy</code> into Hermes's venv plus the plugin's own <code class="inline">rebuild_all_vectors()</code> — its documented recovery entry point, so the vectors match what Hermes writes for a new fact. Without that backfill, only newly written facts would have benefited and the install would have looked fixed while behaving exactly as before.</p>
+      <div class="call fix">
+        <span class="call-label">It survives a reinstall now</span>
+        <p>numpy is not a Hermes dependency, so a reinstall of Hermes would drop it and take HRR back down silently. The hourly settings enforcer in this app checks it by import and reinstalls it if missing, then backfills — so a fresh install reaches the same working state without anyone remembering this page.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-en-loop">
+      <div class="step-head"><span class="step-num">03</span><h2>The loop that never closes</h2></div>
+      <p class="lede">The mechanism for learning exists in full, works when exercised, and had never once been used.</p>
+      <div class="panel">
+        <div class="cap">Before: every fact in the store, without exception</div>
+        <pre>trust_score = 0.5   (the default, untouched)
+retrieval_count = 0
+helpful_count = 0</pre>
+      </div>
+      <div class="call fix">
+        <span class="call-label">Confirmed working, on request</span>
+        <p>Asked outright to search the store and rate what it found, the agent called <code class="inline">fact_feedback</code> and the fact moved: <code class="inline">trust 0.5 → 0.55</code>, <code class="inline">helpful_count 0 → 1</code>. The tool is registered and the loop closes. What does not happen is the agent doing it <em>unprompted</em> — answering correctly from a stored fact and then rating it. Sparky's operating rules now ask for exactly that; whether the habit sticks is a behaviour to watch, not a setting to flip.</p>
+      </div>
+      <h3>What that does and does not mean</h3>
+      <ul>
+        <li><strong>It does not mean memory went unused.</strong> <code class="inline">prefetch</code> retrieves without incrementing anything — only the <code class="inline">fact_store</code> recall action counts. Facts are being injected; they are simply not being counted.</li>
+        <li><strong>It did mean nothing had ever fed a signal back.</strong> <code class="inline">fact_feedback</code> — the tool that raises trust on a fact that helped and lowers it on one that was stale — had never been called until it was tested directly.</li>
+        <li><strong>Which makes the ranking half-blind.</strong> With every trust score pinned at the same value, <code class="inline">relevance × trust</code> collapses to relevance alone. Text overlap is the only thing distinguishing two competing facts.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">This is not theoretical</span>
+        <p>An early run of the Memory benchmark planted a fact, asked for it from a new session, and got back a <em>near-identical fact from a previous run</em> instead. Continuity worked perfectly; discrimination did not, because nothing could tell a current fact from a stale duplicate. The benchmark now deletes its own plants before it measures, so it can never be the cause of that again.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-en-cost">
+      <div class="step-head"><span class="step-num">04</span><h2>What it costs every turn</h2></div>
+      <p class="lede">Memory is not free and it is not cached — it sits in the volatile tier, re-sent on every single turn.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Block</th><th>Size</th><th>Tier</th></tr></thead>
+        <tbody>
+          <tr><td>Memory (MEMORY.md)</td><td>~820 B</td><td>volatile — every turn</td></tr>
+          <tr><td>User profile (USER.md)</td><td>~1,094 B</td><td>volatile — every turn</td></tr>
+          <tr><td>Fact store prefetch</td><td>up to 5 facts</td><td>volatile — every turn</td></tr>
+        </tbody>
+      </table></div>
+      <p>The absolute numbers are small. The problem is what is <em>in</em> them. Before the clean-up described in §5, <strong>over half</strong> the stored facts were throwaway test tokens from verification runs, competing for the same five prefetch slots as a genuine, durable preference. The store is now at zero noise — but nothing prunes automatically, so that is a state to maintain, not a problem that was solved once.</p>
+      <div class="call fix">
+        <span class="call-label">The rule of thumb</span>
+        <p>Judge the store by what fraction of it you would want the agent to read before answering you. Past about half noise, prefetch is spending its slots on debris.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-en-operate">
+      <div class="step-head"><span class="step-num">05</span><h2>Operating it</h2></div>
+      <h3>Prune what does not earn its slot</h3>
+      <p>Test tokens, one-off codes, anything that was true for an afternoon. There is no automatic expiry and no decay strong enough to bury them on its own.</p>
+      <div class="panel">
+        <div class="cap">On the host — always review before deleting</div>
+        <pre>sqlite3 -readonly ~/.hermes/memory_store.db \
+  "SELECT fact_id, content, created_at FROM facts ORDER BY fact_id;"
+
+sqlite3 ~/.hermes/memory_store.db \
+  "DELETE FROM facts WHERE content LIKE '%YOUR-TOKEN%';"</pre>
+      </div>
+      <p>The FTS index follows the delete automatically through the <code class="inline">facts_ad</code> trigger, so no reindex is needed.</p>
+
+      <h3>The session reset policy, and why it is <code>both</code></h3>
+      <p>Straight from Hermes's own how-to on session reset policies, which recommends <code class="inline">both</code>: reset on inactivity <em>or</em> the daily boundary, whichever comes first.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Mode</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td><code>both</code> <span class="pill ok">in use</span></td><td>Inactivity OR daily boundary, whichever comes first. The documented recommendation, and the only mode under which <code>auto_extract</code> can ever run.</td></tr>
+          <tr><td><code>idle</code></td><td>Inactivity only.</td></tr>
+          <tr><td><code>daily</code></td><td>A fixed hour each day.</td></tr>
+          <tr><td><code>none</code></td><td>No automatic reset. What the quick-setup path writes — and what silently disables end-of-session memory extraction.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="panel">
+        <div class="cap">Applied, and re-applied hourly by this app</div>
+        <pre>session_reset:
+  mode: both
+  idle_minutes: 1440      # 24h, the how-to's own example
+  at_hour: 4              # local time, quiet hour
+group_sessions_per_user: true
+
+plugins:
+  hermes-memory-store:
+    auto_extract: true    # only meaningful once sessions actually end</pre>
+      </div>
+      <div class="call fix">
+        <span class="call-label">A reset does not lose anything</span>
+        <p>Two guarantees from the same page, both worth knowing before you worry about it: the agent <strong>gets one turn to save important memories</strong> before the reset fires, and the reset <strong>rotates the active session only</strong> — messages already persisted stay in the SQLite session store and stay searchable. Compression works <em>inside</em> a session, resets work <em>between</em> them; they are complementary, not alternatives.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">Changing any of this needs a gateway restart</span>
+        <p>Hermes reads its config once at process start (<code class="inline">CLI_CONFIG = load_cli_config()</code>, no hot reload). Edit <code class="inline">config.yaml</code> and nothing changes until <code class="inline">systemctl --user restart hermes-gateway.service</code> — or the Restart button on Monitoring → Gateway, which is the same call.</p>
+      </div>
+
+      <h3>Verify with the benchmark, not by feel</h3>
+      <p>The <strong>Persistent memory</strong> suite in Benchmark runs real turns through real session lanes and reports seven things separately: stored on request, crossed the session boundary, recalled the <em>current</em> fact rather than a duplicate, captured unprompted, held a long-standing preference, whether the feedback loop shows any signal at all, and what fraction of the store is noise. It cleans up its own plants, so it is safe to run repeatedly.</p>
+    </section>
+
+    <section class="step" id="memory-en-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Agent forgot something you told it? — check <em>which</em> store it should have gone to. The file half and the fact store are written by different tools.</li>
+        <li>It answered with something outdated? — that is §3, not a bug. Two similar facts, no trust signal to separate them. Delete the stale one.</li>
+        <li>Expecting things to be remembered automatically? — check <code class="inline">session_reset.mode</code> first. On <code class="inline">none</code>, <code class="inline">auto_extract</code> is dead no matter what it says, and capture depends entirely on the agent choosing to write something down.</li>
+        <li>Ranking feels blunt? — check whether HRR is actually running (§2): numpy importable <em>and</em> facts carrying vectors. Neither is visible from any config flag.</li>
+        <li>Store feels bloated? — count the test tokens. Over half is the point at which prefetch quality starts to suffer.</li>
+        <li>Changed any of this? — run the <strong>Persistent memory</strong> suite. It is the only thing that measures both halves apart.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Persistent Memory — a living procedure: update it when the real mechanism changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="learning">
+      
+      <span class="ch-part-n">Part 4</span>
+      <h2>Learning</h2>
+      
+      <p>Say "learn this" in chat and Sparky turns a handful of links into a cited, reusable knowledge note in your Knowledge page — one that later Work items can read. This is how that path is wired, and the rules it will not break.</p>
+    </div>
+    <div class="mpart-learning">
+      <section class="step" id="learning-en-what">
+      <div class="step-head"><span class="step-num">00</span><h2>What it is</h2></div>
+      <p class="lede">Mode B of Learning: a <strong>knowledge pack</strong>. Not fine-tuning, not memory of a chat — a document, studied from sources you name, stored where a Work item can consult it.</p>
+      <p>The problem it solves: you have three tabs open on the 2026 income-tax brackets and you want the agent to know them for the next task, not re-fetch them badly every time. "Learn this" captures that once, in English, with every figure traceable to where it came from.</p>
+      <div class="call fix">
+        <span class="call-label">Reuses what already exists</span>
+        <p>A knowledge pack is an ordinary <strong>Knowledge</strong> entry (<code class="inline">NotebookEntry</code>, <code class="inline">category='Hermes Library'</code>) with a <code class="inline">learning_type</code> marker. No new table — it inherits the Knowledge page's role gate and its Work-workspace mirror for free.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-en-trigger">
+      <div class="step-head"><span class="step-num">01</span><h2>How the trigger fires</h2></div>
+      <p class="lede">There is no seeded skill and no callback. The trigger lives in this app's own chat send path.</p>
+      <p>The reason is the topology: this app sends messages <em>to</em> Sparky over port 9999, and Sparky never calls back. So the app already holds your message before it becomes a turn — which is the natural place to catch "learn this" and offer the knowledge path instead of a normal reply.</p>
+      <p>When you send a plain text message with no attachment, <code class="inline">sendHermesCommsMessage</code> first asks <code class="inline">/api/learning/detect</code>. The classifier is deliberately strict: it needs a <strong>learn verb</strong> (<em>learn / study / memorize / aprende / estudia…</em>) <strong>and</strong> either an explicit object word (<em>this / esto / about…</em>) or at least one URL. A bare "learn from that" trips nothing.</p>
+      <div class="call watch">
+        <span class="call-label">A normal message never pays for this</span>
+        <p>If the classifier says no — or is unreachable, or returns 401 for a role without Knowledge access — the message falls straight through to a normal chat turn. The learning path is additive; it can only ever <em>offer</em>, never intercept silently.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-en-card">
+      <div class="step-head"><span class="step-num">02</span><h2>The confirmation card</h2></div>
+      <p class="lede">Detection opens a card, not an action. Nothing is studied or saved until you confirm — the disambiguation the design needs.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Field</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Topic</strong></td><td>The note's title and the study prompt's subject. Pre-filled from your message, editable.</td></tr>
+          <tr><td><strong>Sources</strong></td><td>One URL per line — the <em>only</em> pages the agent may study. Pre-filled from the links it found.</td></tr>
+          <tr><td><strong>Re-study reminder</strong></td><td>Days until the pack is flagged for a refresh. Default 90.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Three buttons: <span class="pill ok">📚 Learn &amp; save</span> runs it; <span class="pill mute">Send as a normal message</span> is the escape hatch when the classifier guessed wrong — it sends your exact original text as an ordinary turn; <span class="pill mute">Cancel</span> drops it.</p>
+    </section>
+
+    <section class="step" id="learning-en-study">
+      <div class="step-head"><span class="step-num">03</span><h2>The study turn</h2></div>
+      <p class="lede">Confirming sends one English study turn to Sparky (<code class="inline">/api/learning/materialize</code> → <code class="inline">_send_hermes_message</code>, up to 600s), then stores the reply verbatim.</p>
+      <div class="flow">
+        <div class="node"><div class="fn">detect</div><p>Is this "learn this"? Pull the URLs.</p></div>
+        <div class="node"><div class="fn">confirm</div><p>You set topic, sources, refresh.</p></div>
+        <div class="node"><div class="fn">materialize</div><p>English study prompt → Sparky uses web_extract.</p></div>
+        <div class="node"><div class="fn">store</div><p>Reply saved as a knowledge pack in Knowledge.</p></div>
+      </div>
+      <p>The prompt is fixed and carries the rules with it: study <em>only</em> the listed sources, write in English, cite every fact <code class="inline">[n]</code>, name any source that could not be read under "Unread sources" without inventing its content, end with a Sources list and a disclaimer.</p>
+      <div class="call crit">
+        <span class="call-label">Authored in English, always</span>
+        <p>Whatever language you asked in, the note is written in English. A reusable artifact has to be language-stable so any Work item or profile can consume it — only the chat around it follows your language.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-en-store">
+      <div class="step-head"><span class="step-num">04</span><h2>What gets stored</h2></div>
+      <p class="lede">One <code class="inline">NotebookEntry</code>. The human-readable note is <code class="inline">content</code>; the queryable descriptor is <code class="inline">custom_metadata</code>.</p>
+      <div class="panel">
+        <p class="cap">custom_metadata.learning</p>
+        <pre>learning_type : "knowledge"
+topic         : "IRPF 2026 brackets"
+sources       : [ { url, status } ]
+learned_at    : "2026-09-03T…"
+refresh_after : "2026-12-02T…"   ← learned_at + refresh_days
+refresh_days  : 90
+disclaimer    : "Reference material, not legal advice…"</pre>
+      </div>
+      <p>Title is <code class="inline">Knowledge: &lt;topic&gt;</code>, tags are <code class="inline">knowledge,learning</code>, category is <code class="inline">Hermes Library</code>. Because it is a real Knowledge row, it appears — for free — anywhere that reads Knowledge entries, including the crew's own <code class="inline">list_library_entries</code>.</p>
+    </section>
+
+    <section class="step" id="learning-en-provenance">
+      <div class="step-head"><span class="step-num">05</span><h2>Provenance &amp; the fiscal rule</h2></div>
+      <p class="lede">This was built with tax and payroll work in mind, and those raise two hard rules the feature enforces rather than trusts.</p>
+      <div class="call crit">
+        <span class="call-label">No figure without a source</span>
+        <p>The study prompt forbids stating any legal, tax, or regulatory number the agent cannot attribute to one of your sources. "Attribution beats completeness." A pack is reference material with citations, never invented authority — the disclaimer says so on every one.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">Rules expire — so packs do too</span>
+        <p>Tax brackets change yearly. The <code class="inline">refresh_after</code> date is a real signal, not decoration: once it passes, the Knowledge page badges the pack <span class="pill crit">refresh due</span> so a stale figure doesn't get reused as if current. Re-run "learn this" on the updated source to replace it.</p>
+      </div>
+      <p>One boundary: only <strong>public reference material</strong> is studied over the web. Sensitive payroll or personal data never goes through an external web tool — that stays in a private Work workspace.</p>
+    </section>
+
+    <section class="step" id="learning-en-lands">
+      <div class="step-head"><span class="step-num">06</span><h2>Where it lands</h2></div>
+      <p><strong>In the chat:</strong> a 📚 system line confirms the topic, the source count cited, and the re-study date.</p>
+      <p><strong>In Knowledge:</strong> the pack carries a <span class="pill ok">📚 Knowledge</span> badge (turning <span class="pill crit">refresh due</span> in red once overdue), so a learned note is never mistaken for a hand-written one.</p>
+      <p><strong>In a Work item:</strong> if the pack is created against a Work item (<code class="inline">mission_id</code>), it is linked via <code class="inline">Mission.library_entry_id</code> and mirrored into that Work item's real spark workspace at <code class="inline">library/&lt;slug&gt;.md</code> — the same mechanism every document filed under a Work uses — so the agent reads it directly while working.</p>
+    </section>
+
+    <section class="step" id="learning-en-api">
+      <div class="step-head"><span class="step-num">07</span><h2>Endpoints</h2></div>
+      <p class="lede">Module <code class="inline">app/modules/learning/</code>, prefix <code class="inline">/api/learning</code>, gated to admin + advanced roles.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Route</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /detect</code></td><td>Cheap, side-effect-free classifier. Never contacts the agent.</td></tr>
+          <tr><td><code>POST /materialize</code></td><td>Runs the study turn and stores the pack. <code class="inline">{topic, urls, refresh_days?, mission_id?}</code>.</td></tr>
+          <tr><td><code>GET /knowledge</code></td><td>Lists knowledge packs with a computed <code class="inline">refresh_due</code>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="learning-en-checklist">
+      <div class="step-head"><span class="step-num">08</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Typed "learn this…" and no card appeared? — the classifier needs a learn verb <em>and</em> a URL or object word; a bare verb won't fire.</li>
+        <li>Wrong topic or extra links in the card? — edit them before confirming; the card is the last checkpoint before anything runs.</li>
+        <li>Meant it as a question, not a note? — <strong>Send as a normal message</strong> sends your exact text as an ordinary turn.</li>
+        <li>A pack shows <strong>refresh due</strong>? — the source may have changed for the year; re-run "learn this" on the current page to replace it.</li>
+        <li>Want the agent to use a pack in a task? — create it against that Work item, or file it under that Work from the Knowledge page ("File under") so it mirrors into the workspace.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">Not built yet</span>
+        <p>Mode A (learning a reusable <em>template</em> — e.g. a payslip layout with a field map, rendered with reportlab/fitz) and an automatic refresh-overdue watcher are deferred. This document covers Mode B, the knowledge path, only.</p>
+      </div>
+    </section>
+
+    <footer class="doc">Spark Inference · Learning — a living procedure, update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/daily">← Chat &amp; Work</a></span>
+      <span><a href="/spark-inference/manuals/models">Models &amp; engines →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">🦾 Equipo, skills y memoria</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#capabilities-es">1. Capacidades del equipo</a>
+        <ol>
+          
+          <li><a href="#capabilities-es-1">El equipo, provisionado desde la instalación</a></li>
+          
+          <li><a href="#capabilities-es-2">Toolsets por rol</a></li>
+          
+          <li><a href="#capabilities-es-3">Herramientas en el box</a></li>
+          
+          <li><a href="#capabilities-es-4">Metodología e informes estándar</a></li>
+          
+          <li><a href="#capabilities-es-5">Conducir DEV desde un IDE</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#skills-es">2. Skills y toolsets</a>
+        <ol>
+          
+          <li><a href="#skills-es-capas">Dos capas</a></li>
+          
+          <li><a href="#skills-es-eleccion">Cómo se elige una skill</a></li>
+          
+          <li><a href="#skills-es-gestion">Gestionar skills</a></li>
+          
+          <li><a href="#skills-es-toolsets">Toolsets: dos interruptores</a></li>
+          
+          <li><a href="#skills-es-decidir">Decidir por uso, no por rol</a></li>
+          
+          <li><a href="#skills-es-anadir">Añadir capacidad</a></li>
+          
+          <li><a href="#skills-es-validar">Validación</a></li>
+          
+          <li><a href="#skills-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#memory-es">3. Memoria</a>
+        <ol>
+          
+          <li><a href="#memory-es-claim">La promesa, en dos partes</a></li>
+          
+          <li><a href="#memory-es-stores">Dos almacenes, tres escritores</a></li>
+          
+          <li><a href="#memory-es-back">Cómo vuelve</a></li>
+          
+          <li><a href="#memory-es-loop">El ciclo que nunca se cierra</a></li>
+          
+          <li><a href="#memory-es-cost">Lo que cuesta en cada turno</a></li>
+          
+          <li><a href="#memory-es-operate">Cómo operarla</a></li>
+          
+          <li><a href="#memory-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#learning-es">4. Aprendizaje</a>
+        <ol>
+          
+          <li><a href="#learning-es-que">Qué es</a></li>
+          
+          <li><a href="#learning-es-disparador">Cómo se dispara</a></li>
+          
+          <li><a href="#learning-es-tarjeta">La tarjeta de confirmación</a></li>
+          
+          <li><a href="#learning-es-estudio">El turno de estudio</a></li>
+          
+          <li><a href="#learning-es-guarda">Qué se guarda</a></li>
+          
+          <li><a href="#learning-es-procedencia">Procedencia y la regla fiscal</a></li>
+          
+          <li><a href="#learning-es-donde">Dónde aterriza</a></li>
+          
+          <li><a href="#learning-es-api">Endpoints</a></li>
+          
+          <li><a href="#learning-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="is-current">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Equipo, skills y memoria</h1>
+    <p class="ch-dek">Qué puede hacer el equipo, qué recuerda y cómo aprende.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#capabilities-es">1. Capacidades del equipo</a></li><li><a href="#skills-es">2. Skills y toolsets</a></li><li><a href="#memory-es">3. Memoria</a></li><li><a href="#learning-es">4. Aprendizaje</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="capabilities-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Qué puede hacer el equipo, y cómo se usa</h2>
+      
+      <p>Sparky y los especialistas — DEV, RESEARCH, ASSISTANT — se provisionan como especialistas reales desde la instalación: cada uno con sus herramientas, skills y un método fijo, aplicados solos. Esto es lo que tiene cada uno y cómo se usa.</p>
+    </div>
+    <div class="mpart-capabilities">
+      <section class="step" id="capabilities-es-1">
+      <div class="step-head"><span class="step-num">01</span><h2>El equipo, provisionado desde la instalación</h2></div>
+      <p class="lede">Los cuatro perfiles ya no son clones casi idénticos. Cada uno se moldea en cuatro ejes, aplicados en cuanto se configura el equipo (y re-afirmados al arranque).</p>
+      <ul>
+        <li><strong>Identidad y metodología</strong> — un harness de SOUL por rol, reenviado cada turno.</li>
+        <li><strong>Skills</strong> — un catálogo por rol, habilitado solo para ese perfil.</li>
+        <li><strong>Toolsets</strong> — cada rol alcanza solo las capacidades que su trabajo necesita.</li>
+        <li><strong>Herramientas en el box</strong> — los binarios CLI que las skills del rol usan de verdad.</li>
+      </ul>
+      <p>No ejecutas nada de esto a mano: se aplica al hacer Configure Model / Write Identity, y un loop de arranque es la red de seguridad. Nada de aquí cambia el scope ni la aprobación de lo peligroso.</p>
+    </section>
+
+    <section class="step" id="capabilities-es-2">
+      <div class="step-head"><span class="step-num">02</span><h2>Toolsets por rol</h2></div>
+      <p>Un modelo usa lo que tiene a mano, así que cada perfil conserva solo lo que su trabajo necesita. El toolset <code class="inline">browser</code> cloud está apagado en todo el equipo (enviaría contenido fuera del box — el render MCP local es el camino).</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Perfil</th><th>Conserva</th><th>Apagado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>sparky</strong></td><td>todos los toolsets locales</td><td>browser cloud</td></tr>
+          <tr><td><strong>dev</strong></td><td>terminal, file, code_execution, skills, todo, memory, session_search</td><td>web, delegation, browser</td></tr>
+          <tr><td><strong>research</strong></td><td>web, terminal, file, code_execution, skills, todo, memory, session_search</td><td>delegation, browser</td></tr>
+          <tr><td><strong>assistant</strong></td><td>file, skills, todo, memory, session_search</td><td>web, terminal, code_execution, delegation, browser</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="capabilities-es-3">
+      <div class="step-head"><span class="step-num">03</span><h2>Herramientas en el box</h2></div>
+      <p>Una skill que llama a un binario lo necesita en el PATH. La app provisiona un toolchain por rol, curado y fijado, en <code class="inline">~/.local/bin</code> (el único dir de usuario en el PATH del gateway; las instalaciones viven bajo <code class="inline">~/spark-inference/sparky-agent/tools/</code>).</p>
+      <p><strong>DEV</strong> recibe <code class="inline">ast-grep</code> (búsqueda/refactor estructural), <code class="inline">prettier</code> (formatter multi-lenguaje) y <code class="inline">ruff</code> (lint + format de Python), además de <code class="inline">git</code>/<code class="inline">rg</code>/<code class="inline">node</code>. Se usan por su nombre.</p>
+      <div class="call watch"><span class="call-label">Para el equipo</span><p>Instala una CLI solo donde corresponde: las herramientas provisionadas ya están en el PATH. Si instalas una tú, ponla bajo <code class="inline">tools/</code> y nunca la desparrames en <code class="inline">$HOME</code>. <code class="inline">pip install</code> falla aquí (PEP 668).</p></div>
+    </section>
+
+    <section class="step" id="capabilities-es-4">
+      <div class="step-head"><span class="step-num">04</span><h2>Metodología e informes estándar</h2></div>
+      <p>El método es fijo para que el trabajo se haga igual siempre, y cualquier agente pueda pasar el relevo a otro.</p>
+      <h3>DEV — método para código existente</h3>
+      <p>Entender antes de cambiar: mapea con <code class="inline">ast-grep</code>/<code class="inline">rg</code>, haz el diff más pequeño, respeta el estilo del entorno, formatea solo lo que tocas (<code class="inline">ruff</code>/<code class="inline">prettier</code>), nunca reescrituras masivas. Envía a revisión con <code class="inline">kanban_request_review(reviewer="default", …)</code>.</p>
+      <h3>RESEARCH — el informe estándar</h3>
+      <p>Todo entregable de research sigue UNA forma (también la skill <code class="inline">research-report</code>): <em>Pregunta · Método y fuentes · Hallazgos (citados) · Confianza · Incertidumbres · Acciones recomendadas · un bloque JSON de Handoff</em>. Cita toda cifra; nunca inventes una fuente; redacta el informe en el idioma del dueño (solo las claves JSON del Handoff se mantienen estables).</p>
+      <div class="panel">
+        <p class="cap">Cómo pedir una research / investigación (díselo a Sparky en Comms)</p>
+        <pre>"Investiga la normativa actual para abrir un pequeño negocio de hostelería en
+ la UE — solo fuentes oficiales verificadas, y marca lo que sea incierto."
+
+"Investiga tres opciones open-source de analítica self-hosted: compara
+ funciones, licencia y actividad de mantenimiento, y recomienda una."
+
+"Cada lunes, recopila un resumen citado de las noticias de la semana del
+ sector de renovables y mándalo a Telegram."   (recurrente -> pídelo como Work)</pre>
+      </div>
+      <p>Sparky lo enruta a RESEARCH y la respuesta vuelve con la forma de informe estándar de arriba. Una pregunta puntual se responde en el chat; pide <a href="/spark-inference/work/how">Work</a> cuando lo quieras guardado, programado o entregado a un canal.</p>
+      <div class="call watch">
+        <span class="call-label">Para que research rinda — registra un proveedor web</span>
+        <p>RESEARCH se apoya en <code class="inline">web_search</code> y <code class="inline">web_extract</code>. Sin ninguna key de proveedor, Hermes usa el <strong>fallback keyless</strong> — utilizable, pero con rate-limits y con <code class="inline">web_extract</code> degradado (la mayoría de backends keyless no extraen). Registra al menos un proveedor extract-capable en <strong>Integrations → Web Search &amp; Extract Providers</strong> (Tavily/Exa tienen tier gratis; Firecrawl para páginas con mucho JS). Comms muestra un recordatorio una vez al abrir el chat de Research si no hay ninguno configurado.</p>
+      </div>
+      <h3>ASSISTANT — método de trabajo</h3>
+      <p>Confirma antes de lo irreversible (destinatario/hora/contenido), nunca inventes un dato, verifica fechas y ficheros, entrega el relevo igual siempre.</p>
+      <div class="call fix"><span class="call-label">Consumir un informe</span><p>Lee primero el bloque <code class="inline">json</code> de Handoff — es el resumen legible por máquina. Respeta su <code class="inline">confidence</code>; contrasta afirmaciones con sus <code class="inline">sources</code>.</p></div>
+    </section>
+
+    <section class="step" id="capabilities-es-5">
+      <div class="step-head"><span class="step-num">05</span><h2>Conducir DEV desde un IDE</h2></div>
+      <p class="lede">Conecta tu editor al especialista DEV que corre en el box. Hay dos vías, y la diferencia es <strong>quién hace el trabajo</strong>: un <strong>agente completo</strong>, o solo su <strong>modelo</strong>.</p>
+
+      <h3>A · Zed vía ACP — el agente completo <span class="pill ok">recomendado</span></h3>
+      <p>El agente DEV de Hermes entero se conecta al editor <strong>Zed</strong> por ACP: corre en el box y edita los propios ficheros del box con <strong>sus herramientas y su metodología</strong> — lo conduces desde el panel de agente de Zed, no como un simple modelo de autocompletado. En <strong>Agents → DEV</strong>, pulsa <strong>🖥️ Connect an IDE (Zed)</strong>: te da el bloque exacto para pegar en el <code class="inline">settings.json</code> de <strong>USUARIO</strong> de Zed — <code class="inline">agent_servers</code> con <code class="inline">"type":"custom"</code>, la ruta absoluta de <code class="inline">hermes</code>, y <code class="inline">-p dev acp --accept-hooks</code>. La aprobación de comandos y la de edición de ficheros (el <em>Accept Edits</em> de Zed) funcionan igual que en el CLI.</p>
+
+      <h3>B · Endpoint OpenAI-compatible — solo el modelo</h3>
+      <p>Cualquier cliente de editor OpenAI-compatible (<strong>Continue, Cline, aider</strong>) puede en cambio usar DEV solo como su <em>modelo</em> de inferencia: el editor conserva sus propias herramientas y su acceso a ficheros, y el box solo aporta el modelo. El gateway multiplexa cada perfil en <code class="inline">/p/&lt;role&gt;/</code> con su propia clave.</p>
+      <div class="panel"><div class="cap">obtén la conexión</div><pre>GET /api/hermes/agent/ide-connection/dev
+→ { base_url: "http://&lt;box&gt;:8642/p/dev/v1", api_key, model: "dev" }</pre></div>
+      <p>Apunta el proveedor OpenAI-compatible del cliente a <code class="inline">base_url</code> con esa <code class="inline">api_key</code> y modelo <code class="inline">dev</code>.</p>
+
+      <div class="call watch"><span class="call-label">En ambas</span><p>El box debe ser alcanzable en tu LAN — es <code class="inline">http://&lt;box&gt;:8642</code>, no <code class="inline">localhost</code>. La conexión autoriza <strong>solo a DEV</strong>, nunca a sparky. RESEARCH y ASSISTANT se conectan igual, cada uno con su rol.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Capacidades del equipo — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="skills-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Skills y Toolsets</h2>
+      
+      <p>Lo que un agente sabe hacer y lo que es capaz de hacer — cómo se configura cada cosa, cómo interactúan, y por qué acotar un perfil lo hace más predecible en vez de menos capaz.</p>
+    </div>
+    <div class="mpart-skills">
+      <section class="step" id="skills-es-capas">
+      <div class="step-head"><span class="step-num">00</span><h2>Dos capas</h2></div>
+      <p class="lede">Son pantallas separadas porque son cosas separadas, y confundirlas hace perder tiempo en las dos direcciones.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Capa</th><th>Qué es</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Skill</strong></td><td>Un procedimiento que el agente <em>lee</em> cuando decide que le viene al caso — una carpeta con un <code>SKILL.md</code>, cargada bajo demanda.</td></tr>
+          <tr><td><strong>Toolset</strong></td><td>Lo que el agente realmente puede <em>hacer</em>: terminal, ficheros, web, delegación.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">La interacción que pilla a todo el mundo</span>
+        <p>Una skill que dice "ejecuta el script de despliegue" no sirve de nada en un perfil sin terminal. El agente la cargará igualmente, la seguirá y fallará. Hermes lo hace explícito con el <code class="inline">requires_toolsets</code> de cada skill, y el §6 es la comprobación que lo encuentra.</p>
+      </div>
+      <p>Las skills son un <strong>estándar abierto</strong>, no un invento de Hermes: lo escribió Anthropic, se publicó como formato, y lo leen unos cuarenta agentes. Una skill escrita aquí es portable a cualquiera de ellos.</p>
+    </section>
+
+    <section class="step" id="skills-es-eleccion">
+      <div class="step-head"><span class="step-num">01</span><h2>Cómo se elige una skill</h2></div>
+      <p class="lede">No existe ningún <code class="inline">SKILLS.md</code>. El índice que lee el agente se <strong>genera</strong> a partir del frontmatter de cada skill, nunca se escribe como fichero.</p>
+      <p>La selección ocurre en tres etapas — es el modelo del propio estándar, y coincide con lo que hace esta instalación:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Etapa</th><th>Qué tiene el agente</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Descubrimiento</strong></td><td>Solo el <em>nombre y la descripción</em> de cada skill, en el prompt de sistema.</td></tr>
+          <tr><td><strong>Activación</strong></td><td>Una tarea encaja con una descripción, así que lee el <code>SKILL.md</code> completo de esa skill.</td></tr>
+          <tr><td><strong>Ejecución</strong></td><td>Sigue las instrucciones y abre los scripts o referencias que necesite.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix">
+        <span class="call-label">La descripción ES la selección</span>
+        <p>Es la única prosa que el agente ve antes de abrir nada. Una skill sin descripción solo se puede encontrar si alguien la nombra explícitamente. Por eso la skill <code class="inline">new-work</code> de esta app abre su descripción con las frases que deben dispararla, en los dos idiomas — no es adorno, es el mecanismo.</p>
+      </div>
+      <p>Medido en esta instalación: el índice cuesta unos <strong>10,6 KB</strong> y el <code class="inline">SKILL.md</code> más pesado son <strong>34 KB</strong> — que en el índice ocupan <strong>65 bytes</strong> hasta que el agente lo abre. Ese contraste es lo que compra la divulgación progresiva, y por qué tener muchas skills sale barato.</p>
+    </section>
+
+    <section class="step" id="skills-es-gestion">
+      <div class="step-head"><span class="step-num">02</span><h2>Gestionar skills</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Acción</th><th>Alcance</th></tr></thead>
+        <tbody>
+          <tr><td>Instalar / desinstalar</td><td><strong>Común a los cuatro perfiles</strong> — las skills viven en un solo directorio en spark.</td></tr>
+          <tr><td>Habilitar / deshabilitar</td><td><strong>Por perfil.</strong> Una skill puede estar instalada y aun así apagada para un agente concreto.</td></tr>
+        </tbody>
+      </table></div>
+      <p><em>Agent Skills</em> es la lista corta propia de esta app por perfil, que una instalación nueva intenta activar sola — esa pestaña es donde compruebas que de verdad se aplicó. <em>Browse &amp; Install</em> busca en los catálogos reales lo que no está instalado en ninguna parte: instala ahí primero, y luego habilítalo en <em>Installed</em> para quien deba usarlo.</p>
+      <p>Cada skill instalada tiene un botón <strong>📄 SKILL.md</strong>. Es de <strong>solo lectura a propósito</strong>: son ficheros de Hermes y una edición la sobrescribiría la siguiente actualización, aparentando que se había guardado. Las skills propias de esta app se escriben desde el código fuente, que es donde debe estar la edición.</p>
+    </section>
+
+    <section class="step" id="skills-es-toolsets">
+      <div class="step-head"><span class="step-num">03</span><h2>Toolsets: dos interruptores</h2></div>
+      <p class="lede">Cada toolset tiene dos, y <strong>los dos tienen que estar encendidos</strong>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Interruptor</th><th>Qué decide</th></tr></thead>
+        <tbody>
+          <tr><td><strong>install</strong></td><td>Si el toolset existe siquiera para este Hermes. Apagado aquí, nadie puede alcanzarlo.</td></tr>
+          <tr><td><strong>profile</strong></td><td>Qué agentes pueden alcanzarlo. Queda deshabilitado hasta que el de instalación esté puesto — un perfil no puede saltarse el build.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call fix">
+        <span class="call-label">Por qué menos herramientas es mejor</span>
+        <p>Un modelo echa mano de lo que tenga, así que que una herramienta esté <em>disponible</em> es como acaba siendo <em>usada</em>. Observado aquí: al pedirle programar un trabajo, el agente ignoró la herramienta de cron dedicada y lanzó el CLI por <code class="inline">terminal</code> — cinco veces, en dos transportes, con todas las puertas documentadas abiertas. Acotar un perfil no es una restricción; es lo que hace su comportamiento predecible.</p>
+      </div>
+      <p>Los interruptores escriben directamente al <code class="inline">config.yaml</code> real de ese perfil, que es la única fuente de verdad que Hermes lee. La política recomendada vive en el código como un valor por defecto al que puedes volver — nunca como un segundo sitio donde vive la respuesta.</p>
+    </section>
+
+    <section class="step" id="skills-es-decidir">
+      <div class="step-head"><span class="step-num">04</span><h2>Decidir por uso, no por rol</h2></div>
+      <p class="lede">Junto a cada interruptor está cuántas veces ese perfil lo ha llamado de verdad, leído de su propio almacén de sesiones.</p>
+      <p>Así se eligieron los valores por defecto actuales, no por lo que suena que necesita un rol:</p>
+      <div class="panel">
+        <p class="cap">llamadas reales por perfil</p>
+        <pre>sparky     terminal 781 · execute_code 92 · web_search 69 · read_file 63 · kanban_* · memory 17
+dev        terminal 145 · kanban_show 24 · execute_code 13 · write_file 11   → cero web, nunca
+research   web_search 45 · web_extract 20 · terminal 12 · execute_code 2     → cero kanban, cero memoria
+assistant  (nada — no ha llamado a una herramienta jamás)</pre>
+      </div>
+      <p>Así que <code class="inline">dev</code> perdió <code class="inline">web</code> sobre un cero medido; los especialistas perdieron <code class="inline">delegation</code>, porque repartir es trabajo del coordinador y un especialista abriendo sus propios hijos es como un árbol de tareas deja de ser rastreable; y <code class="inline">assistant</code>, que nunca había llamado a nada, se recortó a la forma de su trabajo en vez de seguir con una terminal en la mano.</p>
+      <div class="call watch">
+        <span class="call-label">Sin usar no es sobrante</span>
+        <p>Sé conservador donde la evidencia sea fina. <code class="inline">research</code> conservó <code class="inline">code_execution</code> por dos usos reales, y <code class="inline">terminal</code> porque leer un PDF aquí pasa por <code class="inline">pdftotext</code>. Una herramienta usada aunque sea dos veces no se quita por corazonada — y un toolset nunca llamado puede significar solo que no ha surgido la ocasión.</p>
+      </div>
+      <p><strong>Reset stats</strong> empieza la cuenta desde ahora, para que los números respondan a "¿se sigue usando <em>desde que cambié las cosas</em>?". No borra nada: los recuentos salen del historial de mensajes del propio agente, que es la conversación en sí.</p>
+    </section>
+
+    <section class="step" id="skills-es-anadir">
+      <div class="step-head"><span class="step-num">05</span><h2>Añadir capacidad</h2></div>
+      <p class="lede">Los toolsets integrados los fija el build de Hermes. Se encienden y se apagan, no se añaden.</p>
+      <p>Lo que sí añade herramientas de verdad es un <strong>servidor MCP</strong>: Hermes construye con él un toolset <code class="inline">mcp-&lt;servidor&gt;</code> en tiempo de ejecución. Esta app ya funciona así con varios, como <code class="inline">spark-control</code> y <code class="inline">devices</code>. <em>Toolsets → Search &amp; add</em> busca en el catálogo real.</p>
+      <div class="call watch">
+        <span class="call-label">Añadido no es funcionando</span>
+        <p>Muchas entradas del catálogo necesitan un login OAuth o una clave de API que no se puede dar desde un formulario web. Cuando pasa, el servidor queda añadido pero no usable hasta que lo termines en el host — y el resultado lo dice, en vez de reportar un éxito que no lo es.</p>
+      </div>
+      <p>El panel <em>More toolsets</em> es la dirección contraria: capacidades que este build tiene y nadie usa — visión, navegador, cron, Home Assistant. Enciende una a nivel de instalación primero, y luego decide quién la tiene.</p>
+    </section>
+
+    <section class="step" id="skills-es-validar">
+      <div class="step-head"><span class="step-num">06</span><h2>Validación</h2></div>
+      <p class="lede">Skills y toolsets se configuran en dos pantallas y nada las comparaba — así que los fallos de abajo se veían correctos en las dos.</p>
+      <p>La pestaña <strong>🩺 Validate</strong> lee la instalación real: el índice de skills del propio Hermes, el <code class="inline">config.yaml</code> de cada perfil, y el estado de los toolsets a nivel de instalación. Los hallazgos van agrupados por perfil y cada uno dice qué hacer.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Hallazgo</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td>Skills que necesitan un toolset que este perfil no alcanza</td><td>Accionable: o le das el toolset al perfil, o aceptas que esas skills no son para él — resultado normal de haberlo acotado.</td></tr>
+          <tr><td>Skills que nunca podrán funcionar en este build</td><td>No accionable. Requieren un toolset que este Hermes no tiene en absoluto, para ningún perfil.</td></tr>
+          <tr><td>Skills sin descripción en el índice</td><td>Mira primero el <code>SKILL.md</code> — el índice es un caché y se ha visto vacío para skills cuyo fichero sí la tiene.</td></tr>
+          <tr><td>Skills de otra plataforma</td><td>Nada que hacer. Hermes las filtra por <code>platforms</code>; se listan para que el número no sorprenda.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="skills-es-checklist">
+      <div class="step-head"><span class="step-num">07</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿Escribiste una skill y el agente no la usa nunca? — lee su <code class="inline">description</code>. Ahí está toda la selección.</li>
+        <li>¿Encendiste un toolset para un perfil y no cambió nada? — mira el interruptor <strong>install</strong>; el del perfil no puede saltarse el build.</li>
+        <li>¿Vas a quitar un toolset porque marca cero llamadas? — lee antes qué pierde el perfil. Cero puede significar "aún no ha surgido".</li>
+        <li>¿Añadiste un servidor MCP y sus herramientas no aparecen? — probablemente necesita un login que hay que terminar en el host.</li>
+        <li>Después de tocar cualquiera de estas cosas — pasa <strong>🩺 Validate</strong>. Es lo único que mira las dos capas juntas.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Skills y Toolsets — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="memory-es">
+      
+      <span class="ch-part-n">Parte 3</span>
+      <h2>Memoria persistente</h2>
+      
+      <p>La premisa es que se guardan interacciones y soluciones anteriores, de modo que el trabajo no se reinicia tras cada sesión. En esta instalación se cumple la mitad. Aquí está qué mitad, por qué, y qué hacer al respecto.</p>
+    </div>
+    <div class="mpart-memory">
+      <section class="step" id="memory-es-claim">
+      <div class="step-head"><span class="step-num">00</span><h2>La promesa, en dos partes</h2></div>
+      <p class="lede">"Memoria" se vende como una sola función. Son dos, y fallan por separado.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Promesa</th><th>Estado aquí</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Continuidad</strong></td>
+            <td><span class="pill ok">funciona</span></td>
+            <td>Un dato mencionado en una sesión reaparece en otra distinta. Verificado: plantado y recuperado desde una sesión nueva por token exacto.</td>
+          </tr>
+          <tr>
+            <td><strong>Aprender de los resultados</strong></td>
+            <td><span class="pill warn">solo si se pide</span></td>
+            <td>El mecanismo funciona — un hecho marcado como útil pasó de 0.5 a 0.55 — pero el agente lo hace cuando se le dice, no por su cuenta. Antes de comprobarlo, ni un solo hecho se había puntuado nunca.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p>La distinción importa porque la segunda es la que mantiene <em>buena</em> a la primera. La continuidad sin realimentación funciona bien con un almacén pequeño y ordenado, y se degrada en silencio a medida que se llena — que es exactamente lo que describe la §3.</p>
+    </section>
+
+    <section class="step" id="memory-es-stores">
+      <div class="step-head"><span class="step-num">01</span><h2>Dos almacenes, tres escritores</h2></div>
+      <p class="lede">No hay una única "memoria". Hay dos almacenes independientes y tres cosas que escriben en ellos, y solo dos de las tres están vivas.</p>
+      <div class="toolgrid">
+        <div class="toolcard">
+          <div class="t-name">Memoria en fichero</div>
+          <span class="t-loc">~/.hermes/memories/MEMORY.md · USER.md</span>
+          <p>Markdown plano. Lo escribe la herramienta <code>memory</code> integrada. Se inyecta entero en cada prompt, acotado por <code>memory_char_limit</code> y <code>user_char_limit</code>.</p>
+        </div>
+        <div class="toolcard">
+          <div class="t-name">Almacén de hechos</div>
+          <span class="t-loc">~/.hermes/memory_store.db</span>
+          <p>SQLite + FTS5, del plugin <code>hermes-memory-store</code>. Lo escribe la herramienta <code>fact_store</code>. Se recupera por relevancia, no se inyecta entero.</p>
+        </div>
+      </div>
+      <h3>Las tres vías de escritura</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Vía</th><th>Se dispara cuando</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>herramienta <code>memory</code></td><td>El agente decide que algo merece guardarse.</td><td><span class="pill ok">funciona</span></td></tr>
+          <tr><td><code>fact_store</code></td><td>Igual, pero al almacén de hechos, con tags y puntuación de confianza.</td><td><span class="pill ok">funciona</span></td></tr>
+          <tr><td><code>auto_extract</code> del plugin</td><td>Barre la transcripción al final de sesión.</td><td><span class="pill ok">funciona</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">Por qué antes no saltaba nunca — y qué lo arregló</span>
+        <p>Se ejecuta desde <code class="inline">on_session_end</code>. El <code class="inline">sync_turn</code> del plugin es un no-op deliberado, así que no hay vía por turno. Y una sesión del gateway solo termina cuando <code class="inline">session_reset</code> la expira — cosa que con <code class="inline">mode: none</code> no pasa nunca, así que el vigilante no la finaliza y el hook no se alcanza. Medido antes del cambio: ni un solo hecho se había auto-extraído nunca a través del gateway.</p>
+        <p><strong>Hermes se contradice aquí, y conviene saber a qué mitad hacer caso.</strong> Su ruta de setup rápido escribe <code class="inline">mode: none</code> y etiqueta esa opción como <em>"recommended"</em>. Su propio how-to sobre políticas de reset de sesión recomienda <code class="inline">both</code>. Esta instalación sigue el how-to (§5) — no por preferencia, sino porque <code class="inline">both</code> es la única lectura bajo la cual <code class="inline">auto_extract: true</code> significa algo.</p>
+      </div>
+      <p>Conviene ser preciso, porque la captura sin pedirla <strong>sí</strong> ocurre: mencionas algo de pasada y a menudo queda escrito. Eso es el agente decidiendo llamar a <code class="inline">memory</code> a mitad de turno, no el plugin barriendo la transcripción. La diferencia importa: una depende de que el modelo se moleste, la otra sería garantizada.</p>
+    </section>
+
+    <section class="step" id="memory-es-back">
+      <div class="step-head"><span class="step-num">02</span><h2>Cómo vuelve</h2></div>
+      <p class="lede">Los dos almacenes se leen de formas completamente distintas, y solo uno es selectivo.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Almacén</th><th>Cómo se lee</th></tr></thead>
+        <tbody>
+          <tr><td>MEMORY.md / USER.md</td><td><strong>Entero.</strong> El bloque completo entra en cada prompt, truncado al llegar al límite de caracteres. Nada elige qué es relevante, y nada elige qué se descarta cuando se alcanza el límite.</td></tr>
+          <tr><td>Almacén de hechos</td><td><strong>Ranqueado.</strong> <code>prefetch</code> lanza FTS5 para obtener candidatos, los reordena con solapamiento de tokens (Jaccard) y similitud de vector HRR, pondera por la confianza de cada hecho, aplica decaimiento temporal opcional e inyecta los <strong>cinco</strong> mejores.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Así que eso de que "la memoria simplemente se vuelca en el prompt" solo es cierto para la mitad en fichero. El almacén de hechos hace recuperación real. Su puntuación es <code class="inline">relevancia × confianza</code> — y ahí entra la §3.</p>
+      <h3>La parte "holográfica" — compruébala, no la des por hecha</h3>
+      <p>El componente HRR — la similitud vectorial que da nombre al plugin — necesita que se cumplan dos cosas independientes, y ninguna es un flag de configuración. Ambas eran falsas en esta instalación hasta que se arreglaron:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Requisito</th><th>Realidad</th></tr></thead>
+        <tbody>
+          <tr><td><code>numpy</code> importable en el venv de Hermes</td><td><span class="pill ok">instalado</span> — faltaba, y sin él el recuperador redistribuye los pesos en silencio a <code>fts 0.6 / jaccard 0.4 / <strong>hrr 0.0</strong></code>.</td></tr>
+          <tr><td>Hechos con <code>hrr_vector</code></td><td><span class="pill ok">todos</span> — estaban todos a NULL. La columna se añade sin rellenar hacia atrás, así que instalar numpy por sí solo no habría cambiado nada para lo ya guardado.</td></tr>
+        </tbody>
+      </table></div>
+      <p>La degradación es deliberada y elegante, que es justo lo que la hace peligrosa: la recuperación sigue funcionando con FTS5 + Jaccard, nada avisa en los logs, y <code class="inline">hrr_dim: 1024</code> sigue en la configuración como si los vectores hicieran algo. Encenderlo fue un <code class="inline">pip install numpy</code> en el venv de Hermes más el propio <code class="inline">rebuild_all_vectors()</code> del plugin — su punto de entrada documentado de recuperación, así que los vectores son idénticos a los que Hermes escribe para un hecho nuevo. Sin ese relleno, solo se habrían beneficiado los hechos nuevos y la instalación habría parecido arreglada comportándose exactamente igual que antes.</p>
+      <div class="call fix">
+        <span class="call-label">Ahora sobrevive a una reinstalación</span>
+        <p>numpy no es una dependencia de Hermes, así que reinstalar Hermes se lo llevaría por delante y tumbaría HRR en silencio. El enforcer horario de esta app lo comprueba por import, lo reinstala si falta y rellena los vectores — así una instalación nueva llega al mismo estado funcionando sin que nadie recuerde esta página.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-es-loop">
+      <div class="step-head"><span class="step-num">03</span><h2>El ciclo que nunca se cierra</h2></div>
+      <p class="lede">El mecanismo para aprender existe entero, funciona cuando se ejercita, y no se había usado ni una sola vez.</p>
+      <div class="panel">
+        <div class="cap">Antes: todos los hechos del almacén, sin excepción</div>
+        <pre>trust_score = 0.5   (el valor por defecto, intacto)
+retrieval_count = 0
+helpful_count = 0</pre>
+      </div>
+      <div class="call fix">
+        <span class="call-label">Confirmado funcionando, bajo petición</span>
+        <p>Pidiéndoselo explícitamente — busca en el almacén y puntúa lo que encuentres — el agente llamó a <code class="inline">fact_feedback</code> y el hecho se movió: <code class="inline">trust 0.5 → 0.55</code>, <code class="inline">helpful_count 0 → 1</code>. La herramienta está registrada y el ciclo cierra. Lo que no ocurre es que lo haga <em>por su cuenta</em>: responder bien desde un hecho guardado y luego puntuarlo. Las reglas de Sparky ahora se lo piden explícitamente; que el hábito cuaje es un comportamiento a vigilar, no un ajuste que activar.</p>
+      </div>
+      <h3>Qué significa y qué no</h3>
+      <ul>
+        <li><strong>No significa que la memoria no se use.</strong> <code class="inline">prefetch</code> recupera sin incrementar nada — solo la acción de recall de <code class="inline">fact_store</code> cuenta. Los hechos sí se inyectan; simplemente no se contabilizan.</li>
+        <li><strong>Sí significaba que nunca había vuelto ninguna señal.</strong> <code class="inline">fact_feedback</code> — la herramienta que sube la confianza de un hecho que ayudó y la baja en uno caduco — no se había llamado nunca hasta que se probó directamente.</li>
+        <li><strong>Lo que deja el ranking medio ciego.</strong> Con todas las confianzas fijadas en el mismo valor, <code class="inline">relevancia × confianza</code> se reduce a relevancia sola. El solapamiento de texto es lo único que distingue dos hechos que compiten.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">Esto no es teórico</span>
+        <p>Una ejecución temprana del benchmark de memoria plantó un dato, lo pidió desde una sesión nueva, y recibió <em>un dato casi idéntico de una ejecución anterior</em>. La continuidad funcionó perfectamente; la discriminación no, porque nada podía distinguir el dato actual de un duplicado viejo. El benchmark ahora borra sus propios plantados antes de medir, así que ya no puede ser él la causa.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-es-cost">
+      <div class="step-head"><span class="step-num">04</span><h2>Lo que cuesta en cada turno</h2></div>
+      <p class="lede">La memoria no es gratis y no está cacheada — está en el nivel volátil, se reenvía en cada turno.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Bloque</th><th>Tamaño</th><th>Nivel</th></tr></thead>
+        <tbody>
+          <tr><td>Memoria (MEMORY.md)</td><td>~820 B</td><td>volátil — cada turno</td></tr>
+          <tr><td>Perfil de usuario (USER.md)</td><td>~1.094 B</td><td>volátil — cada turno</td></tr>
+          <tr><td>prefetch del almacén</td><td>hasta 5 hechos</td><td>volátil — cada turno</td></tr>
+        </tbody>
+      </table></div>
+      <p>Las cifras absolutas son pequeñas. El problema es lo que hay <em>dentro</em>. Antes de la limpieza que describe la §5, <strong>más de la mitad</strong> de los hechos almacenados eran tokens de prueba desechables, compitiendo por las mismas cinco plazas de prefetch que una preferencia real y duradera. El almacén está ahora al 0% de ruido — pero nada poda automáticamente, así que eso es un estado que mantener, no un problema resuelto de una vez.</p>
+      <div class="call fix">
+        <span class="call-label">La regla práctica</span>
+        <p>Juzga el almacén por qué fracción de él querrías que el agente leyera antes de responderte. Pasado más o menos la mitad de ruido, prefetch está gastando sus plazas en escombros.</p>
+      </div>
+    </section>
+
+    <section class="step" id="memory-es-operate">
+      <div class="step-head"><span class="step-num">05</span><h2>Cómo operarla</h2></div>
+      <h3>Poda lo que no se gana su plaza</h3>
+      <p>Tokens de prueba, códigos de un solo uso, cualquier cosa que fue cierta una tarde. No hay caducidad automática ni decaimiento suficiente para enterrarlos por sí solo.</p>
+      <div class="panel">
+        <div class="cap">En el host — revisa siempre antes de borrar</div>
+        <pre>sqlite3 -readonly ~/.hermes/memory_store.db \
+  "SELECT fact_id, content, created_at FROM facts ORDER BY fact_id;"
+
+sqlite3 ~/.hermes/memory_store.db \
+  "DELETE FROM facts WHERE content LIKE '%TU-TOKEN%';"</pre>
+      </div>
+      <p>El índice FTS sigue al borrado automáticamente mediante el trigger <code class="inline">facts_ad</code>, así que no hace falta reindexar.</p>
+
+      <h3>La política de reset de sesión, y por qué es <code>both</code></h3>
+      <p>Directamente del how-to del propio Hermes sobre políticas de reset de sesión, que recomienda <code class="inline">both</code>: reset por inactividad <em>o</em> por el corte diario, lo que ocurra primero.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Modo</th><th>Comportamiento</th></tr></thead>
+        <tbody>
+          <tr><td><code>both</code> <span class="pill ok">en uso</span></td><td>Inactividad O corte diario, lo que llegue antes. La recomendación documentada, y el único modo bajo el que <code>auto_extract</code> puede llegar a ejecutarse.</td></tr>
+          <tr><td><code>idle</code></td><td>Solo por inactividad.</td></tr>
+          <tr><td><code>daily</code></td><td>A una hora fija cada día.</td></tr>
+          <tr><td><code>none</code></td><td>Sin reset automático. Lo que escribe el setup rápido — y lo que desactiva en silencio la extracción de memoria al final de sesión.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="panel">
+        <div class="cap">Aplicado, y re-aplicado cada hora por esta app</div>
+        <pre>session_reset:
+  mode: both
+  idle_minutes: 1440      # 24h, el ejemplo del propio how-to
+  at_hour: 4              # hora local, franja tranquila
+group_sessions_per_user: true
+
+plugins:
+  hermes-memory-store:
+    auto_extract: true    # solo significa algo si las sesiones terminan</pre>
+      </div>
+      <div class="call fix">
+        <span class="call-label">Un reset no pierde nada</span>
+        <p>Dos garantías de la misma página, las dos conviene saberlas antes de preocuparse: el agente <strong>tiene un turno para guardar lo importante</strong> antes de que el reset se dispare, y el reset <strong>solo rota la sesión activa</strong> — los mensajes ya persistidos siguen en el almacén SQLite de sesiones y siguen siendo buscables. La compresión trabaja <em>dentro</em> de una sesión, los resets <em>entre</em> sesiones; son complementarios, no alternativas.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">Cambiar cualquiera de esto exige reiniciar el gateway</span>
+        <p>Hermes lee su configuración una sola vez al arrancar el proceso (<code class="inline">CLI_CONFIG = load_cli_config()</code>, sin recarga en caliente). Editas <code class="inline">config.yaml</code> y no cambia nada hasta un <code class="inline">systemctl --user restart hermes-gateway.service</code> — o el botón Restart de la página Gateway, que es la misma llamada.</p>
+      </div>
+
+      <h3>Verifica con el benchmark, no a ojo</h3>
+      <p>La suite <strong>Persistent memory</strong> de Benchmark ejecuta turnos reales por sesiones reales e informa de siete cosas por separado: guardado bajo petición, cruce de la frontera de sesión, recuperación del dato <em>actual</em> y no de un duplicado, captura sin pedirla, preferencia duradera mantenida, si el ciclo de realimentación muestra alguna señal, y qué fracción del almacén es ruido. Limpia sus propios plantados, así que es seguro ejecutarla repetidamente.</p>
+    </section>
+
+    <section class="step" id="memory-es-checklist">
+      <div class="step-head"><span class="step-num">06</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿El agente olvidó algo que le dijiste? — mira <em>a qué</em> almacén debería haber ido. La mitad en fichero y el almacén de hechos los escriben herramientas distintas.</li>
+        <li>¿Respondió con algo caducado? — eso es la §3, no un bug. Dos hechos parecidos, ninguna señal de confianza que los separe. Borra el viejo.</li>
+        <li>¿Esperas que se recuerde todo automáticamente? — mira primero <code class="inline">session_reset.mode</code>. Con <code class="inline">none</code>, <code class="inline">auto_extract</code> está muerto diga lo que diga, y la captura depende por completo de que el agente decida escribirlo.</li>
+        <li>¿El ranking te parece tosco? — comprueba si HRR está realmente funcionando (§2): numpy importable <em>y</em> hechos con vector. Ninguna de las dos se ve desde un flag de configuración.</li>
+        <li>¿El almacén se ve hinchado? — cuenta los tokens de prueba. Pasada la mitad es cuando la calidad del prefetch empieza a sufrir.</li>
+        <li>¿Cambiaste algo de esto? — lanza la suite <strong>Persistent memory</strong>. Es lo único que mide las dos mitades por separado.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Memoria persistente — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="learning-es">
+      
+      <span class="ch-part-n">Parte 4</span>
+      <h2>Aprendizaje</h2>
+      
+      <p>Dile "aprende esto" en el chat y Sparky convierte unos cuantos enlaces en una nota de conocimiento citada y reutilizable en tu página Conocimiento — una que las misiones podrán leer luego. Así está cableado ese camino, y las reglas que no se salta.</p>
+    </div>
+    <div class="mpart-learning">
+      <section class="step" id="learning-es-que">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué es</h2></div>
+      <p class="lede">Modo B del Aprendizaje: un <strong>knowledge pack</strong>. No es fine-tuning ni memoria de un chat — es un documento, estudiado de las fuentes que nombras, guardado donde una misión pueda consultarlo.</p>
+      <p>El problema que resuelve: tienes tres pestañas abiertas con los tramos del IRPF 2026 y quieres que el agente los sepa para la próxima tarea, no que los vuelva a buscar mal cada vez. "Aprende esto" lo captura una vez, en inglés, con cada cifra rastreable a su origen.</p>
+      <div class="call fix">
+        <span class="call-label">Reutiliza lo que ya existe</span>
+        <p>Un knowledge pack es una entrada normal de <strong>Conocimiento</strong> (<code class="inline">NotebookEntry</code>, <code class="inline">category='Hermes Library'</code>) con una marca <code class="inline">learning_type</code>. Sin tabla nueva — hereda gratis el gate de rol de Conocimiento y su espejado al workspace de la misión.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-es-disparador">
+      <div class="step-head"><span class="step-num">01</span><h2>Cómo se dispara</h2></div>
+      <p class="lede">No hay skill sembrada ni callback. El disparador vive en el propio path de envío del chat de esta app.</p>
+      <p>La razón es la topología: esta app envía mensajes <em>hacia</em> Sparky por el puerto 9999, y Sparky nunca llama de vuelta. Así que la app ya tiene tu mensaje antes de que se convierta en un turno — que es el sitio natural para cazar "aprende esto" y ofrecer el camino de conocimiento en vez de una respuesta normal.</p>
+      <p>Cuando envías un mensaje de texto sin adjunto, <code class="inline">sendHermesCommsMessage</code> pregunta primero a <code class="inline">/api/learning/detect</code>. El clasificador es estricto a propósito: necesita un <strong>verbo de aprender</strong> (<em>aprende / estudia / memoriza / learn / study…</em>) <strong>y</strong> o bien una palabra-objeto explícita (<em>esto / this / sobre…</em>) o al menos una URL. Un simple "aprende de eso" no dispara nada.</p>
+      <div class="call watch">
+        <span class="call-label">Un mensaje normal nunca paga por esto</span>
+        <p>Si el clasificador dice que no — o está inaccesible, o devuelve 401 para un rol sin acceso a Conocimiento — el mensaje pasa directo a un turno de chat normal. El camino de aprendizaje es aditivo; solo puede <em>ofrecer</em>, nunca interceptar en silencio.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-es-tarjeta">
+      <div class="step-head"><span class="step-num">02</span><h2>La tarjeta de confirmación</h2></div>
+      <p class="lede">La detección abre una tarjeta, no una acción. Nada se estudia ni se guarda hasta que confirmas — la desambiguación que el diseño necesita.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Campo</th><th>Qué hace</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Topic</strong></td><td>El título de la nota y el asunto del prompt de estudio. Prerrellenado desde tu mensaje, editable.</td></tr>
+          <tr><td><strong>Sources</strong></td><td>Una URL por línea — las <em>únicas</em> páginas que el agente puede estudiar. Prerrellenadas con los enlaces encontrados.</td></tr>
+          <tr><td><strong>Recordatorio</strong></td><td>Días hasta marcar el pack para refresco. Por defecto 90.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Tres botones: <span class="pill ok">📚 Learn &amp; save</span> lo ejecuta; <span class="pill mute">Send as a normal message</span> es la vía de escape si el clasificador se equivocó — envía tu texto original exacto como turno normal; <span class="pill mute">Cancel</span> lo descarta.</p>
+    </section>
+
+    <section class="step" id="learning-es-estudio">
+      <div class="step-head"><span class="step-num">03</span><h2>El turno de estudio</h2></div>
+      <p class="lede">Confirmar envía un turno de estudio en inglés a Sparky (<code class="inline">/api/learning/materialize</code> → <code class="inline">_send_hermes_message</code>, hasta 600s), y luego guarda la respuesta tal cual.</p>
+      <div class="flow">
+        <div class="node"><div class="fn">detect</div><p>¿Es "aprende esto"? Extrae las URLs.</p></div>
+        <div class="node"><div class="fn">confirm</div><p>Fijas topic, fuentes, refresco.</p></div>
+        <div class="node"><div class="fn">materialize</div><p>Prompt en inglés → Sparky usa web_extract.</p></div>
+        <div class="node"><div class="fn">store</div><p>Respuesta guardada como knowledge pack.</p></div>
+      </div>
+      <p>El prompt es fijo y lleva las reglas consigo: estudia <em>solo</em> las fuentes listadas, escribe en inglés, cita cada dato <code class="inline">[n]</code>, nombra bajo "Unread sources" cualquier fuente que no se pudo leer sin inventar su contenido, y termina con una lista de fuentes y un disclaimer.</p>
+      <div class="call crit">
+        <span class="call-label">Redactado en inglés, siempre</span>
+        <p>En el idioma que preguntes, la nota se escribe en inglés. Un artefacto reutilizable tiene que ser estable en idioma para que cualquier misión o perfil lo consuma — solo el chat alrededor sigue tu idioma.</p>
+      </div>
+    </section>
+
+    <section class="step" id="learning-es-guarda">
+      <div class="step-head"><span class="step-num">04</span><h2>Qué se guarda</h2></div>
+      <p class="lede">Un <code class="inline">NotebookEntry</code>. La nota legible es <code class="inline">content</code>; el descriptor consultable es <code class="inline">custom_metadata</code>.</p>
+      <div class="panel">
+        <p class="cap">custom_metadata.learning</p>
+        <pre>learning_type : "knowledge"
+topic         : "IRPF 2026 brackets"
+sources       : [ { url, status } ]
+learned_at    : "2026-09-03T…"
+refresh_after : "2026-12-02T…"   ← learned_at + refresh_days
+refresh_days  : 90
+disclaimer    : "Reference material, not legal advice…"</pre>
+      </div>
+      <p>El título es <code class="inline">Knowledge: &lt;topic&gt;</code>, los tags <code class="inline">knowledge,learning</code>, la categoría <code class="inline">Hermes Library</code>. Al ser una fila real de Conocimiento, aparece — gratis — en cualquier sitio que lea entradas de Conocimiento, incluido el <code class="inline">list_library_entries</code> de la crew.</p>
+    </section>
+
+    <section class="step" id="learning-es-procedencia">
+      <div class="step-head"><span class="step-num">05</span><h2>Procedencia y la regla fiscal</h2></div>
+      <p class="lede">Esto se construyó pensando en trabajo fiscal y de nóminas, y eso plantea dos reglas duras que la feature obliga en vez de confiar.</p>
+      <div class="call crit">
+        <span class="call-label">Ninguna cifra sin fuente</span>
+        <p>El prompt de estudio prohíbe afirmar cualquier número legal, fiscal o regulatorio que el agente no pueda atribuir a una de tus fuentes. "La atribución gana a la completitud". Un pack es material de referencia con citas, nunca autoridad inventada — el disclaimer lo dice en cada uno.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">Las reglas caducan — los packs también</span>
+        <p>Los tramos cambian cada año. La fecha <code class="inline">refresh_after</code> es una señal real, no adorno: al pasar, la página Conocimiento marca el pack como <span class="pill crit">refresh due</span> para que una cifra vieja no se reutilice como si fuera actual. Vuelve a lanzar "aprende esto" sobre la fuente actualizada para reemplazarlo.</p>
+      </div>
+      <p>Un límite: solo se estudia <strong>material público de referencia</strong> por la web. Datos sensibles de nómina o personales nunca pasan por una herramienta web externa — eso se queda en un workspace de misión privado.</p>
+    </section>
+
+    <section class="step" id="learning-es-donde">
+      <div class="step-head"><span class="step-num">06</span><h2>Dónde aterriza</h2></div>
+      <p><strong>En el chat:</strong> una línea de sistema 📚 confirma el topic, cuántas fuentes citó y la fecha de refresco.</p>
+      <p><strong>En Conocimiento:</strong> el pack lleva un badge <span class="pill ok">📚 Knowledge</span> (que pasa a <span class="pill crit">refresh due</span> en rojo al vencer), para que una nota aprendida no se confunda con una escrita a mano.</p>
+      <p><strong>En un Work item:</strong> si el pack se crea contra un Work item (<code class="inline">mission_id</code>), se enlaza vía <code class="inline">Mission.library_entry_id</code> y se espeja al workspace real de spark en <code class="inline">library/&lt;slug&gt;.md</code> — el mismo mecanismo que usa cada documento archivado en un Work — para que el agente lo lea directo mientras trabaja.</p>
+    </section>
+
+    <section class="step" id="learning-es-api">
+      <div class="step-head"><span class="step-num">07</span><h2>Endpoints</h2></div>
+      <p class="lede">Módulo <code class="inline">app/modules/learning/</code>, prefijo <code class="inline">/api/learning</code>, restringido a roles admin + advanced.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Ruta</th><th>Propósito</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /detect</code></td><td>Clasificador barato y sin efectos. Nunca contacta al agente.</td></tr>
+          <tr><td><code>POST /materialize</code></td><td>Ejecuta el turno de estudio y guarda el pack. <code class="inline">{topic, urls, refresh_days?, mission_id?}</code>.</td></tr>
+          <tr><td><code>GET /knowledge</code></td><td>Lista los knowledge packs con un <code class="inline">refresh_due</code> calculado.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="learning-es-checklist">
+      <div class="step-head"><span class="step-num">08</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿Escribiste "aprende esto…" y no salió tarjeta? — el clasificador necesita un verbo de aprender <em>y</em> una URL o palabra-objeto; un verbo solo no dispara.</li>
+        <li>¿Topic mal o enlaces de más en la tarjeta? — edítalos antes de confirmar; la tarjeta es el último checkpoint antes de ejecutar nada.</li>
+        <li>¿Era una pregunta, no una nota? — <strong>Send as a normal message</strong> envía tu texto exacto como turno normal.</li>
+        <li>¿Un pack marca <strong>refresh due</strong>? — la fuente puede haber cambiado de año; relánzalo sobre la página actual para reemplazarlo.</li>
+        <li>¿Quieres que el agente use un pack en una tarea? — créalo contra esa misión, o archívalo en esa misión desde la página Conocimiento ("File under") para que se espeje al workspace.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">Aún no construido</span>
+        <p>El Modo A (aprender una <em>plantilla</em> reutilizable — p. ej. un diseño de nómina con mapa de campos, renderizado con reportlab/fitz) y un watcher automático de refresco vencido quedan pendientes. Este documento cubre solo el Modo B, el camino de conocimiento.</p>
+      </div>
+    </section>
+
+    <footer class="doc">Spark Inference · Aprendizaje — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/daily">← Chat y Work</a></span>
+      <span><a href="/spark-inference/manuals/models">Modelos y motores →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

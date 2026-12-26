@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health, security &amp; troubleshooting — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+ --doc-eef0f1:#eef0f1;--doc-ffffff:#fff;--doc-e4e7e8:#e4e7e8;--doc-1b1f22:#1b1f22;--doc-5b6368:#5b6368;--doc-d4d8da:#d4d8da;--doc-256f6a:#256f6a;--doc-e2eeed:#e2eeed;--doc-3f7a52:#3f7a52;--doc-e5f0e7:#e5f0e7;--doc-a15b1f:#a15b1f;--doc-f5e9dc:#f5e9dc;--doc-a13d34:#a13d34;--doc-f5e3e0:#f5e3e0;--doc-14171a:#14171a;--doc-1b2024:#1b2024;--doc-232a2e:#232a2e;--doc-e7eaea:#e7eaea;--doc-97a3a6:#97a3a6;--doc-2b3236:#2b3236;--doc-5fc2b9:#5fc2b9;--doc-1d3634:#1d3634;--doc-78c294:#78c294;--doc-1c3322:#1c3322;--doc-e0a05a:#e0a05a;--doc-3a2c19:#3a2c19;--doc-e2837a:#e2837a;--doc-3a201d:#3a201d; 
+ --doc-eef0f1:#eef0f1;--doc-ffffff:#fff;--doc-e4e7e8:#e4e7e8;--doc-1b1f22:#1b1f22;--doc-5b6368:#5b6368;--doc-d4d8da:#d4d8da;--doc-256f6a:#256f6a;--doc-e2eeed:#e2eeed;--doc-3f7a52:#3f7a52;--doc-e5f0e7:#e5f0e7;--doc-a15b1f:#a15b1f;--doc-f5e9dc:#f5e9dc;--doc-a13d34:#a13d34;--doc-f5e3e0:#f5e3e0;--doc-14171a:#14171a;--doc-1b2024:#1b2024;--doc-232a2e:#232a2e;--doc-e7eaea:#e7eaea;--doc-97a3a6:#97a3a6;--doc-2b3236:#2b3236;--doc-5fc2b9:#5fc2b9;--doc-1d3634:#1d3634;--doc-78c294:#78c294;--doc-1c3322:#1c3322;--doc-e0a05a:#e0a05a;--doc-3a2c19:#3a2c19;--doc-e2837a:#e2837a;--doc-3a201d:#3a201d; 
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-troubleshooting {  caret-color: transparent;  }
+.mpart-troubleshooting { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-troubleshooting { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-troubleshooting { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-troubleshooting * {  box-sizing: border-box;  }
+.mpart-troubleshooting, .mpart-troubleshooting {  margin: 0; background: var(--bg);  }
+.mpart-troubleshooting {  color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-troubleshooting .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: var(--text-sm);  }
+.mpart-troubleshooting code, .mpart-troubleshooting .mono, .mpart-troubleshooting kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-troubleshooting h1, .mpart-troubleshooting h2, .mpart-troubleshooting h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-troubleshooting a {  color: var(--primary);  }
+.mpart-troubleshooting a:focus-visible, .mpart-troubleshooting button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-troubleshooting .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-troubleshooting .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: var(--text-sm); border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-troubleshooting .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-troubleshooting .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-troubleshooting .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-troubleshooting .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: var(--text-xl); margin: 0 0 2px 0;  }
+.mpart-troubleshooting .toc-brand .dot {  color: var(--primary);  }
+.mpart-troubleshooting .toc-sub {  margin: 0 0 26px 0; font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-troubleshooting .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-troubleshooting .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-lg); padding: 7px 8px; border-radius: 5px;  }
+.mpart-troubleshooting .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-troubleshooting .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); color: var(--primary); min-width: 1.4em;  }
+.mpart-troubleshooting main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-troubleshooting .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--text-xs); font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-troubleshooting h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-troubleshooting .dek {  max-width: 62ch; color: var(--muted); font-size: var(--text-xl); margin: 0 0 44px 0;  }
+.mpart-troubleshooting section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-troubleshooting section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-troubleshooting .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-troubleshooting .step-num {  font-family: 'JetBrains Mono', monospace; font-size: var(--text-lg); color: var(--primary); font-weight: 500;  }
+.mpart-troubleshooting h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-troubleshooting h3 {  font-size: var(--text-2xl); margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-troubleshooting p {  margin: 0 0 16px 0;  }
+.mpart-troubleshooting ul, .mpart-troubleshooting ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-troubleshooting li {  margin-bottom: 6px;  }
+.mpart-troubleshooting .lede {  color: var(--muted); font-size: var(--text-lg); margin-bottom: 22px;  }
+.mpart-troubleshooting code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-troubleshooting .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-troubleshooting .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-troubleshooting .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-troubleshooting .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-troubleshooting .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-troubleshooting table {  border-collapse: collapse; width: 100%; font-size: var(--text-lg); font-family: 'Source Serif 4', serif;  }
+.mpart-troubleshooting th, .mpart-troubleshooting td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-troubleshooting th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-troubleshooting td code {  font-size: 0.85em;  }
+.mpart-troubleshooting .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: var(--text-lg);  }
+.mpart-troubleshooting .call.fix {  background: var(--ok-soft);  }
+.mpart-troubleshooting .call.watch {  background: var(--warn-soft);  }
+.mpart-troubleshooting .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: var(--text-xs); font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-troubleshooting .call.fix .call-label {  color: var(--ok);  }
+.mpart-troubleshooting .call.watch .call-label {  color: var(--warn);  }
+.mpart-troubleshooting .call p:last-child {  margin-bottom: 0;  }
+.mpart-troubleshooting footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-troubleshooting [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-troubleshooting .shell {  grid-template-columns: 1fr;  }
+.mpart-troubleshooting .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-troubleshooting * {  transition: none !important;  } }
+
+.mpart-monitoring {  caret-color: transparent;  }
+.mpart-monitoring { --bg:var(--doc-eef0f1);--surface:var(--doc-ffffff);--surface-2:var(--doc-e4e7e8);--ink:var(--doc-1b1f22);--muted:var(--doc-5b6368);--line:var(--doc-d4d8da);--accent:var(--doc-256f6a);--accent-soft:var(--doc-e2eeed);--ok:var(--doc-3f7a52);--ok-soft:var(--doc-e5f0e7);--warn:var(--doc-a15b1f);--warn-soft:var(--doc-f5e9dc);--crit:var(--doc-a13d34);--crit-soft:var(--doc-f5e3e0);--focus:var(--doc-256f6a); }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .mpart-monitoring { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); } }
+:root[data-theme="dark"] .mpart-monitoring { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); }
+.mpart-monitoring * { box-sizing:border-box }
+.mpart-monitoring, .mpart-monitoring { margin:0;background:var(--bg) }
+.mpart-monitoring { color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased }
+.mpart-monitoring .label { font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted);font-size:var(--text-sm) }
+.mpart-monitoring code, .mpart-monitoring .mono, .mpart-monitoring kbd { font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums }
+.mpart-monitoring h1, .mpart-monitoring h2, .mpart-monitoring h3 { font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-wrap:balance;color:var(--ink);line-height:1.12 }
+.mpart-monitoring a { color:var(--primary) }
+.mpart-monitoring a:focus-visible, .mpart-monitoring button:focus-visible { outline:2px solid var(--focus);outline-offset:2px }
+.mpart-monitoring .langbar { position:fixed;top:14px;right:18px;z-index:40;display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12) }
+.mpart-monitoring .langbar button { font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;font-size:var(--text-sm);border:none;background:transparent;color:var(--muted);padding:6px 14px;border-radius:100px;cursor:pointer }
+.mpart-monitoring .langbar button.active { background:var(--primary);color:var(--surface) }
+.mpart-monitoring .shell { display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto }
+.mpart-monitoring .toc { position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:40px 22px 40px 32px;border-right:1px solid var(--line) }
+.mpart-monitoring .toc-brand { font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:var(--text-xl);margin:0 0 2px }
+.mpart-monitoring .toc-brand .dot { color:var(--primary) }
+.mpart-monitoring .toc-sub { margin:0 0 26px;font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em }
+.mpart-monitoring .toc ol { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px }
+.mpart-monitoring .toc li a { display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:var(--text-lg);padding:7px 8px;border-radius:5px }
+.mpart-monitoring .toc li a:hover { background:var(--surface-2);color:var(--ink) }
+.mpart-monitoring .toc li a .n { font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);color:var(--primary);min-width:1.4em }
+.mpart-monitoring main { padding:56px clamp(24px,5vw,72px) 100px;min-width:0 }
+.mpart-monitoring .eyebrow { display:inline-block;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:var(--text-xs);font-weight:600;color:var(--primary);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:16px }
+.mpart-monitoring h1.title { font-size:clamp(2.1rem,4vw,2.9rem);margin:0 0 10px }
+.mpart-monitoring .dek { max-width:62ch;color:var(--muted);font-size:var(--text-xl);margin:0 0 44px }
+.mpart-monitoring section.step { max-width:68ch;padding-top:46px;border-top:1px solid var(--line);margin-top:46px;scroll-margin-top:24px }
+.mpart-monitoring section.step:first-of-type { border-top:none;margin-top:0;padding-top:0 }
+.mpart-monitoring .step-head { display:flex;align-items:baseline;gap:14px;margin-bottom:6px }
+.mpart-monitoring .step-num { font-family:'JetBrains Mono',monospace;font-size:var(--text-lg);color:var(--primary);font-weight:500 }
+.mpart-monitoring h2 { font-size:1.65rem;margin:0 }
+.mpart-monitoring h3 { font-size:var(--text-2xl);margin:30px 0 10px;font-weight:600 }
+.mpart-monitoring p { margin:0 0 16px }
+.mpart-monitoring ul, .mpart-monitoring ol.plain { margin:0 0 16px;padding-left:1.35em }
+.mpart-monitoring li { margin-bottom:6px }
+.mpart-monitoring .lede { color:var(--muted);font-size:var(--text-lg);margin-bottom:22px }
+.mpart-monitoring code.inline { background:var(--surface-2);padding:.1em .4em;border-radius:4px;font-size:.88em }
+.mpart-monitoring .pill { display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);font-weight:500;padding:2px 9px 3px;border-radius:100px;white-space:nowrap }
+.mpart-monitoring .pill.ok { background:var(--ok-soft);color:var(--ok) }
+.mpart-monitoring .pill.warn { background:var(--warn-soft);color:var(--warn) }
+.mpart-monitoring .pill.mute { background:var(--surface-2);color:var(--muted) }
+.mpart-monitoring .tablewrap { overflow-x:auto;margin:18px 0 }
+.mpart-monitoring table { border-collapse:collapse;width:100%;font-size:var(--text-lg) }
+.mpart-monitoring th, .mpart-monitoring td { text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top }
+.mpart-monitoring th { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:var(--text-xs);letter-spacing:.06em;color:var(--muted);font-weight:600 }
+.mpart-monitoring td code { font-size:.85em }
+.mpart-monitoring .call { border-radius:6px;padding:14px 16px;margin:18px 0;font-size:var(--text-lg) }
+.mpart-monitoring .call.fix { background:var(--ok-soft) }
+.mpart-monitoring .call.watch { background:var(--warn-soft) }
+.mpart-monitoring .call .call-label { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:var(--text-xs);font-weight:700;display:block;margin-bottom:5px }
+.mpart-monitoring .call.fix .call-label { color:var(--ok) }
+.mpart-monitoring .call.watch .call-label { color:var(--warn) }
+.mpart-monitoring .call p:last-child { margin-bottom:0 }
+.mpart-monitoring footer.doc { max-width:68ch;margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif }
+.mpart-monitoring [hidden] { display:none!important }
+@media(max-width:860px) { .mpart-monitoring .shell { grid-template-columns:1fr }
+.mpart-monitoring .toc { position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:24px } }
+@media(prefers-reduced-motion:reduce) { .mpart-monitoring * { transition:none!important } }
+
+.mpart-security {  caret-color: transparent;  }
+.mpart-security { --bg:var(--doc-eef0f1);--surface:var(--doc-ffffff);--surface-2:var(--doc-e4e7e8);--ink:var(--doc-1b1f22);--muted:var(--doc-5b6368);--line:var(--doc-d4d8da);--accent:var(--doc-256f6a);--accent-soft:var(--doc-e2eeed);--ok:var(--doc-3f7a52);--ok-soft:var(--doc-e5f0e7);--warn:var(--doc-a15b1f);--warn-soft:var(--doc-f5e9dc);--crit:var(--doc-a13d34);--crit-soft:var(--doc-f5e3e0);--focus:var(--doc-256f6a); }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .mpart-security { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); } }
+:root[data-theme="dark"] .mpart-security { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); }
+.mpart-security * { box-sizing:border-box }
+.mpart-security, .mpart-security { margin:0;background:var(--bg) }
+.mpart-security { color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased }
+.mpart-security .label { font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted);font-size:var(--text-sm) }
+.mpart-security code, .mpart-security .mono, .mpart-security kbd { font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums }
+.mpart-security h1, .mpart-security h2, .mpart-security h3 { font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-wrap:balance;color:var(--ink);line-height:1.12 }
+.mpart-security a { color:var(--primary) }
+.mpart-security a:focus-visible, .mpart-security button:focus-visible { outline:2px solid var(--focus);outline-offset:2px }
+.mpart-security .langbar { position:fixed;top:14px;right:18px;z-index:40;display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12) }
+.mpart-security .langbar button { font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;font-size:var(--text-sm);border:none;background:transparent;color:var(--muted);padding:6px 14px;border-radius:100px;cursor:pointer }
+.mpart-security .langbar button.active { background:var(--primary);color:var(--surface) }
+.mpart-security .shell { display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto }
+.mpart-security .toc { position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:40px 22px 40px 32px;border-right:1px solid var(--line) }
+.mpart-security .toc-brand { font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:var(--text-xl);margin:0 0 2px }
+.mpart-security .toc-brand .dot { color:var(--primary) }
+.mpart-security .toc-sub { margin:0 0 26px;font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em }
+.mpart-security .toc ol { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px }
+.mpart-security .toc li a { display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:var(--text-lg);padding:7px 8px;border-radius:5px }
+.mpart-security .toc li a:hover { background:var(--surface-2);color:var(--ink) }
+.mpart-security .toc li a .n { font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);color:var(--primary);min-width:1.4em }
+.mpart-security main { padding:56px clamp(24px,5vw,72px) 100px;min-width:0 }
+.mpart-security .eyebrow { display:inline-block;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:var(--text-xs);font-weight:600;color:var(--primary);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:16px }
+.mpart-security h1.title { font-size:clamp(2.1rem,4vw,2.9rem);margin:0 0 10px }
+.mpart-security .dek { max-width:62ch;color:var(--muted);font-size:var(--text-xl);margin:0 0 44px }
+.mpart-security section.step { max-width:68ch;padding-top:46px;border-top:1px solid var(--line);margin-top:46px;scroll-margin-top:24px }
+.mpart-security section.step:first-of-type { border-top:none;margin-top:0;padding-top:0 }
+.mpart-security .step-head { display:flex;align-items:baseline;gap:14px;margin-bottom:6px }
+.mpart-security .step-num { font-family:'JetBrains Mono',monospace;font-size:var(--text-lg);color:var(--primary);font-weight:500 }
+.mpart-security h2 { font-size:1.65rem;margin:0 }
+.mpart-security h3 { font-size:var(--text-2xl);margin:30px 0 10px;font-weight:600 }
+.mpart-security p { margin:0 0 16px }
+.mpart-security ul, .mpart-security ol.plain { margin:0 0 16px;padding-left:1.35em }
+.mpart-security li { margin-bottom:6px }
+.mpart-security .lede { color:var(--muted);font-size:var(--text-lg);margin-bottom:22px }
+.mpart-security code.inline { background:var(--surface-2);padding:.1em .4em;border-radius:4px;font-size:.88em }
+.mpart-security .pill { display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);font-weight:500;padding:2px 9px 3px;border-radius:100px;white-space:nowrap }
+.mpart-security .pill.ok { background:var(--ok-soft);color:var(--ok) }
+.mpart-security .pill.warn { background:var(--warn-soft);color:var(--warn) }
+.mpart-security .pill.mute { background:var(--surface-2);color:var(--muted) }
+.mpart-security .tablewrap { overflow-x:auto;margin:18px 0 }
+.mpart-security table { border-collapse:collapse;width:100%;font-size:var(--text-lg) }
+.mpart-security th, .mpart-security td { text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top }
+.mpart-security th { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:var(--text-xs);letter-spacing:.06em;color:var(--muted);font-weight:600 }
+.mpart-security td code { font-size:.85em }
+.mpart-security .call { border-radius:6px;padding:14px 16px;margin:18px 0;font-size:var(--text-lg) }
+.mpart-security .call.fix { background:var(--ok-soft) }
+.mpart-security .call.watch { background:var(--warn-soft) }
+.mpart-security .call .call-label { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:var(--text-xs);font-weight:700;display:block;margin-bottom:5px }
+.mpart-security .call.fix .call-label { color:var(--ok) }
+.mpart-security .call.watch .call-label { color:var(--warn) }
+.mpart-security .call p:last-child { margin-bottom:0 }
+.mpart-security footer.doc { max-width:68ch;margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif }
+.mpart-security [hidden] { display:none!important }
+@media(max-width:860px) { .mpart-security .shell { grid-template-columns:1fr }
+.mpart-security .toc { position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:24px } }
+@media(prefers-reduced-motion:reduce) { .mpart-security * { transition:none!important } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">🩺 Health, security &amp; troubleshooting</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#troubleshooting">1. Troubleshooting</a>
+        <ol>
+          
+          <li><a href="#troubleshooting-en-quick">Quick health check</a></li>
+          
+          <li><a href="#troubleshooting-en-services">The four services</a></li>
+          
+          <li><a href="#troubleshooting-en-logs">Where the logs are</a></li>
+          
+          <li><a href="#troubleshooting-en-common">Common failures &amp; fixes</a></li>
+          
+          <li><a href="#troubleshooting-en-network">Network</a></li>
+          
+          <li><a href="#troubleshooting-en-data">When data looks wrong or lost</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#monitoring">2. Monitoring</a>
+        <ol>
+          
+          <li><a href="#monitoring-en-watched">What is watched for you</a></li>
+          
+          <li><a href="#monitoring-en-where">Where to look</a></li>
+          
+          <li><a href="#monitoring-en-numbers">The numbers that matter</a></li>
+          
+          <li><a href="#monitoring-en-own">Your own checks</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#security">3. Security &amp; hardening</a>
+        <ol>
+          
+          <li><a href="#security-en-model">The one rule</a></li>
+          
+          <li><a href="#security-en-accounts">Accounts & sign-in</a></li>
+          
+          <li><a href="#security-en-network">Network</a></li>
+          
+          <li><a href="#security-en-secrets">Keys & passwords</a></li>
+          
+          <li><a href="#security-en-crew">What the crew may do</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="is-current">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Health, security &amp; troubleshooting</h1>
+    <p class="ch-dek">Watching the box, locking it down and fixing what breaks.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#troubleshooting">1. Troubleshooting</a></li><li><a href="#monitoring">2. Monitoring</a></li><li><a href="#security">3. Security &amp; hardening</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="troubleshooting">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>Troubleshooting</h2>
+      
+      <p>Something is wrong: where to look first, the four services, where each log lives, and the failures that actually happen on this box.</p>
+    </div>
+    <div class="mpart-troubleshooting">
+      <section class="step" id="troubleshooting-en-quick">
+      <div class="step-head"><span class="step-num">00</span><h2>Quick health check</h2></div>
+      <p class="lede">Two minutes, from the outside in. Stop at the first thing that is wrong.</p>
+      <ol class="steps"><li><strong>Does the app open?</strong> Your bookmark (port 5555). If the name does not resolve but the IP works, see <em>Network</em> below.</li><li><strong>Is a model serving?</strong> System → Brain shows the running model. Nothing running after a reboot usually means auto-launch is off (System → Brain).</li><li><strong>Does Sparky answer?</strong> Send "hi" in the chat. No answer with a model up → the Hermes gateway (below).</li><li><strong>What does Setup say?</strong> System → Setup &amp; access lists every check with what is missing.</li><li><strong>Disk:</strong> <code class="inline">df -h ~</code> on the box. Model downloads and backups fail first when the disk is full.</li></ol>
+    </section>
+
+    <section class="step" id="troubleshooting-en-services">
+      <div class="step-head"><span class="step-num">01</span><h2>The four services</h2></div>
+      <p class="lede">Everything runs as <strong>user</strong> systemd services on the box (no sudo needed to check or restart them).</p>
+      <div class="tablewrap"><table><thead><tr><th>Service</th><th>What it is</th><th>Port</th><th>Check / restart</th></tr></thead><tbody><tr><td><code class="inline">spark-inference</code></td><td>This app (web UI + API)</td><td>5555</td><td><code class="inline">systemctl --user restart spark-inference</code></td></tr><tr><td><code class="inline">spark-agent</code></td><td>Runs commands for the app on the box: engines, downloads, files</td><td>9999 (local only)</td><td><code class="inline">systemctl --user status spark-agent</code></td></tr><tr><td><code class="inline">hermes-gateway</code></td><td>Sparky and the crew (chat, Telegram, crons, kanban)</td><td>8642</td><td><code class="inline">systemctl --user status hermes-gateway</code></td></tr><tr><td>the model</td><td>The running engine (docker container or native process)</td><td>per recipe (8000-8003…)</td><td><code class="inline">docker ps</code></td></tr></tbody></table></div><p><code class="inline">curl -sk https://localhost:5555/api/health</code> answers with the version when the app is up.</p><div class="call fix"><span class="call-label">Restart the app the safe way</span><p><code class="inline">systemctl --user restart spark-inference</code> (or <code class="inline">./run.sh --restart</code> from the app folder). Never kill gunicorn processes by PID — killing the wrong one takes the whole app down.</p></div>
+    </section>
+
+    <section class="step" id="troubleshooting-en-logs">
+      <div class="step-head"><span class="step-num">02</span><h2>Where the logs are</h2></div>
+      <p class="lede">One log per layer. Read the one that matches the symptom.</p>
+      <div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Read</th></tr></thead><tbody><tr><td>The app does not start, or restarts by itself</td><td><code class="inline">journalctl --user -u spark-inference -n 200</code> · the app folder <code class="inline">logs/run.log</code></td></tr><tr><td>A model does not start</td><td>Recipes → the recipe → Logs (the launch log, step by step). Then <code class="inline">docker logs &lt;container&gt;</code> or, for native engines (Basalt, DS4, llama.cpp), <code class="inline">~/spark-inference/spark-control/engines/&lt;engine&gt;/logs/&lt;recipe&gt;.log</code></td></tr><tr><td>Sparky does not answer / a turn stops</td><td><code class="inline">~/.hermes/logs/agent.log</code> · <code class="inline">~/.hermes/logs/errors.log</code> · System → Trace for the live turn</td></tr><tr><td>A crew member (dev, research, …)</td><td><code class="inline">~/.hermes/profiles/&lt;role&gt;/logs/</code></td></tr><tr><td>A backup failed</td><td>System → Backups (last result per destination)</td></tr><tr><td>Who did what, when</td><td>Monitoring → Activity log</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="troubleshooting-en-common">
+      <div class="step-head"><span class="step-num">03</span><h2>Common failures &amp; fixes</h2></div>
+      <p class="lede">The ones that actually happen on this box, and what fixes them.</p>
+      <h3>Sparky does not answer, the model is up</h3><p>The Hermes gateway lost its API server (port 8642). System → Advanced → Crew &amp; identity → Gateway &amp; MCP → <strong>Repair</strong>. If Sparky is in the middle of a turn, wait for it to finish first.</p><h3>No model after a reboot</h3><p>Auto-launch is off, or the model was never launched from the app (its launch command is captured on the first launch). Turn it on in System → Brain, launch the model once, reboot again.</p><h3>A model fails with "out of memory" or never gets ready</h3><p>The box runs one big model at a time; two at once do not fit in its 128 GB. Stop the other one (the Model Switcher and the Quick start do this for you), then launch again.</p><h3>A download fails with 401 / gated</h3><p>The model needs a HuggingFace token, or you have not accepted its licence on huggingface.co. Add the token in System → Setup &amp; access.</p><h3>"Context overflow" on a model that should have room</h3><p>Hermes reserves 65,536 output tokens per request. A model served with a context below ~65K is reported as overflowing even for a short chat — serve it with more context.</p><h3>The page shows "NetworkError" for a moment</h3><p>The app was restarting. Reload; if it keeps happening, look at the app log for restarts (an out-of-memory kill shows as "oom-kill" in the journal).</p><h3>"Database is locked"</h3><p>Two writers at once on the app database. Restart the app; if it persists, check nothing else (a script, a second copy of the app) has the database open.</p><div class="call watch"><span class="call-label">Before restarting</span><p>Copy the exact error and the time. Logs rotate; after a restart the evidence may be gone.</p></div>
+    </section>
+
+    <section class="step" id="troubleshooting-en-network">
+      <div class="step-head"><span class="step-num">04</span><h2>Network</h2></div>
+      <p class="lede">The app is up but you cannot reach it.</p>
+      <ul><li><strong>The <code class="inline">.local</code> name stops resolving now and then:</strong> almost always the box dropped off Wi-Fi (many routers kick idle clients). Use a network cable, or the Tailscale address (System → Access from outside), which keeps working.</li><li><strong>The IP changed:</strong> the box gets its address from your router (DHCP). Reserve one for it in the router, or use the name / Tailscale.</li><li><strong>Firewall:</strong> the box uses <code class="inline">ufw</code>. Port 5555 must be open to your LAN.</li><li><strong>Browser certificate warning:</strong> the app uses its own certificate. Accept it once per browser.</li></ul>
+    </section>
+
+    <section class="step" id="troubleshooting-en-data">
+      <div class="step-head"><span class="step-num">05</span><h2>When data looks wrong or lost</h2></div>
+      <p class="lede">Do not repair by hand first — restore.</p>
+      <ul><li>The app's data is the <code class="inline">instance/</code> folder (database, settings, encrypted vault). Sparky's is <code class="inline">~/.hermes</code> plus the Works folder.</li><li>Administration → Backups → <strong>Restore all</strong> brings both back from one snapshot, after checking it opens, with a safety copy of the current state first.</li><li>To check the database without changing it: <code class="inline">sqlite3 instance/database.db "PRAGMA integrity_check;"</code> → <code class="inline">ok</code>.</li></ul>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="monitoring">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Monitoring</h2>
+      
+      <p>What the app already watches for you, where to look when you want to check yourself, and the few numbers that matter on this box.</p>
+    </div>
+    <div class="mpart-monitoring">
+      <section class="step" id="monitoring-en-watched">
+      <div class="step-head"><span class="step-num">00</span><h2>What is watched for you</h2></div>
+      <p class="lede">You do not need to set up alerts for these: they are on by default and land in the Dashboard's "Needs you" list and, if Telegram is connected, on your phone.</p>
+      <div class="tablewrap"><table><thead><tr><th>Alert</th><th>When</th></tr></thead><tbody><tr><td>Task finished / failed</td><td>A long chat turn, a Kanban task or a delegation ends</td></tr><tr><td>Stall</td><td>A task or delegation has been quiet for more than 20 minutes (once per episode)</td></tr><tr><td>Tool loop</td><td>A worker repeats the same tool call; Sparky is warned before the cap</td></tr><tr><td>Backup</td><td>A backup or one of its destinations failed (System → Backups shows the last result)</td></tr><tr><td>Updates</td><td>A box (GB10) or Hermes update is available</td></tr><tr><td>Memory size</td><td>An agent's memory file is close to its size cap</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="monitoring-en-where">
+      <div class="step-head"><span class="step-num">01</span><h2>Where to look</h2></div>
+      <p class="lede">One place per question.</p>
+      <div class="tablewrap"><table><thead><tr><th>Question</th><th>Open</th></tr></thead><tbody><tr><td>Is the box OK right now?</td><td>System → Advanced → Monitoring (performance, activity log, agent audit, gateway)</td></tr><tr><td>What is Sparky doing this second?</td><td>System → Trace (the live turn and the subagents it started)</td></tr><tr><td>How is a model behaving?</td><td>System → Model Lens</td></tr><tr><td>What is waiting for me?</td><td>The Dashboard (Needs you, In progress, Done)</td></tr><tr><td>Who changed what?</td><td>Monitoring → Activity log</td></tr><tr><td>Which tools and skills are used?</td><td>Monitoring → Agent audit</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="monitoring-en-numbers">
+      <div class="step-head"><span class="step-num">02</span><h2>The numbers that matter</h2></div>
+      <p class="lede">The GB10 has 128 GB of memory shared by the CPU and the GPU. Most trouble starts with memory or disk.</p>
+      <ul><li><strong>Memory:</strong> one big model uses most of it — that is normal. Two big models at once do not fit. Check with <code class="inline">free -g</code> or <code class="inline">nvidia-smi</code>.</li><li><strong>Disk:</strong> models (often 20–110 GB each) and Docker images fill it. Keep 50 GB free; <code class="inline">df -h ~</code>. Free space from Recipes → Image Maintenance.</li><li><strong>Speed:</strong> each recipe's tokens per second are measured in Benchmark and listed in the Tested models table. A sudden drop usually means something else is using the GPU.</li><li><strong>Containers:</strong> <code class="inline">docker ps</code> and <code class="inline">docker stats --no-stream</code> show what is running and what it uses.</li></ul>
+    </section>
+
+    <section class="step" id="monitoring-en-own">
+      <div class="step-head"><span class="step-num">03</span><h2>Your own checks</h2></div>
+      <p class="lede">For anything the app does not watch, ask Sparky for a scheduled check.</p>
+      <p>Example: <em>"every morning at 8, check the disk and tell me on Telegram if it is above 85%"</em>. It becomes a scheduled task (System → Advanced → Scheduled) that you can pause or delete.</p><div class="call watch"><span class="call-label">Delivery</span><p>Scheduled tasks deliver locally unless told otherwise. If a check never reaches your phone, ask Sparky to deliver it to Telegram.</p></div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="security">
+      
+      <span class="ch-part-n">Part 3</span>
+      <h2>Security</h2>
+      
+      <p>What protects the box, what you should switch on, and what this app is not built for.</p>
+    </div>
+    <div class="mpart-security">
+      <section class="step" id="security-en-model">
+      <div class="step-head"><span class="step-num">00</span><h2>The one rule</h2></div>
+      <p class="lede">This app is built for a home or office network you trust. It is not built to face the internet.</p>
+      <ul><li><strong>Never forward port 5555 on your router.</strong></li><li>To reach the box from outside, use Tailscale (System → Access from outside): private, encrypted, nothing opened on the router.</li><li>The crew can run commands and edit files on the box. Anyone who can sign in can make it do so — treat an account like a key to the box.</li></ul>
+    </section>
+
+    <section class="step" id="security-en-accounts">
+      <div class="step-head"><span class="step-num">01</span><h2>Accounts & sign-in</h2></div>
+      <p class="lede">Administration → Team Accounts.</p>
+      <ul><li><strong>Change the default password</strong> on first boot (the app shows a banner until you do).</li><li><strong>Free access</strong> lets an account sign in with just its username. Convenient on a trusted network; it is never allowed for the admin account. Turn it off for anyone else you would not hand the box to.</li><li>One account per person, so the activity log says who did what.</li><li>Repeated wrong passwords lock that address out: 5 failures → 1 minute, doubling up to 30 minutes.</li><li>Keep the recovery codes somewhere safe: they are the way back in if the password is lost.</li></ul>
+    </section>
+
+    <section class="step" id="security-en-network">
+      <div class="step-head"><span class="step-num">02</span><h2>Network</h2></div>
+      <p class="lede">Two switches, both in Administration.</p>
+      <ul><li><strong>LAN-only access:</strong> restricts the app to your local network with the box's firewall (ufw). It needs a one-time command run as root, which the card shows; it refuses a rule that would lock you out.</li><li><strong>Spark Agent:</strong> the helper that runs commands for the app listens only on the box itself (<code class="inline">127.0.0.1:9999</code>) and every command needs the install's token.</li><li>The app uses HTTPS with its own certificate; the browser warns once. That is expected on a private network.</li></ul>
+    </section>
+
+    <section class="step" id="security-en-secrets">
+      <div class="step-head"><span class="step-num">03</span><h2>Keys & passwords</h2></div>
+      <p class="lede">Where secrets live, and where they never appear.</p>
+      <div class="tablewrap"><table><thead><tr><th>Secret</th><th>Where it lives</th></tr></thead><tbody><tr><td>App tokens (HuggingFace, NGC, GitHub) and Credentials</td><td>The vault: encrypted in the app's data folder</td></tr><tr><td>Keys the crew uses (providers, mail, Telegram bot)</td><td><code class="inline">~/.hermes/.env</code> on the box</td></tr><tr><td>Backup passphrases</td><td>Each destination's settings; encrypted backups cannot be opened without them</td></tr></tbody></table></div><p>Tokens are not stored in recipe launch commands or returned by the app's API: they are replaced by a placeholder and put back only when a model is relaunched at boot. Credentials are never shown in the chat.</p><div class="call watch"><span class="call-label">If a key leaked</span><p>Treat any key seen in a log, a screenshot or a chat as compromised: rotate it at the provider, then paste the new one in System → Setup &amp; access.</p></div>
+    </section>
+
+    <section class="step" id="security-en-crew">
+      <div class="step-head"><span class="step-num">04</span><h2>What the crew may do</h2></div>
+      <p class="lede">Guardrails that are on by default.</p>
+      <ul><li><strong>Command approval</strong> (per agent, in the chat): asks you before a gated command runs. Off by default.</li><li><strong>Security tools</strong> run only against targets inside the active, human-approved scope (Connections → Security).</li><li><strong>Request policy</strong> warns and logs requests that look harmful; it can be set to block.</li><li>The crew can only <em>request</em> new skills or access — you approve them in the Dashboard.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/updates">← Updates &amp; releases</a></span>
+      <span></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">🩺 Salud, seguridad y problemas</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#troubleshooting-es">1. Resolución de problemas</a>
+        <ol>
+          
+          <li><a href="#troubleshooting-es-quick">Comprobación rápida</a></li>
+          
+          <li><a href="#troubleshooting-es-services">Los cuatro servicios</a></li>
+          
+          <li><a href="#troubleshooting-es-logs">Dónde están los logs</a></li>
+          
+          <li><a href="#troubleshooting-es-common">Fallos habituales y arreglos</a></li>
+          
+          <li><a href="#troubleshooting-es-network">Red</a></li>
+          
+          <li><a href="#troubleshooting-es-data">Cuando los datos parecen mal o perdidos</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#monitoring-es">2. Monitorización</a>
+        <ol>
+          
+          <li><a href="#monitoring-es-watched">Lo que se vigila por ti</a></li>
+          
+          <li><a href="#monitoring-es-where">Dónde mirar</a></li>
+          
+          <li><a href="#monitoring-es-numbers">Los números que importan</a></li>
+          
+          <li><a href="#monitoring-es-own">Tus propias comprobaciones</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#security-es">3. Seguridad y hardening</a>
+        <ol>
+          
+          <li><a href="#security-es-model">La regla</a></li>
+          
+          <li><a href="#security-es-accounts">Cuentas y acceso</a></li>
+          
+          <li><a href="#security-es-network">Red</a></li>
+          
+          <li><a href="#security-es-secrets">Claves y contraseñas</a></li>
+          
+          <li><a href="#security-es-crew">Qué puede hacer el equipo</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="is-current">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Salud, seguridad y problemas</h1>
+    <p class="ch-dek">Vigilar la caja, protegerla y arreglar lo que falla.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#troubleshooting-es">1. Resolución de problemas</a></li><li><a href="#monitoring-es">2. Monitorización</a></li><li><a href="#security-es">3. Seguridad y hardening</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="troubleshooting-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Resolución de problemas</h2>
+      
+      <p>Algo va mal: dónde mirar primero, los cuatro servicios, dónde está cada log y los fallos que de verdad pasan en esta caja.</p>
+    </div>
+    <div class="mpart-troubleshooting">
+      <section class="step" id="troubleshooting-es-quick">
+      <div class="step-head"><span class="step-num">00</span><h2>Comprobación rápida</h2></div>
+      <p class="lede">Dos minutos, de fuera hacia dentro. Para en lo primero que falle.</p>
+      <ol class="steps"><li><strong>¿Abre la app?</strong> Tu marcador (puerto 5555). Si el nombre no resuelve pero la IP sí, mira <em>Red</em> más abajo.</li><li><strong>¿Hay un modelo sirviendo?</strong> System → Brain muestra el modelo en marcha. Si tras un reinicio no hay ninguno, normalmente el arranque automático está apagado (System → Brain).</li><li><strong>¿Contesta Sparky?</strong> Manda "hola" en el chat. Si no contesta con un modelo arriba → el gateway de Hermes (abajo).</li><li><strong>¿Qué dice Setup?</strong> System → Setup &amp; access lista cada comprobación con lo que falta.</li><li><strong>Disco:</strong> <code class="inline">df -h ~</code> en la caja. Lo primero que falla con el disco lleno son las descargas de modelos y los backups.</li></ol>
+    </section>
+
+    <section class="step" id="troubleshooting-es-services">
+      <div class="step-head"><span class="step-num">01</span><h2>Los cuatro servicios</h2></div>
+      <p class="lede">Todo corre como servicios systemd <strong>de usuario</strong> en la caja (no hace falta sudo para verlos ni reiniciarlos).</p>
+      <div class="tablewrap"><table><thead><tr><th>Servicio</th><th>Qué es</th><th>Puerto</th><th>Ver / reiniciar</th></tr></thead><tbody><tr><td><code class="inline">spark-inference</code></td><td>Esta app (web + API)</td><td>5555</td><td><code class="inline">systemctl --user restart spark-inference</code></td></tr><tr><td><code class="inline">spark-agent</code></td><td>Ejecuta en la caja lo que pide la app: motores, descargas, ficheros</td><td>9999 (solo local)</td><td><code class="inline">systemctl --user status spark-agent</code></td></tr><tr><td><code class="inline">hermes-gateway</code></td><td>Sparky y el equipo (chat, Telegram, crons, kanban)</td><td>8642</td><td><code class="inline">systemctl --user status hermes-gateway</code></td></tr><tr><td>el modelo</td><td>El motor en marcha (contenedor docker o proceso nativo)</td><td>según receta (8000-8003…)</td><td><code class="inline">docker ps</code></td></tr></tbody></table></div><p><code class="inline">curl -sk https://localhost:5555/api/health</code> responde con la versión cuando la app está arriba.</p><div class="call fix"><span class="call-label">Reinicia la app de forma segura</span><p><code class="inline">systemctl --user restart spark-inference</code> (o <code class="inline">./run.sh --restart</code> desde la carpeta de la app). Nunca mates procesos de gunicorn por PID: matar el equivocado tira la app entera.</p></div>
+    </section>
+
+    <section class="step" id="troubleshooting-es-logs">
+      <div class="step-head"><span class="step-num">02</span><h2>Dónde están los logs</h2></div>
+      <p class="lede">Un log por capa. Lee el que corresponde al síntoma.</p>
+      <div class="tablewrap"><table><thead><tr><th>Síntoma</th><th>Leer</th></tr></thead><tbody><tr><td>La app no arranca o se reinicia sola</td><td><code class="inline">journalctl --user -u spark-inference -n 200</code> · la carpeta de la app <code class="inline">logs/run.log</code></td></tr><tr><td>Un modelo no arranca</td><td>Recipes → la receta → Logs (el log del lanzamiento, paso a paso). Después <code class="inline">docker logs &lt;container&gt;</code> o, en motores nativos (Basalt, DS4, llama.cpp), <code class="inline">~/spark-inference/spark-control/engines/&lt;engine&gt;/logs/&lt;recipe&gt;.log</code></td></tr><tr><td>Sparky no contesta / un turno se corta</td><td><code class="inline">~/.hermes/logs/agent.log</code> · <code class="inline">~/.hermes/logs/errors.log</code> · System → Trace para el turno en vivo</td></tr><tr><td>Un miembro del equipo (dev, research, …)</td><td><code class="inline">~/.hermes/profiles/&lt;role&gt;/logs/</code></td></tr><tr><td>Un backup falló</td><td>System → Backups (último resultado por destino)</td></tr><tr><td>Quién hizo qué y cuándo</td><td>Monitoring → Activity log</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="troubleshooting-es-common">
+      <div class="step-head"><span class="step-num">03</span><h2>Fallos habituales y arreglos</h2></div>
+      <p class="lede">Los que de verdad pasan en esta caja, y qué los arregla.</p>
+      <h3>Sparky no contesta y el modelo está arriba</h3><p>El gateway de Hermes perdió su servidor API (puerto 8642). System → Advanced → Crew &amp; identity → Gateway &amp; MCP → <strong>Repair</strong>. Si Sparky está a mitad de un turno, espera a que termine.</p><h3>Ningún modelo tras un reinicio</h3><p>El arranque automático está apagado, o el modelo nunca se lanzó desde la app (el comando se guarda en el primer lanzamiento). Actívalo en System → Brain, lanza el modelo una vez y vuelve a reiniciar.</p><h3>Un modelo falla por memoria o nunca queda listo</h3><p>La caja corre un modelo grande cada vez; dos a la vez no caben en sus 128 GB. Para el otro (el Model Switcher y el Inicio rápido lo hacen por ti) y vuelve a lanzar.</p><h3>Una descarga falla con 401 / gated</h3><p>El modelo necesita un token de HuggingFace, o no has aceptado su licencia en huggingface.co. Añade el token en System → Setup &amp; access.</p><h3>"Context overflow" en un modelo que debería tener sitio</h3><p>Hermes reserva 65.536 tokens de salida por petición. Un modelo servido con menos de ~65K de contexto da overflow incluso en un chat corto: sírvelo con más contexto.</p><h3>La página muestra "NetworkError" un momento</h3><p>La app se estaba reiniciando. Recarga; si se repite, mira en el log de la app si hay reinicios (un corte por memoria sale como "oom-kill" en el journal).</p><h3>"Database is locked"</h3><p>Dos escritores a la vez en la base de datos de la app. Reinicia la app; si sigue, comprueba que nada más (un script, otra copia de la app) la tenga abierta.</p><div class="call watch"><span class="call-label">Antes de reiniciar</span><p>Copia el error exacto y la hora. Los logs rotan; tras un reinicio la prueba puede desaparecer.</p></div>
+    </section>
+
+    <section class="step" id="troubleshooting-es-network">
+      <div class="step-head"><span class="step-num">04</span><h2>Red</h2></div>
+      <p class="lede">La app está arriba pero no llegas a ella.</p>
+      <ul><li><strong>El nombre <code class="inline">.local</code> deja de resolver a ratos:</strong> casi siempre la caja se cayó del Wi-Fi (muchos routers echan a los clientes inactivos). Usa cable de red, o la dirección de Tailscale (System → Access from outside), que sigue funcionando.</li><li><strong>Cambió la IP:</strong> la caja recibe la dirección del router (DHCP). Resérvale una en el router, o usa el nombre / Tailscale.</li><li><strong>Firewall:</strong> la caja usa <code class="inline">ufw</code>. El puerto 5555 tiene que estar abierto a tu LAN.</li><li><strong>Aviso de certificado en el navegador:</strong> la app usa su propio certificado. Acéptalo una vez por navegador.</li></ul>
+    </section>
+
+    <section class="step" id="troubleshooting-es-data">
+      <div class="step-head"><span class="step-num">05</span><h2>Cuando los datos parecen mal o perdidos</h2></div>
+      <p class="lede">No repares a mano primero: restaura.</p>
+      <ul><li>Los datos de la app son la carpeta <code class="inline">instance/</code> (base de datos, ajustes, vault cifrado). Los de Sparky son <code class="inline">~/.hermes</code> más la carpeta de Works.</li><li>Administration → Backups → <strong>Restore all</strong> recupera ambos de un snapshot, tras comprobar que abre y guardando antes una copia de seguridad del estado actual.</li><li>Para comprobar la base de datos sin tocarla: <code class="inline">sqlite3 instance/database.db "PRAGMA integrity_check;"</code> → <code class="inline">ok</code>.</li></ul>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="monitoring-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Monitorización</h2>
+      
+      <p>Lo que la app ya vigila por ti, dónde mirar cuando quieres comprobarlo tú, y los pocos números que importan en esta caja.</p>
+    </div>
+    <div class="mpart-monitoring">
+      <section class="step" id="monitoring-es-watched">
+      <div class="step-head"><span class="step-num">00</span><h2>Lo que se vigila por ti</h2></div>
+      <p class="lede">No hace falta configurar avisos para esto: vienen activados y llegan a la lista "Needs you" del Dashboard y, si Telegram está conectado, al móvil.</p>
+      <div class="tablewrap"><table><thead><tr><th>Aviso</th><th>Cuándo</th></tr></thead><tbody><tr><td>Tarea terminada / fallida</td><td>Termina un turno largo de chat, una tarea del Kanban o una delegación</td></tr><tr><td>Atasco</td><td>Una tarea o delegación lleva más de 20 minutos sin actividad (una vez por episodio)</td></tr><tr><td>Bucle de herramientas</td><td>Un worker repite la misma llamada; se avisa a Sparky antes del límite</td></tr><tr><td>Backup</td><td>Falló un backup o uno de sus destinos (System → Backups muestra el último resultado)</td></tr><tr><td>Actualizaciones</td><td>Hay una actualización de la caja (GB10) o de Hermes</td></tr><tr><td>Tamaño de memoria</td><td>El fichero de memoria de un agente se acerca a su límite</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="monitoring-es-where">
+      <div class="step-head"><span class="step-num">01</span><h2>Dónde mirar</h2></div>
+      <p class="lede">Un sitio por pregunta.</p>
+      <div class="tablewrap"><table><thead><tr><th>Pregunta</th><th>Abrir</th></tr></thead><tbody><tr><td>¿Está bien la caja ahora?</td><td>System → Advanced → Monitoring (rendimiento, activity log, auditoría de agentes, gateway)</td></tr><tr><td>¿Qué hace Sparky en este momento?</td><td>System → Trace (el turno en vivo y los subagentes que lanzó)</td></tr><tr><td>¿Cómo se comporta un modelo?</td><td>System → Model Lens</td></tr><tr><td>¿Qué me espera?</td><td>El Dashboard (Needs you, In progress, Done)</td></tr><tr><td>¿Quién cambió qué?</td><td>Monitoring → Activity log</td></tr><tr><td>¿Qué herramientas y skills se usan?</td><td>Monitoring → Agent audit</td></tr></tbody></table></div>
+    </section>
+
+    <section class="step" id="monitoring-es-numbers">
+      <div class="step-head"><span class="step-num">02</span><h2>Los números que importan</h2></div>
+      <p class="lede">El GB10 tiene 128 GB de memoria compartida entre CPU y GPU. Casi todos los problemas empiezan por la memoria o el disco.</p>
+      <ul><li><strong>Memoria:</strong> un modelo grande usa casi toda — es normal. Dos modelos grandes a la vez no caben. Compruébalo con <code class="inline">free -g</code> o <code class="inline">nvidia-smi</code>.</li><li><strong>Disco:</strong> los modelos (a menudo 20–110 GB cada uno) y las imágenes de Docker lo llenan. Deja 50 GB libres; <code class="inline">df -h ~</code>. Libera espacio en Recipes → Image Maintenance.</li><li><strong>Velocidad:</strong> los tokens por segundo de cada receta se miden en Benchmark y salen en la tabla de modelos probados. Una caída repentina suele significar que otra cosa usa la GPU.</li><li><strong>Contenedores:</strong> <code class="inline">docker ps</code> y <code class="inline">docker stats --no-stream</code> muestran qué corre y cuánto usa.</li></ul>
+    </section>
+
+    <section class="step" id="monitoring-es-own">
+      <div class="step-head"><span class="step-num">03</span><h2>Tus propias comprobaciones</h2></div>
+      <p class="lede">Para lo que la app no vigila, pide a Sparky una comprobación programada.</p>
+      <p>Ejemplo: <em>"cada mañana a las 8, mira el disco y avísame por Telegram si pasa del 85%"</em>. Se convierte en una tarea programada (System → Advanced → Scheduled) que puedes pausar o borrar.</p><div class="call watch"><span class="call-label">Entrega</span><p>Las tareas programadas entregan en local si no se indica otra cosa. Si una comprobación nunca llega al móvil, pide a Sparky que la entregue por Telegram.</p></div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="security-es">
+      
+      <span class="ch-part-n">Parte 3</span>
+      <h2>Seguridad</h2>
+      
+      <p>Qué protege la caja, qué conviene activar y para qué no está hecha esta app.</p>
+    </div>
+    <div class="mpart-security">
+      <section class="step" id="security-es-model">
+      <div class="step-head"><span class="step-num">00</span><h2>La regla</h2></div>
+      <p class="lede">Esta app está hecha para una red de casa u oficina de confianza. No está hecha para estar expuesta a internet.</p>
+      <ul><li><strong>Nunca abras el puerto 5555 en el router.</strong></li><li>Para llegar a la caja desde fuera, usa Tailscale (System → Access from outside): privado, cifrado y sin abrir nada en el router.</li><li>El equipo puede ejecutar comandos y editar ficheros en la caja. Quien pueda entrar puede pedírselo: trata una cuenta como una llave de la caja.</li></ul>
+    </section>
+
+    <section class="step" id="security-es-accounts">
+      <div class="step-head"><span class="step-num">01</span><h2>Cuentas y acceso</h2></div>
+      <p class="lede">Administration → Team Accounts.</p>
+      <ul><li><strong>Cambia la contraseña por defecto</strong> en el primer arranque (la app muestra un aviso hasta que lo hagas).</li><li><strong>Acceso libre</strong> permite entrar solo con el nombre de usuario. Cómodo en una red de confianza; nunca se permite en la cuenta admin. Quítalo a cualquiera a quien no darías la caja.</li><li>Una cuenta por persona, para que el activity log diga quién hizo qué.</li><li>Las contraseñas erróneas repetidas bloquean esa dirección: 5 fallos → 1 minuto, doblando hasta 30 minutos.</li><li>Guarda los códigos de recuperación en un sitio seguro: son la forma de volver a entrar si se pierde la contraseña.</li></ul>
+    </section>
+
+    <section class="step" id="security-es-network">
+      <div class="step-head"><span class="step-num">02</span><h2>Red</h2></div>
+      <p class="lede">Dos interruptores, los dos en Administration.</p>
+      <ul><li><strong>Acceso solo LAN:</strong> limita la app a tu red local con el firewall de la caja (ufw). Necesita un comando como root una sola vez, que la tarjeta muestra; rechaza una regla que te dejaría fuera.</li><li><strong>Spark Agent:</strong> el ayudante que ejecuta comandos para la app solo escucha en la propia caja (<code class="inline">127.0.0.1:9999</code>) y cada comando necesita el token de la instalación.</li><li>La app usa HTTPS con su propio certificado; el navegador avisa una vez. Es lo normal en una red privada.</li></ul>
+    </section>
+
+    <section class="step" id="security-es-secrets">
+      <div class="step-head"><span class="step-num">03</span><h2>Claves y contraseñas</h2></div>
+      <p class="lede">Dónde viven los secretos y dónde no aparecen nunca.</p>
+      <div class="tablewrap"><table><thead><tr><th>Secreto</th><th>Dónde vive</th></tr></thead><tbody><tr><td>Tokens de la app (HuggingFace, NGC, GitHub) y Credentials</td><td>El vault: cifrado en la carpeta de datos de la app</td></tr><tr><td>Claves que usa el equipo (proveedores, correo, bot de Telegram)</td><td><code class="inline">~/.hermes/.env</code> en la caja</td></tr><tr><td>Contraseñas de los backups</td><td>Los ajustes de cada destino; un backup cifrado no se abre sin ella</td></tr></tbody></table></div><p>Los tokens no se guardan en los comandos de lanzamiento de las recetas ni los devuelve la API de la app: se sustituyen por un marcador y solo se ponen al relanzar un modelo en el arranque. Las credenciales nunca se muestran en el chat.</p><div class="call watch"><span class="call-label">Si se filtró una clave</span><p>Da por comprometida cualquier clave vista en un log, una captura o un chat: rótala en el proveedor y pega la nueva en System → Setup &amp; access.</p></div>
+    </section>
+
+    <section class="step" id="security-es-crew">
+      <div class="step-head"><span class="step-num">04</span><h2>Qué puede hacer el equipo</h2></div>
+      <p class="lede">Protecciones que vienen activadas.</p>
+      <ul><li><strong>Aprobación de comandos</strong> (por agente, en el chat): te pregunta antes de ejecutar un comando protegido. Apagada por defecto.</li><li><strong>Las herramientas de seguridad</strong> solo actúan sobre objetivos dentro del alcance activo aprobado por una persona (Connections → Security).</li><li><strong>La política de peticiones</strong> avisa y registra las peticiones que parecen dañinas; se puede poner en modo bloquear.</li><li>El equipo solo puede <em>pedir</em> skills o accesos nuevos: tú los apruebas en el Dashboard.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/updates">← Actualizaciones y versiones</a></span>
+      <span></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

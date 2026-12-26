@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek-V4-Flash (DS4 Original + DSpark) — Tested Model</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+<style>
+:root {
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+}
+
+        /* No stray blinking caret on this read-only page (no inputs here). */
+        :root { caret-color: transparent; }
+
+  :root {
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  code, .mono, kbd { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12; }
+  a { color: var(--primary); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .langbar {
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+  .langbar button {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: var(--text-sm); border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+  }
+  .langbar button.active { background: var(--primary); color: var(--surface); }
+
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1460px; margin: 0 auto; }
+  .toc { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line); }
+  .toc-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: var(--text-xl); margin: 0 0 2px 0; }
+  .toc-brand .dot { color: var(--primary); }
+  .toc-sub { margin: 0 0 26px 0; font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .toc li a { display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-lg); padding: 7px 8px; border-radius: 5px; }
+  .toc li a:hover { background: var(--surface-2); color: var(--ink); }
+  .toc li a .n { font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); color: var(--primary); min-width: 1.4em; }
+  .toc .back { display: inline-block; margin-bottom: 20px; font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-md); color: var(--muted); text-decoration: none; }
+
+  main { padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0; }
+  .eyebrow { display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--text-xs); font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px; }
+  h1.title { font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0; }
+  .dek { max-width: 84ch; color: var(--muted); font-size: var(--text-xl); margin: 0 0 44px 0; }
+
+  section.step { max-width: 94ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px; }
+  section.step:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+  .step-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .step-num { font-family: 'JetBrains Mono', monospace; font-size: var(--text-lg); color: var(--primary); font-weight: 500; }
+  h2 { font-size: 1.65rem; margin: 0; }
+  p { margin: 0 0 16px 0; }
+  .lede { color: var(--muted); font-size: var(--text-lg); margin-bottom: 22px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto; }
+  .panel .cap { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--text-2xs); color: var(--muted); margin-bottom: 8px; }
+  .panel pre { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: var(--text-sm); line-height: 1.55; white-space: pre; color: var(--ink); }
+  code.inline { background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em; }
+
+  .tablewrap { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--text-lg); font-family: 'Source Serif 4', serif; }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td.k { color: var(--muted); white-space: nowrap; }
+  td code { font-size: 0.85em; word-break: break-word; }
+  td.val { font-family: 'JetBrains Mono', monospace; color: var(--ok); font-weight: 500; white-space: nowrap; }
+
+  .metrics { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+  .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-width: 130px; }
+  .metric .v { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+  .metric .k { font-size: var(--text-xs); color: var(--muted); margin-top: 2px; }
+
+  .call { border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: var(--text-lg); }
+  .call.fix { background: var(--ok-soft); }
+  .call.watch { background: var(--warn-soft); }
+  .call .call-label { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: var(--text-xs); font-weight: 700; display: block; margin-bottom: 5px; }
+  .call.fix .call-label { color: var(--ok); }
+  .call.watch .call-label { color: var(--warn); }
+  .call p:last-child { margin-bottom: 0; }
+
+  footer.doc { max-width: 72ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+
+
+<div id="doc-en" class="lang-doc">
+
+<div class="shell">
+  <nav class="toc">
+    <a class="back" href="/spark-inference/manuals/">← Manuals</a>
+    <p class="toc-brand">Tested Model<span class="dot">·</span></p>
+    <p class="toc-sub">Spark Inference / Hermes Agent</p>
+    <ol>
+      <li><a href="#en-glance"><span class="n">00</span> At a glance</a></li>
+      <li><a href="#en-config"><span class="n">01</span> Configuration</a></li>
+      
+      <li><a href="#en-results"><span class="n">03</span> Measured results</a></li>
+      <li><a href="#en-notes"><span class="n">04</span> Notes</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">Tested Model · DS4 (Original - antirez)</span>
+    <h1 class="title">DeepSeek-V4-Flash (DS4 Original + DSpark)</h1>
+    <p class="dek">DeepSeek-V4-Flash (IQ2XXS GGUF) on the ORIGINAL antirez DS4 engine (DwarfStar), with DSpark speculative decoding via the shared support drafter. A low-active-params MoE, so ~20.6 tok/s single-stream despite the 81GB checkpoint. Native tool calling and it SEPARATES reasoning into reasoning_content. Sibling of the Entrpi Fork entry (same model, ~21) - DSpark is the Original&#39;s speculative path.</p>
+
+    
+    <section class="step" id="en-glance">
+      <div class="step-head"><span class="step-num">00</span><h2>At a glance</h2></div>
+      <div class="tablewrap"><table><tbody>
+        
+        <tr><td class="k">Model</td><td>DeepSeek-V4-Flash-IQ2XXS-w2Q2K-... (served as deepseek-v4-flash) + DSpark support GGUF</td></tr>
+        
+        <tr><td class="k">Engine</td><td>DS4 (Original - antirez) - ds4-server / DwarfStar, native (systemd --user scope), not Docker</td></tr>
+        
+        <tr><td class="k">Hardware</td><td>A single NVIDIA DGX Spark (GB10) - CUDA sm_121, unified memory</td></tr>
+        
+        <tr><td class="k">Architecture</td><td>DeepSeek-V4-Flash MoE (few active params/token) - why it clears ~20 tok/s at IQ2XXS</td></tr>
+        
+        <tr><td class="k">Quantization</td><td>IQ2XXS (w2Q2K, AProjQ8/SExpQ8/OutQ8) GGUF, ~81GB + DSpark support ~5.8GB</td></tr>
+        
+        <tr><td class="k">Usable context</td><td>262,144 tokens (-c 262144)</td></tr>
+        
+        <tr><td class="k">Served on</td><td>Port 8003 (OpenAI-compatible /v1)</td></tr>
+        
+      </tbody></table></div>
+    </section>
+    
+
+    
+    <section class="step" id="en-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Configuration</h2></div>
+      <p class="lede">The exact command that serves it. HF_TOKEN is a placeholder — use your own.</p>
+      <div class="panel">
+        <p class="cap">Launch command</p>
+        <pre># ds4-server (Original antirez / DwarfStar) run natively under a systemd
+# --user scope. DSpark speculative decoding via the shared support drafter -
+# on THIS build the flags are: --mtp is a boolean, the support GGUF goes to
+# --mtp-model, and --dspark enables it (the flags drift on the rolling main -
+# re-check `ds4-server --help runtime` if a launch prints usage and exits):
+ds4-server \
+  --host 0.0.0.0 --port 8003 \
+  -c 262144 \
+  -m .../models/ds4/DeepSeek-V4-Flash-IQ2XXS-...-0731.gguf \
+  --mtp-model .../models/ds4/DeepSeek-V4-Flash-DSpark-support-0731.gguf \
+  --dspark</pre>
+      </div>
+      
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flag</th><th>Why</th></tr></thead>
+        <tbody>
+          
+          <tr><td><code>--mtp-model FILE --dspark</code></td><td>DSpark speculative decoding on the Original build. --mtp-model points at the DSpark support GGUF; --dspark enables decode with it. NOTE the flag drift: an older build took `--mtp FILE`; the current one made --mtp a bare boolean and moved the file to --mtp-model, so `--mtp FILE` now fails with &#39;unknown option: &lt;path&gt;&#39; and the model never loads. Re-verify with `--help runtime` after any DS4 update.</td></tr>
+          
+          <tr><td><code>-c 262144</code></td><td>Allocated context. DS4 supports very long context; 262K here clears Hermes&#39; 64K-per-turn minimum with wide margin.</td></tr>
+          
+          <tr><td><code>native (systemd --user scope), not Docker</code></td><td>DS4 is a native binary built from source (CUDA sm_121), launched under a systemd --user scope with MemoryMax=infinity so the ~81GB load doesn&#39;t fight spark-agent&#39;s own 2GB cgroup. Loads in ~40-90s (direct-I/O repack of the IQ2XXS tensors).</td></tr>
+          
+        </tbody>
+      </table></div>
+      
+    </section>
+    
+
+    
+
+    
+    <section class="step" id="en-results">
+      <div class="step-head"><span class="step-num">03</span><h2>Measured results</h2></div>
+      <p class="lede">Real numbers from the Benchmark on a single NVIDIA DGX Spark (GB10) — re-run it on your own box before trusting them elsewhere.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>What</th><th>Result</th><th>Note</th></tr></thead>
+        <tbody>
+          
+          <tr><td class="k">Generation speed</td><td class="val">20.6 tok/s</td><td>Single-stream, measured live 2026-09-14: median 20.6 tok/s over 5 x 400-token runs (avg 18.8 pulled down by one 10.7 outlier; 4 of 5 were 20.3-21.6). Essentially the same as the Entrpi Fork (21.0) - same MoE checkpoint, DSpark vs the Fork&#39;s auto MTP. DSpark acceptance can dip on a run (the outlier), so median is the honest figure.</td></tr>
+          
+          <tr><td class="k">Reasoning</td><td class="val">separated</td><td>Returned 1066 chars of reasoning_content, cleanly separated from the answer - like Atlas, and unlike the vLLM/SGLang/Ollama/NIM path for the Qwen models. DS4&#39;s DwarfStar handles the thinking channel.</td></tr>
+          
+          <tr><td class="k">Tool calling</td><td class="val">OK</td><td>get_weather({city:&#39;Madrid&#39;}) parsed correctly.</td></tr>
+          
+          <tr><td class="k">Usable context</td><td class="val">262K</td><td>Served at -c 262144.</td></tr>
+          
+        </tbody>
+      </table></div>
+    </section>
+    
+
+    
+    <section class="step" id="en-notes">
+      <div class="step-head"><span class="step-num">04</span><h2>Notes</h2></div>
+      <div class="call fix"><span class="call-label">Verdict</span><p>The Original antirez DS4 with DSpark lands right alongside the Entrpi Fork (~20.6 vs 21.0) on the same DeepSeek-V4-Flash MoE - the win is the low-active-params architecture, not the fork. It also separates reasoning cleanly. The one operational trap is flag drift: DS4 is a rolling `main` with no tags, so its CLI names change and periodically break the launch - the DSpark support GGUF is currently passed via --mtp-model (was --mtp), fixed in the app 2026-09-14. Below the top MoEs on raw speed (NIM Nemotron 55, Flash-Next 37) but a strong, stable option once the flags are right.</p></div>
+    </section>
+    
+
+    <footer class="doc">Spark Inference · Tested Model · DeepSeek-V4-Flash (DS4 Original + DSpark)</footer>
+  </main>
+</div>
+</div>
+<div id="doc-es" class="lang-doc" hidden>
+
+<div class="shell">
+  <nav class="toc">
+    <a class="back" href="/spark-inference/manuals/">← Manuals</a>
+    <p class="toc-brand">Modelo probado<span class="dot">·</span></p>
+    <p class="toc-sub">Spark Inference / Hermes Agent</p>
+    <ol>
+      <li><a href="#es-glance"><span class="n">00</span> Vista rápida</a></li>
+      <li><a href="#es-config"><span class="n">01</span> Configuración</a></li>
+      
+      <li><a href="#es-results"><span class="n">03</span> Resultados medidos</a></li>
+      <li><a href="#es-notes"><span class="n">04</span> Notas</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <span class="eyebrow">Modelo probado · DS4 (Original - antirez)</span>
+    <h1 class="title">DeepSeek-V4-Flash (DS4 Original + DSpark)</h1>
+    <p class="dek">DeepSeek-V4-Flash (GGUF IQ2XXS) en el engine DS4 ORIGINAL de antirez (DwarfStar), con decodificacion especulativa DSpark via el drafter de soporte compartido. Un MoE de pocos parametros activos, asi que ~20,6 tok/s single-stream pese al checkpoint de 81GB. Tool calling nativo y SEPARA el razonamiento en reasoning_content. Hermano de la entrada del Fork Entrpi (mismo modelo, ~21) - DSpark es la via especulativa del Original.</p>
+
+    
+    <section class="step" id="es-glance">
+      <div class="step-head"><span class="step-num">00</span><h2>Vista rápida</h2></div>
+      <div class="tablewrap"><table><tbody>
+        
+        <tr><td class="k">Modelo</td><td>DeepSeek-V4-Flash-IQ2XXS-w2Q2K-... (served as deepseek-v4-flash) + DSpark support GGUF</td></tr>
+        
+        <tr><td class="k">Engine</td><td>DS4 (Original - antirez) - ds4-server / DwarfStar, native (systemd --user scope), not Docker</td></tr>
+        
+        <tr><td class="k">Hardware</td><td>Una sola NVIDIA DGX Spark (GB10) - CUDA sm_121, memoria unificada</td></tr>
+        
+        <tr><td class="k">Arquitectura</td><td>MoE DeepSeek-V4-Flash (pocos params activos/token) - por eso pasa de ~20 tok/s en IQ2XXS</td></tr>
+        
+        <tr><td class="k">Cuantización</td><td>IQ2XXS (w2Q2K, AProjQ8/SExpQ8/OutQ8) GGUF, ~81GB + DSpark support ~5.8GB</td></tr>
+        
+        <tr><td class="k">Contexto usable</td><td>262,144 tokens (-c 262144)</td></tr>
+        
+        <tr><td class="k">Servido en</td><td>Port 8003 (OpenAI-compatible /v1)</td></tr>
+        
+      </tbody></table></div>
+    </section>
+    
+
+    
+    <section class="step" id="es-config">
+      <div class="step-head"><span class="step-num">01</span><h2>Configuración</h2></div>
+      <p class="lede">El comando exacto que lo sirve. HF_TOKEN es un placeholder — usa el tuyo.</p>
+      <div class="panel">
+        <p class="cap">Comando de arranque</p>
+        <pre># ds4-server (Original antirez / DwarfStar) run natively under a systemd
+# --user scope. DSpark speculative decoding via the shared support drafter -
+# on THIS build the flags are: --mtp is a boolean, the support GGUF goes to
+# --mtp-model, and --dspark enables it (the flags drift on the rolling main -
+# re-check `ds4-server --help runtime` if a launch prints usage and exits):
+ds4-server \
+  --host 0.0.0.0 --port 8003 \
+  -c 262144 \
+  -m .../models/ds4/DeepSeek-V4-Flash-IQ2XXS-...-0731.gguf \
+  --mtp-model .../models/ds4/DeepSeek-V4-Flash-DSpark-support-0731.gguf \
+  --dspark</pre>
+      </div>
+      
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flag</th><th>Por qué</th></tr></thead>
+        <tbody>
+          
+          <tr><td><code>--mtp-model FILE --dspark</code></td><td>Decodificacion especulativa DSpark en el build Original. --mtp-model apunta al GGUF de soporte DSpark; --dspark habilita el decode con el. OJO al drift de flags: un build antiguo usaba `--mtp FILE`; el actual hizo --mtp booleano y movio el fichero a --mtp-model, asi que `--mtp FILE` ahora falla con &#39;unknown option: &lt;path&gt;&#39; y el modelo no carga. Re-verifica con `--help runtime` tras cualquier update de DS4.</td></tr>
+          
+          <tr><td><code>-c 262144</code></td><td>Contexto asignado. DS4 soporta contexto muy largo; 262K aqui supera el minimo de 64K por turno de Hermes con amplio margen.</td></tr>
+          
+          <tr><td><code>native (systemd --user scope), not Docker</code></td><td>DS4 es un binario nativo compilado desde fuente (CUDA sm_121), lanzado en un scope systemd --user con MemoryMax=infinity para que la carga de ~81GB no pelee con el cgroup de 2GB del spark-agent. Carga en ~40-90s (repack direct-I/O de los tensores IQ2XXS).</td></tr>
+          
+        </tbody>
+      </table></div>
+      
+    </section>
+    
+
+    
+
+    
+    <section class="step" id="es-results">
+      <div class="step-head"><span class="step-num">03</span><h2>Resultados medidos</h2></div>
+      <p class="lede">Números reales del Benchmark en una sola NVIDIA DGX Spark (GB10) — vuelve a lanzarlo en tu propia máquina antes de fiarte en otra parte.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Qué</th><th>Resultado</th><th>Nota</th></tr></thead>
+        <tbody>
+          
+          <tr><td class="k">Velocidad de generación</td><td class="val">20.6 tok/s</td><td>Single-stream, medido en vivo 2026-09-14: mediana 20,6 tok/s en 5 x 400 tokens (avg 18,8 arrastrado por un outlier de 10,7; 4 de 5 fueron 20,3-21,6). Practicamente igual que el Fork Entrpi (21,0) - mismo checkpoint MoE, DSpark frente al MTP automatico del Fork. La aceptacion de DSpark puede caer en algun run (el outlier), asi que la mediana es la cifra honesta.</td></tr>
+          
+          <tr><td class="k">Razonamiento</td><td class="val">separated</td><td>Devolvio 1066 chars de reasoning_content, separado limpiamente de la respuesta - como Atlas, y a diferencia de la via vLLM/SGLang/Ollama/NIM para los modelos Qwen. El DwarfStar de DS4 gestiona el canal de pensamiento.</td></tr>
+          
+          <tr><td class="k">Tool calling</td><td class="val">OK</td><td>get_weather({city:&#39;Madrid&#39;}) parseado correctamente.</td></tr>
+          
+          <tr><td class="k">Contexto usable</td><td class="val">262K</td><td>Servido con -c 262144.</td></tr>
+          
+        </tbody>
+      </table></div>
+    </section>
+    
+
+    
+    <section class="step" id="es-notes">
+      <div class="step-head"><span class="step-num">04</span><h2>Notas</h2></div>
+      <div class="call fix"><span class="call-label">Veredicto</span><p>El DS4 Original de antirez con DSpark queda justo al lado del Fork Entrpi (~20,6 vs 21,0) en el mismo MoE DeepSeek-V4-Flash - la ventaja es la arquitectura de pocos params activos, no el fork. Ademas separa el razonamiento limpiamente. La unica trampa operativa es el drift de flags: DS4 es un `main` rodante sin tags, asi que sus nombres de CLI cambian y rompen el launch periodicamente - el GGUF de soporte DSpark se pasa ahora via --mtp-model (era --mtp), corregido en la app 2026-09-14. Por debajo de los MoE top en velocidad bruta (NIM Nemotron 55, Flash-Next 37) pero una opcion solida y estable una vez los flags son correctos.</p></div>
+    </section>
+    
+
+    <footer class="doc">Spark Inference · Modelo probado · DeepSeek-V4-Flash (DS4 Original + DSpark)</footer>
+  </main>
+</div>
+</div>
+
+<script>
+  function setDocLang(lang) {
+    const isEs = lang === 'es';
+    document.getElementById('doc-es').hidden = !isEs;
+    document.getElementById('doc-en').hidden = isEs;
+    document.getElementById('lang-btn-es').classList.toggle('active', isEs);
+    document.getElementById('lang-btn-en').classList.toggle('active', !isEs);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('testedModelLang', lang); } catch (e) {}
+  }
+  // English is the default: anything other than an explicit, current Spanish
+  // choice opens in English.
+  let initialLang = 'en';
+  try { initialLang = localStorage.getItem('testedModelLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+</script>
+</body>
+</html>

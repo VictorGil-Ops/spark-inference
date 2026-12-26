@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup, restore &amp; clean install — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-backup {  caret-color: transparent;  }
+.mpart-backup { 
+    --bg:var(--doc-eef0f1); --surface:var(--doc-ffffff); --surface-2:var(--doc-e4e7e8); --ink:var(--doc-1b1f22); --muted:var(--doc-5b6368);
+    --line:var(--doc-d4d8da); --accent:var(--doc-256f6a); --accent-soft:var(--doc-e2eeed); --ok:var(--doc-3f7a52); --ok-soft:var(--doc-e5f0e7);
+    --warn:var(--doc-a15b1f); --warn-soft:var(--doc-f5e9dc); --crit:var(--doc-a13d34); --crit-soft:var(--doc-f5e3e0);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-backup { 
+    --bg:var(--doc-14171a); --surface:var(--doc-1b2024); --surface-2:var(--doc-232a2e); --ink:var(--doc-e7eaea); --muted:var(--doc-97a3a6);
+    --line:var(--doc-2b3236); --accent:var(--doc-5fc2b9); --accent-soft:var(--doc-1d3634); --ok:var(--doc-78c294); --ok-soft:var(--doc-1c3322);
+    --warn:var(--doc-e0a05a); --warn-soft:var(--doc-3a2c19); --crit:var(--doc-e2837a); --crit-soft:var(--doc-3a201d);  } }
+:root[data-theme="dark"] .mpart-backup { 
+    --bg:var(--doc-14171a); --surface:var(--doc-1b2024); --surface-2:var(--doc-232a2e); --ink:var(--doc-e7eaea); --muted:var(--doc-97a3a6);
+    --line:var(--doc-2b3236); --accent:var(--doc-5fc2b9); --accent-soft:var(--doc-1d3634); --ok:var(--doc-78c294); --ok-soft:var(--doc-1c3322);
+    --warn:var(--doc-e0a05a); --warn-soft:var(--doc-3a2c19); --crit:var(--doc-e2837a); --crit-soft:var(--doc-3a201d);  }
+.mpart-backup * {  box-sizing: border-box;  }
+.mpart-backup {  margin:0; background:var(--bg); color:var(--ink); font-family:"Source Serif 4",Georgia,serif; line-height:1.6;  }
+.mpart-backup .langbar {  position:fixed; top:14px; right:18px; z-index:40; display:flex; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:4px; box-shadow:0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-backup .langbar button {  font-family:"Barlow Condensed",sans-serif; font-weight:600; letter-spacing:.04em; font-size:.82rem; border:none; background:transparent; color:var(--muted); padding:6px 14px; border-radius:100px; cursor:pointer;  }
+.mpart-backup .langbar button.active {  background:var(--primary); color:var(--surface);  }
+.mpart-backup .shell {  display:grid; grid-template-columns:230px minmax(0,1fr); gap:36px; max-width:1060px; margin:0 auto; padding:40px 24px 80px;  }
+.mpart-backup .toc {  position:sticky; top:24px; align-self:start; font-family:"Barlow Condensed",sans-serif;  }
+.mpart-backup .toc-brand {  font-size:1.15rem; font-weight:700; color:var(--primary); margin:0; letter-spacing:.02em;  }
+.mpart-backup .toc-brand .dot {  opacity:.5; margin:0 4px;  }
+.mpart-backup .toc-sub {  font-size:.78rem; color:var(--muted); margin:2px 0 14px; text-transform:uppercase; letter-spacing:.12em;  }
+.mpart-backup .toc ol {  list-style:none; margin:0; padding:0;  }
+.mpart-backup .toc li a {  display:flex; gap:8px; padding:5px 0; color:var(--muted); text-decoration:none;  }
+.mpart-backup .toc li a:hover {  color:var(--primary);  }
+.mpart-backup .toc .n {  color:var(--primary); font-variant-numeric:tabular-nums; font-weight:600;  }
+.mpart-backup .eyebrow {  font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:.8rem; color:var(--primary); font-weight:600;  }
+.mpart-backup .title {  font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; margin:.1em 0 .1em; line-height:1.05;  }
+.mpart-backup .dek {  font-size:1.08rem; color:var(--muted); margin:0 0 26px; max-width:60ch;  }
+.mpart-backup .step {  border-top:1px solid var(--line); padding-top:22px; margin-top:26px;  }
+.mpart-backup .step-head {  display:flex; align-items:baseline; gap:12px;  }
+.mpart-backup .step-num {  font-family:"Barlow Condensed",sans-serif; font-variant-numeric:tabular-nums; font-size:1.05rem; font-weight:700; color:var(--primary);  }
+.mpart-backup .step h2 {  font-family:"Barlow Condensed",sans-serif; font-size:1.6rem; font-weight:600; margin:0 0 8px;  }
+.mpart-backup .lede {  font-size:1.03rem;  }
+.mpart-backup p {  margin:.5em 0;  }
+.mpart-backup code.inline, .mpart-backup code {  font-family:"JetBrains Mono",monospace; font-size:.86em; background:var(--surface-2); padding:1px 5px; border-radius:4px;  }
+.mpart-backup pre {  background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; font-family:"JetBrains Mono",monospace; font-size:.84rem; line-height:1.55;  }
+.mpart-backup ul, .mpart-backup ol.steps {  padding-left:20px;  }
+.mpart-backup li {  margin:.28em 0;  }
+.mpart-backup .tablewrap {  overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:12px 0;  }
+.mpart-backup table {  width:100%; border-collapse:collapse; font-family:"Barlow Condensed",sans-serif; font-size:.98rem;  }
+.mpart-backup th, .mpart-backup td {  text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top;  }
+.mpart-backup th {  background:var(--surface-2); font-weight:600;  }
+.mpart-backup tr:last-child td {  border-bottom:none;  }
+.mpart-backup .callout {  border-left:4px solid var(--primary); background:var(--accent-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0;  }
+.mpart-backup .callout.warn {  border-color:var(--warn); background:var(--warn-soft);  }
+.mpart-backup .callout.crit {  border-color:var(--crit); background:var(--crit-soft);  }
+.mpart-backup .callout.ok {  border-color:var(--ok); background:var(--ok-soft);  }
+.mpart-backup .callout strong {  font-family:"Barlow Condensed",sans-serif; letter-spacing:.02em;  }
+@media (max-width:820px) { .mpart-backup .shell {  grid-template-columns:1fr;  }
+.mpart-backup .toc {  position:static;  } }
+
+.mpart-purge {  caret-color: transparent;  }
+.mpart-purge { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-purge { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-purge { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-purge * {  box-sizing: border-box;  }
+.mpart-purge, .mpart-purge {  margin: 0; background: var(--bg);  }
+.mpart-purge {  color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-purge code, .mpart-purge .mono, .mpart-purge kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-purge h1, .mpart-purge h2, .mpart-purge h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-purge a {  color: var(--primary);  }
+.mpart-purge a:focus-visible, .mpart-purge button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-purge .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-purge .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: 0.82rem; border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-purge .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-purge .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-purge .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-purge .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-purge .toc-brand .dot {  color: var(--primary);  }
+.mpart-purge .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-purge .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-purge .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-purge .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-purge .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-purge main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-purge .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--crit); background: var(--crit-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-purge h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-purge .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-purge section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-purge section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-purge .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-purge .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-purge h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-purge h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-purge p {  margin: 0 0 16px 0;  }
+.mpart-purge ul, .mpart-purge ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-purge li {  margin-bottom: 6px;  }
+.mpart-purge .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-purge code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-purge .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-purge .call.fix {  background: var(--ok-soft);  }
+.mpart-purge .call.watch {  background: var(--warn-soft);  }
+.mpart-purge .call.crit {  background: var(--crit-soft);  }
+.mpart-purge .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-purge .call.fix .call-label {  color: var(--ok);  }
+.mpart-purge .call.watch .call-label {  color: var(--warn);  }
+.mpart-purge .call.crit .call-label {  color: var(--crit);  }
+.mpart-purge .call p:last-child {  margin-bottom: 0;  }
+.mpart-purge .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-purge table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-purge th, .mpart-purge td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-purge th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-purge td code {  font-size: 0.85em;  }
+.mpart-purge footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-purge [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-purge .shell {  grid-template-columns: 1fr;  }
+.mpart-purge .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-purge * {  transition: none !important;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">💾 Backup, restore &amp; clean install</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#backup">1. Backup &amp; recovery</a>
+        <ol>
+          
+          <li><a href="#backup-en-scope">What this covers</a></li>
+          
+          <li><a href="#backup-en-what">What is backed up</a></li>
+          
+          <li><a href="#backup-en-schedule">Schedule &amp; destinations</a></li>
+          
+          <li><a href="#backup-en-retention">Retention policy</a></li>
+          
+          <li><a href="#backup-en-manual">Manual actions</a></li>
+          
+          <li><a href="#backup-en-recovery">Recovery / restore</a></li>
+          
+          <li><a href="#backup-en-clean">Clean-install recovery (wizard)</a></li>
+          
+          <li><a href="#backup-en-notes">What backups do NOT include</a></li>
+          
+          <li><a href="#backup-en-trouble">When a backup goes wrong</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#purge">2. Purge &amp; clean install</a>
+        <ol>
+          
+          <li><a href="#purge-en-scope">Scope</a></li>
+          
+          <li><a href="#purge-en-targets">What each target removes</a></li>
+          
+          <li><a href="#purge-en-safety">Safety: dry-run &amp; the PURGE gate</a></li>
+          
+          <li><a href="#purge-en-after">After a purge</a></li>
+          
+          <li><a href="#purge-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="is-current">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Backup, restore &amp; clean install</h1>
+    <p class="ch-dek">What is saved, where it goes, and how to get everything back.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#backup">1. Backup &amp; recovery</a></li><li><a href="#purge">2. Purge &amp; clean install</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="backup">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>Backup &amp; Recovery Procedure</h2>
+      
+      <p>How Spark Inference backs itself up (app state + the Hermes agent's brain), where copies go, how long they're kept, and exactly how to restore — including a fresh install from GitHub.</p>
+    </div>
+    <div class="mpart-backup">
+      <section class="step" id="backup-en-scope">
+      <div class="step-head"><span class="step-num">00</span><h2>What this covers</h2></div>
+      <p class="lede">Everything lives under <strong>Administration → System Maintenance → 💾 Backups</strong>. Two things get backed up, as two separate archives:</p>
+      <ul>
+        <li><strong>App state</strong> — this app's <code>instance/</code> folder → <code>spark_backup_&lt;ts&gt;.tar.gz</code>.</li>
+        <li><strong>Agent state</strong> — the Hermes core on spark (<code>~/.hermes</code>) <strong>plus your Works</strong> (their files, deliverables and Comms media) → <code>hermes_backup_&lt;ts&gt;.tgz</code>.</li>
+      </ul>
+      <p>Both are <code>.tar.gz</code> (preserves unix modes/symlinks). Legacy <code>.zip</code> app backups still restore — the restore auto-detects the format.</p>
+    </section>
+
+    <section class="step" id="backup-en-what">
+      <div class="step-head"><span class="step-num">01</span><h2>What is backed up</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Archive</th><th>Contents</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>spark_backup_*.tar.gz</code><br>(App state)</td><td>the whole <code>instance/</code>: database, settings, the <strong>vault</strong> (secrets) + <code>.vault_key</code>, recovery codes, notebooks, per-user profiles.</td><td>SQLite DBs are captured with a <strong>consistent online snapshot</strong> (no torn writes); stale <code>-wal/-shm</code> are dropped.</td></tr>
+          <tr><td><code>hermes_backup_*.tgz</code><br>(Agent state)</td><td><code>~/.hermes</code> core: <strong>conversations</strong> (state.db), config.yaml, skills, profiles, plugins, kanban, memory. <strong>Plus the Works</strong>: every Work folder under <code>~/spark-inference/sparky-agent/goals</code> (files, deliverables, its git history) and the Comms media mirror.</td><td>Every sqlite DB is <code>.backup</code>-snapshotted. <strong>Excludes</strong> the reinstallable program: <code>hermes-agent</code>, <code>bin</code>, <code>lsp</code>, <code>logs</code>, <code>cache</code>, venv, Hermes's install environments and downloaded tools (<code>installs</code>, <code>tools</code>: chromium, node, ffmpeg…), plus <code>state-snapshots</code> (also inside each crew profile) and Hermes's own update rollback zips (<code>backups/pre-update-*.zip</code>, ~750&nbsp;MB each). In the Works it skips only dependency folders rebuilt from a lockfile (<code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code>…). Archives made before 1.0.890 have no Works — the verify says so. The weekly verify downloads and opens <strong>both</strong> off-site copies (app and agent state), not just the app one.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout crit"><strong>Sensitive.</strong> The app backup contains the vault key + database, i.e. all your secrets and recovery codes. Turn on <strong>Encrypt</strong> (passphrase) for anything sent offsite. Encryption runs in 16&nbsp;MiB chunks, so memory stays flat whatever the backup size; older <code>.enc</code> files made before that change still restore.</div>
+    </section>
+
+    <section class="step" id="backup-en-schedule">
+      <div class="step-head"><span class="step-num">02</span><h2>Schedule &amp; destinations</h2></div>
+      <p class="lede">A scheduled run and a manual run take the exact same path — both write the local archive and then copy it to every enabled remote destination.</p>
+      <ul>
+        <li><strong>When</strong> — either <em>Every N hours</em>, or a daily time <em>At HH:MM</em> (server local time; the time overrides the interval).</li>
+        <li><strong>Once per day, even if the app dies</strong> — the daily run marks the day as done <em>before</em> it starts. If it fails with an error it hands the day back and retries at most once an hour; if the app is killed mid-backup, the restart does not start it again.</li>
+        <li><strong>Include Hermes</strong> — the checkbox makes each backup also capture the Hermes core.</li>
+        <li><strong>Remote destinations</strong> — SFTP, FTP/FTPS, S3-compatible, <strong>private GitHub repo (recommended)</strong>, NAS/SMB, or a mounted folder. Secrets are stored encrypted in the vault.</li>
+      </ul>
+      <div class="callout ok"><strong>GitHub.</strong> Each backup is uploaded as a <strong>Release asset</strong> (handles &gt;100&nbsp;MB with no Git LFS and no <code>.gitattributes</code>). The repo <strong>must be private</strong> and reachable — validated when you save the destination. A <code>README.md</code> describing schedule, contents, last backup, restore and history is auto-generated on every push.<br><br>GitHub refuses an asset of 2&nbsp;GiB or more, so a bigger backup (the Hermes one is ~2.1&nbsp;GB) is uploaded as <code>&lt;name&gt;.part001</code>, <code>.part002</code>, … in the same release. <strong>⬇ Pull</strong> and the clean-install wizard join the parts automatically; by hand: <code>cat &lt;name&gt;.part* &gt; &lt;name&gt;</code>. If one part fails, the whole release is deleted rather than left half-uploaded.</div>
+    </section>
+
+    <section class="step" id="backup-en-retention">
+      <div class="step-head"><span class="step-num">03</span><h2>Retention policy</h2></div>
+      <p class="lede">Keep the <strong>N most recent of each type</strong> (app and Hermes counted separately); older ones are deleted automatically after each run. N = the <em>Keep last</em> value.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Level</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>Local folder</td><td>N of <code>spark_backup_*</code> and N of <code>hermes_backup_*</code>.</td></tr>
+          <tr><td>Remote (SFTP/FTP/S3/SMB/folder)</td><td>N per family, using that destination's own <em>Keep last</em>.</td></tr>
+          <tr><td>GitHub</td><td>N releases per family (app / Hermes kept separately), by asset name — old releases + their tags are deleted.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="backup-en-manual">
+      <div class="step-head"><span class="step-num">04</span><h2>Manual actions</h2></div>
+      <ul>
+        <li><strong>📦 Create Backup Now</strong> — backs up the app, plus Hermes if the checkbox is ticked (uses the live checkbox), and pushes to all enabled destinations.</li>
+        <li><strong>⬆ Push now</strong> (per destination) — upload the latest existing local backup(s) to that destination without creating a new one.</li>
+        <li><strong>⬇ Pull</strong> (GitHub destinations) — download the latest app + Hermes backups from the repo into the local folder (needed on a fresh install).</li>
+        <li><strong>⬇ Download</strong> (per backup) — save a backup file from the browser.</li>
+        <li><strong>🔌 Test</strong> — check a destination reaches and authenticates (GitHub also checks the repo is private).</li>
+      </ul>
+    </section>
+
+    <section class="step" id="backup-en-recovery">
+      <div class="step-head"><span class="step-num">05</span><h2>Recovery / restore</h2></div>
+      <p class="lede">Restore reads the <strong>local folder</strong>. The <strong>♻️ Restore</strong> list shows every local backup, newest first, mixed by date.</p>
+      <ul>
+        <li><strong>Instance restore</strong> — takes a fresh <em>safety backup</em> first (reversible), removes stale WAL, extracts over <code>instance/</code>, then <strong>restarts the app</strong>.</li>
+        <li><strong>Hermes restore</strong> — extracts to a non-destructive staging dir on spark and offers <strong>⚙️ Apply now</strong>: safety-backup → <code>gateway stop</code> → <code>rsync</code> overlay (no <code>--delete</code>) → <code>gateway start</code>.</li>
+        <li><strong>Encrypted</strong> (<code>.enc</code>) backups ask for the passphrase.</li>
+      </ul>
+      <div class="callout warn"><strong>Order matters.</strong> The Hermes backup holds the <em>state</em>, not the program. On a wiped box you must <strong>reinstall Hermes first</strong>, then apply the Hermes backup over it.</div>
+    </section>
+
+    <section class="step" id="backup-en-clean">
+      <div class="step-head"><span class="step-num">06</span><h2>Clean-install recovery (wizard)</h2></div>
+      <p class="lede">Use <strong>Restore all</strong> (Administration → Maintenance → Restore, or Setup's "Rebuilding this box from a backup?" link) — one guided wizard that checks the backup before it touches anything.</p>
+      <ol class="steps">
+        <li>Create the admin account; set <strong>Deployment / SSH</strong> so the app reaches spark.</li>
+        <li>Save the <strong>GitHub token</strong> and add the <strong>GitHub destination</strong> (private repo + token).</li>
+        <li>Reinstall Hermes on spark (the program), so its gateway can be stopped/started.</li>
+        <li>Open the wizard → <strong>Pull latest from GitHub</strong> → pick the backup (app + crew/Works taken together).</li>
+        <li>Wait for the <strong>checks</strong>: the backup opens (the passphrase stored for the destination is tried first), the app archive is complete, Hermes is installed, there is room on the agent host. <strong>▶ Restore</strong> only unlocks when they are green.</li>
+        <li>It then runs, showing each step: a <strong>safety copy</strong> of the current state (kept on this box only, listed as an <em>Undo point</em>) → the crew and Works (gateway restarts briefly) → the app (it restarts) → reconnect the app and the agent with the restored keys.</li>
+        <li>Log in again with the account from the backup. Then open <strong>Setup</strong>: engines, models and the crew's tools are not in backups and show there as missing.</li>
+      </ol>
+      <div class="callout"><strong>Keep copies safe.</strong> A purge preserves the <code>backups/</code> folder, but a manual wipe of <code>instance/</code> does not — download the archives or rely on a remote destination before a full reset.</div>
+    </section>
+
+    <section class="step" id="backup-en-notes">
+      <div class="step-head"><span class="step-num">07</span><h2>What backups do NOT include</h2></div>
+      <ul>
+        <li>The app's <strong>source code</strong> — that's in git.</li>
+        <li>The <strong>Hermes program itself</strong> (bin/venv/agent) and its logs/caches — reinstallable.</li>
+        <li>Engine <strong>Docker images / model weights</strong> on spark — re-pulled/re-downloaded.</li>
+        <li>Anything on other hosts — this covers only this app + the Hermes core on spark.</li>
+      </ul>
+    </section>
+    <section class="step" id="backup-en-trouble">
+      <div class="step-head"><span class="step-num">08</span><h2>When a backup goes wrong</h2></div>
+      <p class="lede">What happened on 2026-12-05, and where to look if it ever looks similar.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Symptom</th><th>Check</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>The panel keeps dropping every few minutes; many backups with close timestamps</td><td><code>journalctl --user -u spark-inference</code> on the box → <code>oom-kill</code>, high <code>restart counter</code></td><td>The backup is running the app out of memory. On 2026-12-05 encrypting the whole Hermes tarball at once for the GitHub destination took the app to ~40&nbsp;GB, 93 times in a row. Fixed: encryption is chunked and a killed run is not repeated.</td></tr>
+          <tr><td>A destination shows a failed last result</td><td>The destination's last result in Backups, or <code>backups.last_attempt_ok</code> in <code>instance/settings.json</code></td><td>The local archive is still there; the copy to that destination failed and is retried on the next run (at most hourly).</td></tr>
+          <tr><td>GitHub <code>422</code> on <code>size</code></td><td>The asset size</td><td>Over GitHub's 2&nbsp;GiB limit. Current versions split it into parts; an older version could not upload it at all.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><strong>Retention keeps the newest N, whatever they hold.</strong> A run that keeps firing (as on 2026-12-05) rotates every good backup away, locally and on GitHub. After an incident, check that the newest backups actually contain what you expect before relying on them.</div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="purge">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Purge Procedure</h2>
+      
+      <p>The clean-install wipe: what it removes, what it deliberately keeps, and how to come back up. Administration → System Configuration → Danger zone.</p>
+    </div>
+    <div class="mpart-purge">
+      <section class="step" id="purge-en-scope">
+      <div class="step-head"><span class="step-num">00</span><h2>Scope</h2></div>
+      <p class="lede">Purge resets a Spark Inference + Hermes install back to a clean slate — for starting over, handing the box on, or clearing a broken state. You pick which targets to wipe; it runs them in a fixed order: <strong>engines → services → hermes → spark_agent → local_data</strong>.</p>
+      <p>Every target is <strong>dry-run by default</strong> — it reports exactly what <em>would</em> be removed and changes nothing. A real run needs you to type <code class="inline">PURGE</code>. Backups are always preserved (see §02).</p>
+    </section>
+
+    <section class="step" id="purge-en-targets">
+      <div class="step-head"><span class="step-num">01</span><h2>What each target removes</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Target</th><th>Where</th><th>Removes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>engines</strong></td><td>the box</td><td><code>docker rm -f</code> every container + <code>docker image prune -af</code>. Docker <em>volumes</em> are kept.</td></tr>
+          <tr><td><strong>services</strong></td><td>this host</td><td>the app's own local systemd units (<code>spark-inference.service</code>, <code>spark_agent.service</code>) under <code>/etc/systemd/system</code>. <strong>Needs sudo</strong> — a permission error is reported, not fatal.</td></tr>
+          <tr><td><strong>hermes</strong></td><td>the box</td><td><code>hermes gateway uninstall</code>, then stop/disable/remove every <code>hermes-*</code> user service, <code>rm -rf ~/.hermes</code>, and remove the <code>hermes</code> CLI. This also wipes SOUL.md, skills, memory, sessions, MCP servers and config.</td></tr>
+          <tr><td><strong>spark_agent</strong></td><td>the box</td><td>stop/disable/remove <code>spark-agent.service</code> and <code>rm -rf ~/.spark-agent</code>. Runs last of the box targets, since everything else reaches the box through it.</td></tr>
+          <tr><td><strong>local_data</strong></td><td>this app</td><td>wipe this app's <code>instance/</code> (database, settings, vault, notebooks…) <strong>except the backups folder</strong>, then reset &amp; restart the app.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="purge-en-safety">
+      <div class="step-head"><span class="step-num">02</span><h2>Safety: dry-run &amp; the PURGE gate</h2></div>
+      <ul>
+        <li><strong>Dry-run first, always.</strong> The default run lists what would go (container names, <code>~/.hermes</code> size, which <code>instance/</code> items, how many MB) and touches nothing. Read it before committing.</li>
+        <li><strong>Typed confirmation.</strong> A real purge is refused unless <code>confirm == "PURGE"</code> — no accidental one-click wipe.</li>
+        <li><strong>Backups are preserved.</strong> <code>local_data</code> keeps the default <code>backups/</code> and, if your configured backup folder lives inside <code>instance/</code> under another name, that too. A backup folder <em>outside</em> <code>instance/</code> is never touched.</li>
+        <li><strong>Docker volumes survive</strong> the engines target (only containers + images go), so model weights on a volume aren't lost to a purge.</li>
+      </ul>
+      <div class="call crit"><span class="call-label">Irreversible</span><p>A real purge cannot be undone. The only way back to a prior state is a backup — take or verify one first (Administration → System Maintenance → Backups), especially before wiping <code>hermes</code> or <code>local_data</code>, which hold the vault key, secrets and recovery codes.</p></div>
+    </section>
+
+    <section class="step" id="purge-en-after">
+      <div class="step-head"><span class="step-num">03</span><h2>After a purge</h2></div>
+      <p class="lede">Two paths, depending on why you purged.</p>
+      <h3>Restore from a backup</h3>
+      <p>If you're recovering, restore an app (instance) backup and/or the Hermes core from a backup — see the <a href="/spark-inference/manuals/backup#backup" target="_blank" rel="noopener">Backup &amp; Recovery procedure</a> (it has a clean-install restore wizard).</p>
+      <h3>Fresh setup</h3>
+      <p>If you're starting clean: reinstall following the <a href="/spark-inference/manuals/start#configuration" target="_blank" rel="noopener">Configuration procedure</a> (mode, SSH, Spark Agent) and then the <a href="/spark-inference/manuals/start#sparky-core" target="_blank" rel="noopener">Sparky Core / First Start procedure</a> (Install Hermes, crew, recipe, Write Identity, gateway). Setting the owner + <code class="inline">app_base_url</code> and clicking <strong>Write Identity</strong> re-deploys SOUL.md, the harness and the spark-control MCP.</p>
+    </section>
+
+    <section class="step" id="purge-en-checklist">
+      <div class="step-head"><span class="step-num">04</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Take/verify a backup first (offsite + encrypted if it leaves the box).</li>
+        <li>Run the <strong>dry-run</strong> and read exactly what it would remove.</li>
+        <li>Pick only the targets you mean to wipe.</li>
+        <li>Type <code class="inline">PURGE</code> to run for real.</li>
+        <li><code>services</code> may report <em>permission_denied</em> — that target needs sudo on this host.</li>
+        <li>Recover via the Backup &amp; Recovery procedure, or start fresh via Configuration + Sparky Core.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Danger zone — a living procedure, update it when the real purge targets change, not before.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/integrations">← Integrations &amp; alerts</a></span>
+      <span><a href="/spark-inference/manuals/updates">Updates &amp; releases →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">💾 Backup, restauración e instalación limpia</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#backup-es">1. Backup y recuperación</a>
+        <ol>
+          
+          <li><a href="#backup-es-scope">Qué cubre</a></li>
+          
+          <li><a href="#backup-es-what">Qué se respalda</a></li>
+          
+          <li><a href="#backup-es-schedule">Programación y destinos</a></li>
+          
+          <li><a href="#backup-es-retention">Política de retención</a></li>
+          
+          <li><a href="#backup-es-manual">Acciones manuales</a></li>
+          
+          <li><a href="#backup-es-recovery">Recuperación / restaurar</a></li>
+          
+          <li><a href="#backup-es-clean">Recuperación en instalación limpia (wizard)</a></li>
+          
+          <li><a href="#backup-es-notes">Qué NO incluye el backup</a></li>
+          
+          <li><a href="#backup-es-trouble">Cuando un backup falla</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#purge-es">2. Purga e instalación limpia</a>
+        <ol>
+          
+          <li><a href="#purge-es-alcance">Alcance</a></li>
+          
+          <li><a href="#purge-es-targets">Qué borra cada target</a></li>
+          
+          <li><a href="#purge-es-seguridad">Seguridad: dry-run y el candado PURGE</a></li>
+          
+          <li><a href="#purge-es-despues">Después de una purga</a></li>
+          
+          <li><a href="#purge-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="is-current">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Backup, restauración e instalación limpia</h1>
+    <p class="ch-dek">Qué se guarda, dónde va y cómo recuperarlo todo.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#backup-es">1. Backup y recuperación</a></li><li><a href="#purge-es">2. Purga e instalación limpia</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="backup-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Procedimiento de Backup y Recuperación</h2>
+      
+      <p>Cómo Spark Inference se respalda a sí mismo (estado de la app + el cerebro del agente Hermes), dónde van las copias, cuánto se conservan, y cómo restaurar exactamente — incluida una instalación limpia desde GitHub.</p>
+    </div>
+    <div class="mpart-backup">
+      <section class="step" id="backup-es-scope">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué cubre</h2></div>
+      <p class="lede">Todo está en <strong>Administration → System Maintenance → 💾 Backups</strong>. Se respaldan dos cosas, como dos archivos separados:</p>
+      <ul>
+        <li><strong>Estado de la app</strong> — la carpeta <code>instance/</code> → <code>spark_backup_&lt;ts&gt;.tar.gz</code>.</li>
+        <li><strong>Estado del agente</strong> — el núcleo de Hermes en spark (<code>~/.hermes</code>) <strong>y tus Works</strong> (sus archivos, entregables y medios de Comms) → <code>hermes_backup_&lt;ts&gt;.tgz</code>.</li>
+      </ul>
+      <p>Ambos son <code>.tar.gz</code> (preserva permisos y symlinks de unix). Los backups antiguos en <code>.zip</code> siguen restaurándose — el restore detecta el formato automáticamente.</p>
+    </section>
+
+    <section class="step" id="backup-es-what">
+      <div class="step-head"><span class="step-num">01</span><h2>Qué se respalda</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Archivo</th><th>Contenido</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td><code>spark_backup_*.tar.gz</code><br>(Estado app)</td><td>toda la carpeta <code>instance/</code>: base de datos, ajustes, el <strong>vault</strong> (secretos) + <code>.vault_key</code>, códigos de recuperación, notebooks, perfiles por usuario.</td><td>Las BD SQLite se copian con un <strong>snapshot consistente</strong> (sin escrituras a medias); se descartan los <code>-wal/-shm</code> obsoletos.</td></tr>
+          <tr><td><code>hermes_backup_*.tgz</code><br>(Estado agente)</td><td>núcleo de <code>~/.hermes</code>: <strong>conversaciones</strong> (state.db), config.yaml, skills, profiles, plugins, kanban, memoria. <strong>Y los Works</strong>: cada carpeta de Work en <code>~/spark-inference/sparky-agent/goals</code> (archivos, entregables, su historial git) y la copia de medios de Comms.</td><td>Cada BD sqlite se snapshotea con <code>.backup</code>. <strong>Excluye</strong> el programa reinstalable: <code>hermes-agent</code>, <code>bin</code>, <code>lsp</code>, <code>logs</code>, <code>cache</code>, venv, los entornos de instalación y herramientas descargadas de Hermes (<code>installs</code>, <code>tools</code>: chromium, node, ffmpeg…), además de <code>state-snapshots</code> (también dentro de cada perfil de la crew) y los zips de vuelta atrás de las actualizaciones de Hermes (<code>backups/pre-update-*.zip</code>, ~750&nbsp;MB cada uno). En los Works solo omite carpetas de dependencias que se regeneran (<code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code>…). Los archivos anteriores a 1.0.890 no llevan Works — la verificación lo indica. La verificación semanal descarga y abre <strong>las dos</strong> copias externas (app y estado del agente), no solo la de la app.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout crit"><strong>Sensible.</strong> El backup de la app contiene la clave del vault + la base de datos, es decir todos tus secretos y códigos de recuperación. Activa <strong>Encrypt</strong> (passphrase) para todo lo que salga fuera. El cifrado va en trozos de 16&nbsp;MiB, así que la memoria no crece con el tamaño del backup; los <code>.enc</code> anteriores a ese cambio se siguen restaurando.</div>
+    </section>
+
+    <section class="step" id="backup-es-schedule">
+      <div class="step-head"><span class="step-num">02</span><h2>Programación y destinos</h2></div>
+      <p class="lede">Una ejecución programada y una manual siguen exactamente el mismo camino — ambas escriben el archivo local y luego lo copian a cada destino remoto activo.</p>
+      <ul>
+        <li><strong>Cuándo</strong> — o <em>Cada N horas</em>, o una hora diaria <em>A las HH:MM</em> (hora local del servidor; la hora anula el intervalo).</li>
+        <li><strong>Una vez al día, aunque la app caiga</strong> — la ejecución diaria marca el día como hecho <em>antes</em> de empezar. Si falla con un error, devuelve el día y reintenta como mucho una vez por hora; si la app muere a mitad del backup, al reiniciar no lo vuelve a lanzar.</li>
+        <li><strong>Incluir Hermes</strong> — el checkbox hace que cada backup capture también el núcleo de Hermes.</li>
+        <li><strong>Destinos remotos</strong> — SFTP, FTP/FTPS, S3-compatible, <strong>repo privado de GitHub (recomendado)</strong>, NAS/SMB, o una carpeta montada. Los secretos se guardan cifrados en el vault.</li>
+      </ul>
+      <div class="callout ok"><strong>GitHub.</strong> Cada backup se sube como <strong>asset de Release</strong> (aguanta &gt;100&nbsp;MB sin Git LFS ni <code>.gitattributes</code>). El repo <strong>debe ser privado</strong> y accesible — se valida al guardar el destino. En cada subida se genera automáticamente un <code>README.md</code> con programación, contenido, último backup, restauración e historial.<br><br>GitHub rechaza un asset de 2&nbsp;GiB o más, así que un backup mayor (el de Hermes ronda 2,1&nbsp;GB) se sube como <code>&lt;nombre&gt;.part001</code>, <code>.part002</code>, … en la misma release. <strong>⬇ Pull</strong> y el wizard de instalación limpia juntan las partes solos; a mano: <code>cat &lt;nombre&gt;.part* &gt; &lt;nombre&gt;</code>. Si falla una parte, se borra la release entera en lugar de dejarla a medias.</div>
+    </section>
+
+    <section class="step" id="backup-es-retention">
+      <div class="step-head"><span class="step-num">03</span><h2>Política de retención</h2></div>
+      <p class="lede">Se conservan los <strong>N más recientes de cada tipo</strong> (app y Hermes por separado); los más antiguos se borran automáticamente tras cada ejecución. N = el valor <em>Keep last</em>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Nivel</th><th>Comportamiento</th></tr></thead>
+        <tbody>
+          <tr><td>Carpeta local</td><td>N de <code>spark_backup_*</code> y N de <code>hermes_backup_*</code>.</td></tr>
+          <tr><td>Remoto (SFTP/FTP/S3/SMB/folder)</td><td>N por familia, usando el <em>Keep last</em> del propio destino.</td></tr>
+          <tr><td>GitHub</td><td>N releases por familia (app / Hermes por separado), según el nombre del asset — se borran releases antiguos y sus tags.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="backup-es-manual">
+      <div class="step-head"><span class="step-num">04</span><h2>Acciones manuales</h2></div>
+      <ul>
+        <li><strong>📦 Create Backup Now</strong> — respalda la app, y también Hermes si el checkbox está marcado (usa el checkbox en vivo), y sube a todos los destinos activos.</li>
+        <li><strong>⬆ Push now</strong> (por destino) — sube el/los último(s) backup(s) local(es) a ese destino sin crear uno nuevo.</li>
+        <li><strong>⬇ Pull</strong> (destinos GitHub) — descarga los últimos backups de app + Hermes del repo a la carpeta local (necesario en instalación limpia).</li>
+        <li><strong>⬇ Download</strong> (por backup) — guarda un fichero de backup desde el navegador.</li>
+        <li><strong>🔌 Test</strong> — comprueba que un destino conecta y autentica (en GitHub también comprueba que el repo es privado).</li>
+      </ul>
+    </section>
+
+    <section class="step" id="backup-es-recovery">
+      <div class="step-head"><span class="step-num">05</span><h2>Recuperación / restaurar</h2></div>
+      <p class="lede">El restore lee la <strong>carpeta local</strong>. La lista <strong>♻️ Restore</strong> muestra cada backup local, del más nuevo al más antiguo, mezclados por fecha.</p>
+      <ul>
+        <li><strong>Restore instance</strong> — primero toma un <em>safety backup</em> (reversible), borra el WAL obsoleto, extrae sobre <code>instance/</code> y <strong>reinicia la app</strong>.</li>
+        <li><strong>Restore Hermes</strong> — extrae a un directorio de staging no destructivo en spark y ofrece <strong>⚙️ Apply now</strong>: safety-backup → <code>gateway stop</code> → overlay con <code>rsync</code> (sin <code>--delete</code>) → <code>gateway start</code>.</li>
+        <li>Los backups <strong>cifrados</strong> (<code>.enc</code>) piden la passphrase.</li>
+      </ul>
+      <div class="callout warn"><strong>El orden importa.</strong> El backup de Hermes contiene el <em>estado</em>, no el programa. En un box borrado debes <strong>reinstalar Hermes primero</strong>, y luego aplicar el backup de Hermes por encima.</div>
+    </section>
+
+    <section class="step" id="backup-es-clean">
+      <div class="step-head"><span class="step-num">06</span><h2>Recuperación en instalación limpia (wizard)</h2></div>
+      <p class="lede">Usa <strong>Restore all</strong> (Administration → Maintenance → Restore, o el enlace "¿Reconstruyendo desde un backup?" de Setup) — un único wizard guiado que comprueba el backup antes de tocar nada.</p>
+      <ol class="steps">
+        <li>Crea la cuenta admin; configura <strong>Deployment / SSH</strong> para que la app llegue a spark.</li>
+        <li>Guarda el <strong>token de GitHub</strong> y añade el <strong>destino GitHub</strong> (repo privado + token).</li>
+        <li>Reinstala Hermes en spark (el programa), para poder parar/arrancar su gateway.</li>
+        <li>Abre el wizard → <strong>Pull latest from GitHub</strong> → elige el backup (app + crew/Works tomados juntos).</li>
+        <li>Espera a las <strong>comprobaciones</strong>: el backup se abre (primero se prueba la passphrase guardada del destino), el archivo de la app está completo, Hermes está instalado y hay espacio en el host del agente. <strong>▶ Restore</strong> solo se activa con todo en verde.</li>
+        <li>Después se ejecuta mostrando cada paso: <strong>copia de seguridad</strong> del estado actual (solo en esta máquina, aparece como <em>Undo point</em>) → la crew y los Works (el gateway reinicia un momento) → la app (reinicia) → reconectar app y agente con las claves restauradas.</li>
+        <li>Vuelve a entrar con la cuenta del backup. Luego abre <strong>Setup</strong>: motores, modelos y herramientas de la crew no van en el backup y aparecen allí como pendientes.</li>
+      </ol>
+      <div class="callout"><strong>Guarda copias a salvo.</strong> La purga conserva la carpeta <code>backups/</code>, pero un borrado manual de <code>instance/</code> no — descarga los archivos o ten un destino remoto antes de un reset total.</div>
+    </section>
+
+    <section class="step" id="backup-es-notes">
+      <div class="step-head"><span class="step-num">07</span><h2>Qué NO incluye el backup</h2></div>
+      <ul>
+        <li>El <strong>código fuente</strong> de la app — está en git.</li>
+        <li>El <strong>propio programa Hermes</strong> (bin/venv/agente) y sus logs/cachés — reinstalable.</li>
+        <li>Las <strong>imágenes Docker / pesos de modelos</strong> de los engines en spark — se re-descargan.</li>
+        <li>Cualquier cosa en otros hosts — esto cubre solo esta app + el núcleo de Hermes en spark.</li>
+      </ul>
+    </section>
+    <section class="step" id="backup-es-trouble">
+      <div class="step-head"><span class="step-num">08</span><h2>Cuando un backup falla</h2></div>
+      <p class="lede">Qué pasó el 5-dic-2026 y dónde mirar si algo se parece.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Síntoma</th><th>Comprobar</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td>El panel se cae cada pocos minutos; muchos backups con horas muy seguidas</td><td><code>journalctl --user -u spark-inference</code> en el box → <code>oom-kill</code>, <code>restart counter</code> alto</td><td>El backup deja a la app sin memoria. El 5-dic-2026, cifrar de una vez el tarball de Hermes para el destino GitHub llevó la app a ~40&nbsp;GB, 93 veces seguidas. Corregido: el cifrado va por trozos y una ejecución que muere no se repite.</td></tr>
+          <tr><td>Un destino muestra el último resultado fallido</td><td>El último resultado del destino en Backups, o <code>backups.last_attempt_ok</code> en <code>instance/settings.json</code></td><td>El archivo local sigue ahí; falló la copia a ese destino y se reintenta en la siguiente ejecución (como mucho cada hora).</td></tr>
+          <tr><td>GitHub <code>422</code> en <code>size</code></td><td>El tamaño del asset</td><td>Supera el límite de 2&nbsp;GiB de GitHub. Las versiones actuales lo parten en trozos; una versión antigua no podía subirlo.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><strong>La retención guarda los N más nuevos, contengan lo que contengan.</strong> Una ejecución que se repite sin parar (como el 5-dic-2026) va rotando y borrando todos los backups buenos, en local y en GitHub. Tras un incidente, comprueba que los backups más nuevos contienen lo que esperas antes de fiarte de ellos.</div>
+    </section>
+    </div>
+    
+    <div class="ch-part-head" id="purge-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Procedimiento de Purga</h2>
+      
+      <p>El borrado de instalación limpia: qué elimina, qué conserva a propósito, y cómo volver a levantar. Administration → System Configuration → Danger zone.</p>
+    </div>
+    <div class="mpart-purge">
+      <section class="step" id="purge-es-alcance">
+      <div class="step-head"><span class="step-num">00</span><h2>Alcance</h2></div>
+      <p class="lede">La purga devuelve una instalación de Spark Inference + Hermes a cero — para empezar de nuevo, ceder la box, o limpiar un estado roto. Eliges qué targets borrar; se ejecutan en orden fijo: <strong>engines → services → hermes → spark_agent → local_data</strong>.</p>
+      <p>Cada target es <strong>dry-run por defecto</strong> — reporta exactamente qué <em>se borraría</em> y no toca nada. Una ejecución real exige teclear <code class="inline">PURGE</code>. Los backups siempre se preservan (ver §02).</p>
+    </section>
+
+    <section class="step" id="purge-es-targets">
+      <div class="step-head"><span class="step-num">01</span><h2>Qué borra cada target</h2></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Target</th><th>Dónde</th><th>Borra</th></tr></thead>
+        <tbody>
+          <tr><td><strong>engines</strong></td><td>la box</td><td><code>docker rm -f</code> de cada contenedor + <code>docker image prune -af</code>. Los <em>volúmenes</em> de Docker se conservan.</td></tr>
+          <tr><td><strong>services</strong></td><td>este host</td><td>las units systemd locales del app (<code>spark-inference.service</code>, <code>spark_agent.service</code>) en <code>/etc/systemd/system</code>. <strong>Necesita sudo</strong> — un error de permiso se reporta, no es fatal.</td></tr>
+          <tr><td><strong>hermes</strong></td><td>la box</td><td><code>hermes gateway uninstall</code>, luego parar/deshabilitar/quitar cada servicio <code>hermes-*</code>, <code>rm -rf ~/.hermes</code>, y quitar el CLI <code>hermes</code>. Esto borra también SOUL.md, skills, memoria, sesiones, servidores MCP y config.</td></tr>
+          <tr><td><strong>spark_agent</strong></td><td>la box</td><td>parar/deshabilitar/quitar <code>spark-agent.service</code> y <code>rm -rf ~/.spark-agent</code>. El último de los targets de la box, ya que todo lo demás llega a la box a través de él.</td></tr>
+          <tr><td><strong>local_data</strong></td><td>este app</td><td>borrar el <code>instance/</code> de este app (base de datos, settings, vault, notebooks…) <strong>excepto la carpeta de backups</strong>, y luego resetear y reiniciar el app.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="purge-es-seguridad">
+      <div class="step-head"><span class="step-num">02</span><h2>Seguridad: dry-run y el candado PURGE</h2></div>
+      <ul>
+        <li><strong>Dry-run primero, siempre.</strong> La ejecución por defecto lista qué se borraría (nombres de contenedores, tamaño de <code>~/.hermes</code>, qué elementos de <code>instance/</code>, cuántos MB) y no toca nada. Léelo antes de confirmar.</li>
+        <li><strong>Confirmación tecleada.</strong> Una purga real se rechaza salvo que <code>confirm == "PURGE"</code> — nada de borrado accidental de un clic.</li>
+        <li><strong>Los backups se preservan.</strong> <code>local_data</code> conserva el <code>backups/</code> por defecto y, si tu carpeta de backups configurada vive dentro de <code>instance/</code> con otro nombre, también. Una carpeta de backups <em>fuera</em> de <code>instance/</code> no se toca nunca.</li>
+        <li><strong>Los volúmenes de Docker sobreviven</strong> al target engines (solo se van contenedores + imágenes), así que los pesos de modelos en un volumen no se pierden con una purga.</li>
+      </ul>
+      <div class="call crit"><span class="call-label">Irreversible</span><p>Una purga real no se puede deshacer. La única vuelta a un estado previo es un backup — toma o verifica uno antes, sobre todo antes de borrar <code>hermes</code> o <code>local_data</code>, que contienen la clave del vault, secretos y códigos de recuperación.</p></div>
+    </section>
+
+    <section class="step" id="purge-es-despues">
+      <div class="step-head"><span class="step-num">03</span><h2>Después de una purga</h2></div>
+      <p class="lede">Dos caminos, según por qué purgaste.</p>
+      <h3>Restaurar desde un backup</h3>
+      <p>Si estás recuperando, restaura un backup del app (instance) y/o el núcleo de Hermes — ver el <a href="/spark-inference/manuals/backup#backup" target="_blank" rel="noopener">procedimiento de Backup &amp; Recovery</a> (tiene un wizard de restore para instalación limpia).</p>
+      <h3>Instalación desde cero</h3>
+      <p>Si empiezas limpio: reinstala siguiendo el <a href="/spark-inference/manuals/start#configuration" target="_blank" rel="noopener">procedimiento de Configuration</a> (modo, SSH, Spark Agent) y luego el <a href="/spark-inference/manuals/start#sparky-core" target="_blank" rel="noopener">procedimiento de Sparky Core / First Start</a> (Install Hermes, crew, recipe, Write Identity, gateway). Fijar el owner + <code class="inline">app_base_url</code> y pulsar <strong>Write Identity</strong> redepliega SOUL.md, el harness y el MCP spark-control.</p>
+    </section>
+
+    <section class="step" id="purge-es-checklist">
+      <div class="step-head"><span class="step-num">04</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>Toma/verifica un backup primero (offsite + cifrado si sale de la box).</li>
+        <li>Corre el <strong>dry-run</strong> y lee exactamente qué se borraría.</li>
+        <li>Elige solo los targets que de verdad quieres borrar.</li>
+        <li>Teclea <code class="inline">PURGE</code> para ejecutar de verdad.</li>
+        <li><code>services</code> puede reportar <em>permission_denied</em> — ese target necesita sudo en este host.</li>
+        <li>Recupera con el procedimiento de Backup &amp; Recovery, o empieza limpio con Configuration + Sparky Core.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Zona peligrosa — procedimiento vivo, actualizar cuando cambien los targets reales de la purga, no antes.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/integrations">← Integraciones y avisos</a></span>
+      <span><a href="/spark-inference/manuals/updates">Actualizaciones y versiones →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

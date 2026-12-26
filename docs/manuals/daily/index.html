@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat &amp; Work — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-comms {  caret-color: transparent;  }
+.mpart-comms { 
+    --bg: var(--doc-eef0f1); --surface: var(--doc-ffffff); --surface-2: var(--doc-e4e7e8); --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368); --line: var(--doc-d4d8da); --accent: var(--doc-256f6a); --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52); --ok-soft: var(--doc-e5f0e7); --warn: var(--doc-a15b1f); --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34); --crit-soft: var(--doc-f5e3e0); --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-comms { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-comms { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-comms * {  box-sizing: border-box;  }
+.mpart-comms, .mpart-comms {  margin: 0; background: var(--bg);  }
+.mpart-comms {  color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;  }
+.mpart-comms .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: var(--text-sm);  }
+.mpart-comms code, .mpart-comms .mono, .mpart-comms kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-comms h1, .mpart-comms h2, .mpart-comms h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-comms a {  color: var(--primary);  }
+.mpart-comms a:focus-visible, .mpart-comms button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-comms .langbar {  position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);  }
+.mpart-comms .langbar button {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em; font-size: var(--text-sm); border: none; background: transparent; color: var(--muted); padding: 6px 14px; border-radius: 100px; cursor: pointer;  }
+.mpart-comms .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-comms .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-comms .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-comms .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: var(--text-xl); margin: 0 0 2px 0;  }
+.mpart-comms .toc-brand .dot {  color: var(--primary);  }
+.mpart-comms .toc-sub {  margin: 0 0 26px 0; font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-comms .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-comms .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: var(--text-lg); padding: 7px 8px; border-radius: 5px;  }
+.mpart-comms .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-comms .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); color: var(--primary); min-width: 1.4em;  }
+.mpart-comms main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-comms .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--text-xs); font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-comms h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-comms .dek {  max-width: 62ch; color: var(--muted); font-size: var(--text-xl); margin: 0 0 44px 0;  }
+.mpart-comms section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-comms section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-comms .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-comms .step-num {  font-family: 'JetBrains Mono', monospace; font-size: var(--text-lg); color: var(--primary); font-weight: 500;  }
+.mpart-comms h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-comms h3 {  font-size: var(--text-2xl); margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-comms p {  margin: 0 0 16px 0;  }
+.mpart-comms ul, .mpart-comms ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-comms li {  margin-bottom: 6px;  }
+.mpart-comms .lede {  color: var(--muted); font-size: var(--text-lg); margin-bottom: 22px;  }
+.mpart-comms code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-comms .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: var(--text-xs); font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-comms .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-comms .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-comms .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-comms .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-comms table {  border-collapse: collapse; width: 100%; font-size: var(--text-lg); font-family: 'Source Serif 4', serif;  }
+.mpart-comms th, .mpart-comms td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-comms th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-comms td code {  font-size: 0.85em;  }
+.mpart-comms .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: var(--text-lg);  }
+.mpart-comms .call.fix {  background: var(--ok-soft);  }
+.mpart-comms .call.watch {  background: var(--warn-soft);  }
+.mpart-comms .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: var(--text-xs); font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-comms .call.fix .call-label {  color: var(--ok);  }
+.mpart-comms .call.watch .call-label {  color: var(--warn);  }
+.mpart-comms .call p:last-child {  margin-bottom: 0;  }
+.mpart-comms footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-comms [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-comms .shell {  grid-template-columns: 1fr;  }
+.mpart-comms .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-comms * {  transition: none !important;  } }
+
+.mpart-chat {  caret-color: transparent;  }
+.mpart-chat { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-chat { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-chat { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-chat * {  box-sizing: border-box;  }
+.mpart-chat, .mpart-chat {  margin: 0; background: var(--bg);  }
+.mpart-chat { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-chat .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-chat code, .mpart-chat .mono, .mpart-chat kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-chat h1, .mpart-chat h2, .mpart-chat h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-chat a {  color: var(--primary);  }
+.mpart-chat a:focus-visible, .mpart-chat button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-chat .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-chat .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-chat .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-chat .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-chat .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-chat .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-chat .toc-brand .dot {  color: var(--primary);  }
+.mpart-chat .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-chat .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-chat .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-chat .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-chat .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-chat main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-chat .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-chat h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-chat .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-chat section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-chat section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-chat .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-chat .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-chat h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-chat h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-chat p {  margin: 0 0 16px 0;  }
+.mpart-chat ul, .mpart-chat ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-chat li {  margin-bottom: 6px;  }
+.mpart-chat .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-chat .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-chat .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-chat .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-chat code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-chat .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-chat .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-chat .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-chat .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-chat .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-chat .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-chat table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-chat th, .mpart-chat td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-chat th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-chat td code {  font-size: 0.85em;  }
+.mpart-chat .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-chat .call.fix {  background: var(--ok-soft);  }
+.mpart-chat .call.watch {  background: var(--warn-soft);  }
+.mpart-chat .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-chat .call.fix .call-label {  color: var(--ok);  }
+.mpart-chat .call.watch .call-label {  color: var(--warn);  }
+.mpart-chat .call p:last-child {  margin-bottom: 0;  }
+.mpart-chat .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-chat .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-chat .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-chat .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-chat .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-chat footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-chat [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-chat .shell {  grid-template-columns: 1fr;  }
+.mpart-chat .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-chat * {  transition: none !important;  } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">💬 Chat &amp; Work</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#comms">1. Comms &amp; Work</a>
+        <ol>
+          
+          <li><a href="#comms-en-rail">The Comms rail</a></li>
+          
+          <li><a href="#comms-en-order">Give an order</a></li>
+          
+          <li><a href="#comms-en-blueprints">Blueprints</a></li>
+          
+          <li><a href="#comms-en-watch">Watching Work</a></li>
+          
+          <li><a href="#comms-en-recurring">Recurring Work</a></li>
+          
+          <li><a href="#comms-en-group">Group rounds</a></li>
+          
+          <li><a href="#comms-en-engine">Under the hood</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#chat">2. Chat &amp; delegation</a>
+        <ol>
+          
+          <li><a href="#chat-en-path">Where a turn goes</a></li>
+          
+          <li><a href="#chat-en-sessions">Sessions and who owns them</a></li>
+          
+          <li><a href="#chat-en-reasoning">Reasoning</a></li>
+          
+          <li><a href="#chat-en-files">Attachments</a></li>
+          
+          <li><a href="#chat-en-delegation">Delegation</a></li>
+          
+          <li><a href="#chat-en-durable">Work that must survive</a></li>
+          
+          <li><a href="#chat-en-wrong">When something goes wrong</a></li>
+          
+          <li><a href="#chat-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="is-current">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Chat &amp; Work</h1>
+    <p class="ch-dek">The surfaces you use every day: talking to Sparky, delegating, goals.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#comms">1. Comms &amp; Work</a></li><li><a href="#chat">2. Chat &amp; delegation</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="comms">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>Comms &amp; Work</h2>
+      
+      <p>How the chat rail, autonomous Work and group rounds actually work — the current UI, what each control does, and what the crew does on its own underneath. Written for anyone driving the Comms tab.</p>
+    </div>
+    <div class="mpart-comms">
+      <section class="step" id="comms-en-rail">
+      <div class="step-head"><span class="step-num">00</span><h2>The Comms rail</h2></div>
+      <p class="lede">The left column of Comms is one rail with two tabs. It is the same for every profile.</p>
+      <ul>
+        <li><strong>💬 Chats</strong> — your conversations on the current profile. Search them, <strong>📌 pin</strong> the ones you reuse, and they group by when they were last active (Today / Yesterday / …). Click one to open it; <strong>right-click</strong> a chat for <em>Rename · ✨ Auto-name · Pin · Continue here · Copy ID · Open read-only · End</em>. <strong>＋ New chat</strong> starts a fresh one.</li>
+        <li><strong>🤖 Bots</strong> — the crew (Sparky, Dev, Research, Assistant) and any custom bots you have made. Click one to chat with it. <strong>＋ New ▾</strong> adds a <em>bot</em> or a <em>section</em>. <strong>Right-click a bot</strong> to <em>Mute</em> it (silences its unread badge) or <em>Move</em> it into a section. Sections and mutes are your own view, saved per browser.</li>
+      </ul>
+      <p>What the crew runs on its own (crons, dispatched Kanban tasks, subagents) is in <strong>System → Trace</strong>. Recurring per-bot tasks are under the <strong>⋮</strong> menu → <strong>Routines</strong>.</p>
+      <p>Chats are named, not hashes: Hermes auto-titles most from the first message, and the app fills in the rest (<strong>✨ Auto-name</strong>). Rename any chat with the <strong>✎</strong> by its name in the header; your name always wins.</p>
+    </section>
+
+    <section class="step" id="comms-en-order">
+      <div class="step-head"><span class="step-num">01</span><h2>Give an order</h2></div>
+      <p class="lede">A Work item is autonomous work toward a goal. You describe what you want; the crew does it in the background.</p>
+      <p>Open <strong>🎯 Work</strong>. At the top is one box: <strong>“Give an order — the crew works it autonomously.”</strong> Type what you want done in plain language, optionally attach files, pick a <strong>Repeat</strong> cadence, and press <strong>▶ Start</strong>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>The order box</td><td>Your goal in your own words — e.g. <em>“Review this month's server logs and send me a summary of anything unusual.”</em> The Work item is titled from the first line.</td></tr>
+          <tr><td><strong>Repeat</strong></td><td><span class="pill mute">Once</span> now, or <span class="pill ok">Daily</span> (09:00), <span class="pill ok">Weekly</span> (Mon 09:00), <span class="pill ok">Monthly</span> (the 1st, 09:00). See §4.</td></tr>
+          <tr><td><strong>Attach</strong></td><td>Files land in the Work item's <code class="inline">uploads/</code> folder and are committed, so the crew can read them at an exact path.</td></tr>
+          <tr><td><strong>▶ Start</strong></td><td>Sets up the workspace and dispatches the work. In ~1–2 s the Work item appears in the list below and the crew begins.</td></tr>
+        </tbody>
+      </table></div>
+      <p>You never fill in a form of harness rules, acceptance criteria or a Kanban board — that older “wizard” is gone. Under the hood the order still becomes real Kanban tasks the dispatcher works (see §6); you just don't have to manage them.</p>
+      <div class="call watch"><span class="call-label">When NOT to use Work</span><p>For a one-off question or a single quick action, just talk to Sparky in a chat. A Work item is for real, standing work you want done autonomously and kept — especially anything recurring.</p></div>
+
+      <h3>Writing a good order</h3>
+      <p>The crew is only as good as the order. A vague goal decomposes into vague tasks and a weak result; a specific one gives the crew something to actually finish and lets you tell whether it did. Four things make an order land:</p>
+      <ul>
+        <li><strong>Name the deliverable.</strong> Say what you want out and where — a file in <code class="inline">outputs/</code>, a one-line PASS/FAIL summary, a short report. “Do X” with no output in mind produces work you can't check.</li>
+        <li><strong>Say what “done” looks like.</strong> The check you'd apply yourself — “flag anything over 90%”, “the top 5 with counts”, “under 200 words”. It becomes the crew's target.</li>
+        <li><strong>Give it the inputs.</strong> The crew can't guess where a file is. Attach it (it lands in <code class="inline">uploads/</code>) or name the exact path; for a chat file, mention its real path in the order.</li>
+        <li><strong>One goal per Work item.</strong> Split a mega-goal into separate Work items — a single order that bundles five unrelated jobs decomposes badly. Keep each order to one thing worth tracking as one thing.</li>
+      </ul>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Vague</th><th>Specific</th></tr></thead>
+        <tbody>
+          <tr><td>“Improve the server.”</td><td>“Check disk, RAM and GPU/VRAM on the box; give me a one-line-per-check PASS/FAIL, flagging anything over 90% or 80°C.”</td></tr>
+          <tr><td>“Analyse the logs.”</td><td>“Read the errors in the app log from the last 7 days and write <code>outputs/log-summary.md</code> with the top 5 recurring errors and their counts.”</td></tr>
+          <tr><td>“Research competitors.”</td><td>“List notable releases from &lt;competitor A, B&gt; in the last month; save a short digest with one-line takeaways to <code>outputs/</code>.”</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="comms-en-blueprints">
+      <div class="step-head"><span class="step-num">02</span><h2>Blueprints</h2></div>
+      <p class="lede">One-click templates that fill the order box for you.</p>
+      <p>Under the order box is a <strong>📋 Blueprints</strong> strip (shown by default; click the header to fold it). Each blueprint — Morning briefing, Weekly review, Server health report, Topic news digest, Competitor watch, Price watch, Bills reminder, Daily learning, Weekly meal plan, Codebase review, Custom reminder, On-this-day — fills the goal and sets a suggested <strong>Repeat</strong> cadence.</p>
+      <p>Clicking a blueprint <strong>never submits on its own</strong>: it loads the text for you to review and edit. Blueprints with a <code class="inline">&lt;placeholder&gt;</code> (topic, competitors, product…) flag it in the status line — replace the placeholders, then Start.</p>
+    </section>
+
+    <section class="step" id="comms-en-watch">
+      <div class="step-head"><span class="step-num">03</span><h2>Watching Work</h2></div>
+      <p class="lede">The list is your history; each Work item's card is its live trace.</p>
+      <p>Every Work item you have given is in the list, with a state and when it last moved. Click one to open its detail. A status strip at the top says what it is doing right now, and the view refreshes on its own while there is open work:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill mute">⏳ Preparing tasks</span></td><td>The crew is breaking your order into steps. This takes ~1–2 min (a real model call), during which the board is nearly empty — that is normal.</td></tr>
+          <tr><td><span class="pill ok">⚙️ Working</span></td><td>A task is running right now. Tasks fill in and move as they complete.</td></tr>
+          <tr><td><span class="pill warn">🕒 Queued</span></td><td>Tasks are waiting for the dispatcher (it picks up roughly every 60 s).</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Results</strong> land in the Work item's <code class="inline">outputs/</code> folder — open it from the workspace. Nothing is deleted: a finished Work item stays in the list as the record of what was done.</p>
+    </section>
+
+    <section class="step" id="comms-en-recurring">
+      <div class="step-head"><span class="step-num">04</span><h2>Recurring Work</h2></div>
+      <p class="lede">A repeating order is a real Hermes cron job on Sparky — not a concept this app invented.</p>
+      <p>Choosing a <strong>Repeat</strong> other than Once attaches a cron job that re-runs the order on that cadence. The recurring run is framed to <strong>reuse the procedure the first run works out</strong>: the first run figures the job out and saves it to the Work item's Playbook; later runs read that and execute instead of re-researching every time. So a monthly report doesn't drift from month to month.</p>
+    </section>
+
+    <section class="step" id="comms-en-group">
+      <div class="step-head"><span class="step-num">05</span><h2>Group rounds</h2></div>
+      <p class="lede">Ask several of the crew at once, right inside a chat, with <strong>@mentions</strong>.</p>
+      <p>Start a message with two or more names — <code class="inline">@dev @research compare these two libraries</code> — or with <code class="inline">@all</code>. The named members take short turns in the same chat: each answers or passes, can pull a teammate in with <code class="inline">@name</code>, and flags you with <code class="inline">@user</code> when the decision is yours. Rounds are capped so a discussion can't spin on its own. A single <code class="inline">@name</code> just hands that one message to that member.</p>
+      <p>There are no separate named “Rooms” any more (retired 2026-12-24, never used): a group round lives in the chat where you asked it.</p>
+    </section>
+
+    <section class="step" id="comms-en-engine">
+      <div class="step-head"><span class="step-num">06</span><h2>Under the hood</h2></div>
+      <p class="lede">What actually runs, so nothing is a black box.</p>
+      <p><strong>A Work item</strong> creates a real Hermes project with a git-initialised workspace (<code class="inline">uploads/ · library/ · outputs/</code>), then puts your goal on a Kanban board and runs <code class="inline">hermes kanban decompose</code> on it. The breakdown happens inside Hermes, in a separate process — the crew is not asked over chat to propose tasks. The gateway's embedded dispatcher then works the resulting tasks (~60 s ticks) autonomously; it survives app restarts.</p>
+      <p><strong>Two schedulers exist, independently:</strong> recurring Work uses Sparky's gateway cron; per-bot <em>Routines</em> (⋮ → Routines) use each bot's own Hermes cron. They share no storage and no trigger.</p>
+      <p><strong>One implementation, two places:</strong> the Work tab in Comms is an embedded view of the standalone <code class="inline">/work</code> page (via an iframe), so the tab and the sidebar page are always identical — the same pattern the Kanban and Audit tabs use.</p>
+      <div class="call fix"><span class="call-label">Goals, in short</span><p>For a short guide to goals — what each state means, what to do with a blocked task, goals that repeat, files and closing — see <a href="/spark-inference/work/how">How goals work</a>.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Comms manual — a living document. Update it when the Comms/Work UI changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="chat">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Chat &amp; Delegation</h2>
+      
+      <p>What actually happens when you send a message, where the conversation lives, how work gets handed off, and what to read when a turn goes wrong.</p>
+    </div>
+    <div class="mpart-chat">
+      <section class="step" id="chat-en-path">
+      <div class="step-head"><span class="step-num">00</span><h2>Where a turn goes</h2></div>
+      <p class="lede">Every message goes through the <strong>Gateway</strong> — the same Hermes process that runs the cron dispatcher and spawns Kanban workers. Its health is your chat's health, and Work's too.</p>
+      <p>The turn is a <em>run</em> against a persisted session. Three things travel with it: your message, the conversation so far, and the reasoning level for this turn. Nothing is written to a config file and no process is restarted, so a setting can change mid-conversation without costing you the thread.</p>
+      <div class="call fix">
+        <span class="call-label">Why not ACP, which used to carry this</span>
+        <p>ACP kept the conversation inside its adapter's own memory, so <strong>every subprocess restart destroyed it</strong> — reproduced 3 times out of 3. Anything needing Hermes to re-read its config forced that restart, because config is read once at startup with no hot reload. Measured: a turn that changed the reasoning level took <strong>53–70s</strong>; one that did not, <strong>9s</strong>. Passing the conversation explicitly is what Hermes's own gateway does for Telegram and Slack — the native pattern, not a workaround.</p>
+      </div>
+      <p>ACP is still in the codebase — it's how the <strong>DEV agent attaches to an editor (Zed over ACP)</strong>, which is the surface that protocol is actually for (see Crew Capabilities). It no longer carries the chat.</p>
+    </section>
+
+    <section class="step" id="chat-en-sessions">
+      <div class="step-head"><span class="step-num">01</span><h2>Sessions and who owns them</h2></div>
+      <p class="lede">A session is one conversation, stored by Hermes itself — not by this app, and not in a browser tab.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Action</th><th>What it really does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>👤 Mine</strong></td><td>The default view of Past Conversations: your account's own sessions. Each account holds a separate conversation — two people using the chat at once never type into each other's thread.</td></tr>
+          <tr><td><strong>🗂️ All</strong></td><td>Every session on the profile, including ones with no owner: Telegram, cron runs, Kanban workers.</td></tr>
+          <tr><td><strong>＋ New topic / ＋ New chat</strong></td><td>Starts a fresh conversation with clean context. Nothing is deleted — the old one stays in the Chats list.</td></tr>
+          <tr><td><strong>💬 Chats rail</strong></td><td>Your conversations, named by Hermes itself (the same title Telegram, the CLI and the Hermes desktop app show; rename any yourself and Hermes never overwrites it). Search them, 📌 pin the ones you reuse (a Hermes pin: never auto-archived), and right-click one for Rename / Pin / Continue / Copy ID / Open read-only / End.</td></tr>
+          <tr><td><strong>⏹ End</strong></td><td>Marks a session ended so it stops being offered as continuable. History is untouched.</td></tr>
+          <tr><td><strong>📖 Continuing session …</strong></td><td>You picked an older conversation from the history. New replies use <em>its</em> messages as context instead of the current thread's.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">A session with no owner is not an error</span>
+        <p>Attribution comes from this app's own activity log — Hermes's session store has no idea this app has accounts. A blank owner means the conversation did not come through this chat, or predates turns recording which session they landed in. It is shown blank rather than guessed at.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-en-reasoning">
+      <div class="step-head"><span class="step-num">02</span><h2>Reasoning</h2></div>
+      <p class="lede">The level is chosen <strong>per turn</strong> and travels inside the request.</p>
+      <p>That matters for one concrete reason: it reaches nobody else. A level applied through a config file is shared by every Kanban worker on the same profile, so making your chat fast would make a running Work item do its calculations with reasoning switched off, silently. Per turn, that cannot happen.</p>
+      <h3>Adaptive</h3>
+      <p>Turns reasoning <strong>off</strong> only for messages it is confident about — a greeting or an acknowledgement with nothing to work out. Everything else keeps the configured level: a question, a number, an attachment, anything over 60 characters. It is deliberately one-directional; it never raises the level, only declines to lower it.</p>
+      <div class="call fix">
+        <span class="call-label">Read the line under the reply</span>
+        <p><code class="inline">⚡ answered without thinking</code> means it judged the message trivial. <code class="inline">⚡ reasoning: default</code> plus a reason means it decided <em>not</em> to lower the level — adaptive is working, it just said no.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-en-files">
+      <div class="step-head"><span class="step-num">03</span><h2>Attachments</h2></div>
+      <p class="lede">Documents and images take different routes, for a reason that was paid for.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Kind</th><th>Route</th></tr></thead>
+        <tbody>
+          <tr><td>Documents (PDF, docx, code…)</td><td>Written to a real file on disk with a unique prefix; the agent is given the <strong>exact path</strong>.</td></tr>
+          <tr><td>Images</td><td>Sent inside the request itself.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">Why documents are never sent inline</span>
+        <p>They were once, with a synthetic URI. The agent could not resolve it, ran <code class="inline">find</code> instead, picked an unrelated real file that happened to share the name, and <strong>confidently reported that file's contents as the attachment</strong>. An exact path removes the need to search at all.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">The current model cannot see</span>
+        <p>Its own capabilities report <code class="inline">vision: false</code>. It reads documents fine; it cannot describe a screenshot. That changes the day a vision-capable model is deployed.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-en-delegation">
+      <div class="step-head"><span class="step-num">04</span><h2>Delegation</h2></div>
+      <p class="lede">The agent can hand work to <strong>subagents</strong> — children with a fresh conversation, their own terminal and their own toolset. Only their final summary comes back, so heavy work never floods the main context.</p>
+      <h3>It does not block</h3>
+      <p>Dispatch returns immediately and the result arrives on its own later. This is not optional: on this build, top-level delegations <strong>always</strong> run in the background — the parameter that used to control it is gone, deprecated and ignored. While children run, the agent can list, steer or stop them.</p>
+      <div class="call watch">
+        <span class="call-label">Started is not finished</span>
+        <p>If the agent tells you a delegated task is done at the moment it dispatched it, it is wrong — it started it. Check the <strong>Jobs</strong> tab (background activity) in the left rail.</p>
+      </div>
+      <h3>What it buys, honestly</h3>
+      <p>Children are threads in the same process, so they pay <strong>no cold start</strong>. A Kanban card, by contrast, spawns a whole separate OS process that reloads the agent's entire identity document with no context — well over a minute before it does anything.</p>
+      <p>And the model genuinely serves them concurrently. Measured by the Benchmark module's concurrency suite on this machine: <strong>4 concurrent requests finish in 24–29s where the same 4 in sequence take 62–64s</strong> — 2.1x to 2.7x, throughput 16 → 36–43 tok/s. Re-run it after any engine or model change rather than trusting that number.</p>
+      <div class="call fix">
+        <span class="call-label">When routing to a specialist is worth it</span>
+        <p>Only when it reaches a genuinely different model, or when you want a reviewer that has not already seen and rationalised the work. Profiles no longer have to share one deployment: each sub-agent can be pointed at its own running Recipe — or an Ollama Cloud model — in <strong>System → Advanced → Crew &amp; identity → Agent Identity &amp; Model Assignment</strong>. A sub-agent left on "Use Sparky's" still shares the orchestrator's model and then differs only by its instructions, never by ability.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">A per-agent model is a deliberate, per-profile choice</span>
+        <p><strong>Save &amp; Configure</strong> on one profile applies to that profile alone — it saves only that agent's endpoint and restarts its session, so setting one specialist's model can never wipe another's. The endpoint reconciler then <em>keeps</em> it there instead of pulling it back to the orchestrator's model, because the choice is recorded as that profile's own. Verified live: Research answering on <code class="inline">gemma4:31b-cloud</code> while Sparky stays on its own model.</p>
+      </div>
+      <h3>When not to delegate</h3>
+      <p>A single tool call: just call the tool. Mechanical multi-step work with no reasoning: <code class="inline">execute_code</code> is cheaper. Anything that needs to ask you something: a child cannot ask questions. Work that must survive this session: see below.</p>
+    </section>
+
+    <section class="step" id="chat-en-durable">
+      <div class="step-head"><span class="step-num">05</span><h2>Work that must survive</h2></div>
+      <p class="lede">Subagents die with the session. <code class="inline">/stop</code>, a new session, or the process exiting discards anything still running.</p>
+      <p>For work that must outlive the conversation, or that you want to <em>see</em>, the answer is a <strong>Kanban card</strong> — a real card the dispatcher picks up in its own process, visible on the board, surviving restarts. That is also what a Work item is made of.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>You want…</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Several independent pieces, fast, now</td><td>One delegation batch</td></tr>
+          <tr><td>Heavy output kept out of the conversation</td><td>A subagent</td></tr>
+          <tr><td>Tracked, visible, survives a restart</td><td>A Kanban card</td></tr>
+          <tr><td>Repeating on a schedule</td><td>A cron job — see the Work procedure</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="chat-en-wrong">
+      <div class="step-head"><span class="step-num">06</span><h2>When something goes wrong</h2></div>
+      <h3>The turn is taking too long</h3>
+      <p>A turn has one budget — <strong>600s normally, 1200s with an attachment</strong> — shared by everything it does, and the page waits exactly as long as the backend does. A turn that legitimately runs long (a background delegation) can climb to an absolute ceiling of <strong>90 minutes</strong>. If it runs out you get a real message, not silence.</p>
+      <h3>Steer it — don't resend</h3>
+      <p>If a reply is heading the wrong way, or you thought of something to add, <strong>just type it while the reply is still generating</strong>. It's fed into the <em>same</em> live run (Hermes's own steer — <code class="inline">POST /v1/runs/{id}/steer</code>), so the agent course-corrects mid-turn instead of you waiting it out. Resending, by contrast, starts a <strong>second</strong> run of the whole thing on one GPU — so <strong>check the Jobs tab (background activity) before resending</strong>: the first turn may still be finishing.</p>
+      <h3>"Context length exceeded" with a small number</h3>
+      <p>The number is the size <em>after</em> compression, not a limit you crossed. It means the engine rejected the request anyway — usually because its slots were full of other work. Hermes compresses on its own at 50% of the window, so a normal conversation should never reach this.</p>
+      <h3>Where the real reason lives</h3>
+      <p>The <strong>Gateway</strong> page's journal. Once a failure comes back as a bare error string, that journal is the only place it explains itself — a provider rejection, an overflow, a compression that gave up.</p>
+    </section>
+
+    <section class="step" id="chat-en-checklist">
+      <div class="step-head"><span class="step-num">07</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Agent does not know who you are? — you are signed in as <code class="inline">admin</code>, a shared service account. Sign in as yourself.</li>
+        <li>Banner says you are continuing an old session? — you picked one from the history. "Back to latest" clears it.</li>
+        <li>Attached an image and nothing happened? — this model has no vision.</li>
+        <li>Delegated task reported done suspiciously fast? — dispatch is not completion.</li>
+        <li>Turn failed and the message is unhelpful? — Gateway → journal.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Chat — a living procedure, update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/start">← Start here: install &amp; first boot</a></span>
+      <span><a href="/spark-inference/manuals/crew">Crew, skills &amp; memory →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">💬 Chat y Work</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#comms-es">1. Comms y Work</a>
+        <ol>
+          
+          <li><a href="#comms-es-rail">El rail de Comms</a></li>
+          
+          <li><a href="#comms-es-order">Dar una orden</a></li>
+          
+          <li><a href="#comms-es-blueprints">Blueprints</a></li>
+          
+          <li><a href="#comms-es-watch">Seguir Work</a></li>
+          
+          <li><a href="#comms-es-recurring">Work recurrente</a></li>
+          
+          <li><a href="#comms-es-group">Rondas de grupo</a></li>
+          
+          <li><a href="#comms-es-engine">Por debajo</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#chat-es">2. Chat y delegación</a>
+        <ol>
+          
+          <li><a href="#chat-es-camino">Por dónde va un turno</a></li>
+          
+          <li><a href="#chat-es-sesiones">Sesiones y de quién son</a></li>
+          
+          <li><a href="#chat-es-razonamiento">Razonamiento</a></li>
+          
+          <li><a href="#chat-es-ficheros">Adjuntos</a></li>
+          
+          <li><a href="#chat-es-delegacion">Delegación</a></li>
+          
+          <li><a href="#chat-es-duradero">Trabajo que debe sobrevivir</a></li>
+          
+          <li><a href="#chat-es-falla">Cuando algo falla</a></li>
+          
+          <li><a href="#chat-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="is-current">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Chat y Work</h1>
+    <p class="ch-dek">Lo que usas cada día: hablar con Sparky, delegar, objetivos.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#comms-es">1. Comms y Work</a></li><li><a href="#chat-es">2. Chat y delegación</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="comms-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Comms y Work</h2>
+      
+      <p>Cómo funcionan de verdad el rail de chat, el Work autónomo y las rondas de grupo — la UI actual, qué hace cada control, y qué hace el crew solo por debajo. Para cualquiera que use la pestaña Comms.</p>
+    </div>
+    <div class="mpart-comms">
+      <section class="step" id="comms-es-rail">
+      <div class="step-head"><span class="step-num">00</span><h2>El rail de Comms</h2></div>
+      <p class="lede">La columna izquierda de Comms es un rail con dos pestañas. Es igual para cada perfil.</p>
+      <ul>
+        <li><strong>💬 Chats</strong> — tus conversaciones en el perfil actual. Con búsqueda, <strong>📌 fijado</strong>, y agrupadas por cuándo estuvieron activas (Hoy / Ayer / …). Clic para abrir; <strong>clic derecho</strong> para <em>Rename · ✨ Auto-name · Pin · Continue here · Copy ID · Open read-only · End</em>. <strong>＋ New chat</strong> abre una nueva.</li>
+        <li><strong>🤖 Bots</strong> — el crew (Sparky, Dev, Research, Assistant) y tus bots personalizados. Clic para chatear. <strong>＋ New ▾</strong> añade un <em>bot</em> o una <em>section</em>. <strong>Clic derecho en un bot</strong> para <em>Mute</em> (silencia su badge de no-leídos) o <em>Move</em> a una sección. Secciones y mutes son tu vista, guardada por navegador.</li>
+      </ul>
+      <p>Lo que el crew ejecuta solo (crons, tareas Kanban despachadas, subagentes) está en <strong>System → Trace</strong>. Las tareas recurrentes por-bot están en el menú <strong>⋮</strong> → <strong>Routines</strong>.</p>
+      <p>Los chats tienen nombre, no hash: Hermes auto-titula la mayoría desde el primer mensaje, y la app rellena el resto (<strong>✨ Auto-name</strong>). Renómbralos con el <strong>✎</strong> junto al nombre; tu nombre siempre gana.</p>
+    </section>
+
+    <section class="step" id="comms-es-order">
+      <div class="step-head"><span class="step-num">01</span><h2>Dar una orden</h2></div>
+      <p class="lede">Un Work item es trabajo autónomo hacia un objetivo. Tú describes qué quieres; el crew lo hace en segundo plano.</p>
+      <p>Abre <strong>🎯 Work</strong>. Arriba hay una caja: <strong>“Give an order — the crew works it autonomously.”</strong> Escribe qué quieres en lenguaje natural, adjunta archivos si quieres, elige una cadencia <strong>Repeat</strong>, y pulsa <strong>▶ Start</strong>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Control</th><th>Qué hace</th></tr></thead>
+        <tbody>
+          <tr><td>La caja de orden</td><td>Tu objetivo con tus palabras — p. ej. <em>“Revisa los logs del servidor de este mes y mándame un resumen de lo raro.”</em> El Work item se titula desde la primera línea.</td></tr>
+          <tr><td><strong>Repeat</strong></td><td><span class="pill mute">Once</span> ahora, o <span class="pill ok">Daily</span> (09:00), <span class="pill ok">Weekly</span> (lun 09:00), <span class="pill ok">Monthly</span> (día 1, 09:00). Ver §4.</td></tr>
+          <tr><td><strong>Attach</strong></td><td>Los archivos van a la carpeta <code class="inline">uploads/</code> del Work item y se commitean, para que el crew los lea en una ruta exacta.</td></tr>
+          <tr><td><strong>▶ Start</strong></td><td>Prepara el workspace y despacha el trabajo. En ~1–2 s el Work item aparece en la lista y el crew empieza.</td></tr>
+        </tbody>
+      </table></div>
+      <p>No rellenas un formulario de reglas de harness, criterios de aceptación ni un tablero Kanban — ese “wizard” antiguo desapareció. Por debajo la orden sigue convirtiéndose en tareas Kanban reales que el dispatcher trabaja (ver §6); simplemente no tienes que gestionarlas.</p>
+      <div class="call watch"><span class="call-label">Cuándo NO usar Work</span><p>Para una pregunta puntual o una acción única, habla con Sparky en un chat. Un Work item es para trabajo real y continuado que quieres hecho de forma autónoma y guardado — sobre todo si es recurrente.</p></div>
+
+      <h3>Cómo escribir una buena orden</h3>
+      <p>El crew rinde tanto como la orden. Un objetivo vago se descompone en tareas vagas y un resultado flojo; uno específico le da al crew algo que terminar de verdad y te deja comprobar si lo hizo. Cuatro cosas hacen que una orden funcione:</p>
+      <ul>
+        <li><strong>Nombra el entregable.</strong> Di qué quieres de salida y dónde — un fichero en <code class="inline">outputs/</code>, un resumen de una línea PASS/FAIL, un informe corto. “Haz X” sin un output en mente produce trabajo que no puedes comprobar.</li>
+        <li><strong>Di qué es “hecho”.</strong> El criterio que aplicarías tú — “marca lo que pase de 90%”, “los 5 con conteos”, “menos de 200 palabras”. Se convierte en el objetivo del crew.</li>
+        <li><strong>Dale los inputs.</strong> El crew no adivina dónde está un fichero. Adjúntalo (va a <code class="inline">uploads/</code>) o nombra la ruta exacta; si es un fichero del chat, menciona su ruta real en la orden.</li>
+        <li><strong>Un objetivo por Work item.</strong> Parte un mega-objetivo en Work items separados — una sola orden que junta cinco trabajos sin relación se descompone mal. Que cada orden sea una cosa que valga la pena seguir como una.</li>
+      </ul>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Vago</th><th>Específico</th></tr></thead>
+        <tbody>
+          <tr><td>“Mejora el servidor.”</td><td>“Comprueba disco, RAM y GPU/VRAM de la box; dame un PASS/FAIL de una línea por check, marcando lo que pase de 90% o 80°C.”</td></tr>
+          <tr><td>“Analiza los logs.”</td><td>“Lee los errores del log de la app de los últimos 7 días y escribe <code>outputs/log-summary.md</code> con los 5 errores recurrentes top y sus conteos.”</td></tr>
+          <tr><td>“Investiga a la competencia.”</td><td>“Lista los lanzamientos notables de &lt;competidor A, B&gt; del último mes; guarda un digest corto con conclusiones de una línea en <code>outputs/</code>.”</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="comms-es-blueprints">
+      <div class="step-head"><span class="step-num">02</span><h2>Blueprints</h2></div>
+      <p class="lede">Plantillas de un clic que rellenan la caja de orden por ti.</p>
+      <p>Bajo la caja hay una tira <strong>📋 Blueprints</strong> (desplegada por defecto; clic en el header para plegar). Cada plantilla — Morning briefing, Weekly review, Server health report, Topic news digest, Competitor watch, Price watch, Bills reminder, Daily learning, Weekly meal plan, Codebase review, Custom reminder, On-this-day — rellena el goal y pone una cadencia <strong>Repeat</strong> sugerida.</p>
+      <p>Clicar una plantilla <strong>nunca envía sola</strong>: carga el texto para que lo revises y edites. Las que llevan un <code class="inline">&lt;placeholder&gt;</code> (topic, competitors, product…) te avisan en la línea de estado — reemplázalos y luego Start.</p>
+    </section>
+
+    <section class="step" id="comms-es-watch">
+      <div class="step-head"><span class="step-num">03</span><h2>Seguir Work</h2></div>
+      <p class="lede">La lista es tu histórico; la ficha de cada Work item es su traza en vivo.</p>
+      <p>Cada Work item que has dado está en la lista, con su estado y cuándo se movió. Clic para abrir el detalle. Una banda de estado arriba dice qué está haciendo ahora mismo, y la vista se refresca sola mientras haya trabajo abierto:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Estado</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill mute">⏳ Preparing tasks</span></td><td>El crew está partiendo tu orden en pasos. Tarda ~1–2 min (una llamada real al modelo), durante los cuales el board está casi vacío — es normal.</td></tr>
+          <tr><td><span class="pill ok">⚙️ Working</span></td><td>Una tarea se está ejecutando ahora. Las tareas aparecen y se mueven al completarse.</td></tr>
+          <tr><td><span class="pill warn">🕒 Queued</span></td><td>Las tareas esperan al dispatcher (las coge cada ~60 s).</td></tr>
+        </tbody>
+      </table></div>
+      <p>Los <strong>resultados</strong> aterrizan en la carpeta <code class="inline">outputs/</code> del Work item — ábrela desde el workspace. Nada se borra: un Work item terminado queda en la lista como registro de lo hecho.</p>
+    </section>
+
+    <section class="step" id="comms-es-recurring">
+      <div class="step-head"><span class="step-num">04</span><h2>Work recurrente</h2></div>
+      <p class="lede">Una orden que se repite es un cron real de Hermes en Sparky — no un concepto que inventó esta app.</p>
+      <p>Elegir un <strong>Repeat</strong> distinto de Once engancha un cron que re-ejecuta la orden en esa cadencia. La ejecución recurrente está enmarcada para <strong>reutilizar el procedimiento que la primera resuelve</strong>: la primera lo averigua y lo guarda en la Playbook del Work item; las siguientes lo leen y ejecutan en vez de re-investigar cada vez. Así un informe mensual no deriva de un mes a otro.</p>
+    </section>
+
+    <section class="step" id="comms-es-group">
+      <div class="step-head"><span class="step-num">05</span><h2>Rondas de grupo</h2></div>
+      <p class="lede">Pregunta a varios del crew a la vez, dentro de un chat, con <strong>@menciones</strong>.</p>
+      <p>Empieza un mensaje con dos o más nombres — <code class="inline">@dev @research compara estas dos librerías</code> — o con <code class="inline">@all</code>. Los miembros nombrados se turnan brevemente en el mismo chat: cada uno responde o pasa, puede meter a otro con <code class="inline">@nombre</code>, y te avisa con <code class="inline">@user</code> cuando la decisión es tuya. Las rondas están acotadas para que una discusión no gire sola. Un solo <code class="inline">@nombre</code> le pasa ese mensaje a ese miembro.</p>
+      <p>Ya no hay “Rooms” con nombre aparte (retiradas el 2026-12-24, nunca se usaron): una ronda de grupo vive en el chat donde la pediste.</p>
+    </section>
+
+    <section class="step" id="comms-es-engine">
+      <div class="step-head"><span class="step-num">06</span><h2>Por debajo</h2></div>
+      <p class="lede">Qué se ejecuta de verdad, para que nada sea una caja negra.</p>
+      <p><strong>Un Work item</strong> crea un proyecto Hermes real con un workspace inicializado en git (<code class="inline">uploads/ · library/ · outputs/</code>), pone tu objetivo en un board Kanban y ejecuta <code class="inline">hermes kanban decompose</code> sobre él. El desglose ocurre dentro de Hermes, en otro proceso — no se le pide al crew por chat que proponga tareas. El dispatcher embebido del gateway trabaja luego las tareas (ticks de ~60 s) de forma autónoma; sobrevive a reinicios de la app.</p>
+      <p><strong>Existen dos schedulers, independientes:</strong> el Work recurrente usa el cron del gateway de Sparky; las <em>Routines</em> por-bot (⋮ → Routines) usan el cron de Hermes de cada bot. No comparten almacén ni disparador.</p>
+      <p><strong>Una implementación, dos sitios:</strong> la pestaña Work de Comms es una vista embebida de la página standalone <code class="inline">/work</code> (por iframe), así que la pestaña y la página del sidebar son siempre idénticas — el mismo patrón que usan las pestañas Kanban y Audit.</p>
+      <div class="call fix"><span class="call-label">Objetivos, en corto</span><p>Para una guía corta de los objetivos — qué significa cada estado, qué hacer con una tarea bloqueada, objetivos que se repiten, ficheros y cómo cerrarlos — mira <a href="/spark-inference/work/how">Cómo funcionan los objetivos</a>.</p></div>
+    </section>
+
+    <footer class="doc">Spark Inference · Manual de Comms — documento vivo. Actualízalo cuando cambie la UI de Comms/Work, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="chat-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Chat y Delegación</h2>
+      
+      <p>Qué pasa de verdad cuando envías un mensaje, dónde vive la conversación, cómo se reparte el trabajo, y qué mirar cuando un turno sale mal.</p>
+    </div>
+    <div class="mpart-chat">
+      <section class="step" id="chat-es-camino">
+      <div class="step-head"><span class="step-num">00</span><h2>Por dónde va un turno</h2></div>
+      <p class="lede">Cada mensaje pasa por el <strong>Gateway</strong> — el mismo proceso de Hermes que ejecuta el dispatcher de cron y lanza los workers de Kanban. Su salud es la salud de tu chat, y también la de las misiones.</p>
+      <p>El turno es un <em>run</em> contra una sesión persistida. Con él viajan tres cosas: tu mensaje, la conversación hasta ahora, y el nivel de razonamiento para ese turno. No se escribe ningún fichero de configuración ni se reinicia ningún proceso, así que un ajuste puede cambiar a mitad de conversación sin costarte el hilo.</p>
+      <div class="call fix">
+        <span class="call-label">Por qué no ACP, que era quien lo llevaba antes</span>
+        <p>ACP guardaba la conversación en la memoria de su propio adaptador, así que <strong>cada reinicio del subproceso la destruía</strong> — reproducido 3 de 3 veces. Cualquier cosa que exigiera a Hermes releer su configuración forzaba ese reinicio, porque la lee una sola vez al arrancar y no tiene recarga en caliente. Medido: un turno que cambiaba el nivel de razonamiento tardaba <strong>53–70s</strong>; uno que no, <strong>9s</strong>. Pasar la conversación explícitamente es lo que hace el propio gateway de Hermes para Telegram y Slack — el patrón nativo, no un apaño.</p>
+      </div>
+      <p>ACP sigue en el código — es como el <strong>agente DEV se conecta a un editor (Zed por ACP)</strong>, que es la superficie para la que ese protocolo existe de verdad (ver Crew Capabilities). Ya no lleva el chat.</p>
+    </section>
+
+    <section class="step" id="chat-es-sesiones">
+      <div class="step-head"><span class="step-num">01</span><h2>Sesiones y de quién son</h2></div>
+      <p class="lede">Una sesión es una conversación, guardada por el propio Hermes — no por esta app, ni en una pestaña del navegador.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Acción</th><th>Qué hace de verdad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>👤 Mine</strong></td><td>La vista por defecto de Conversaciones pasadas: las sesiones de tu cuenta. Cada cuenta tiene su propia conversación — dos personas usando el chat a la vez nunca escriben en el hilo de la otra.</td></tr>
+          <tr><td><strong>🗂️ All</strong></td><td>Todas las sesiones del perfil, incluidas las que no tienen dueño: Telegram, ejecuciones de cron, workers de Kanban.</td></tr>
+          <tr><td><strong>＋ New topic / ＋ New chat</strong></td><td>Inicia una conversación nueva con contexto limpio. No se borra nada — la anterior queda en la lista de Chats.</td></tr>
+          <tr><td><strong>💬 Rail de Chats</strong></td><td>Tus conversaciones, con el nombre que les pone Hermes (el mismo que ves en Telegram, la CLI y la app de escritorio de Hermes; si la renombras tú, Hermes no lo sobrescribe). Con búsqueda, 📌 fijado (un pin de Hermes: nunca se auto-archiva), y clic derecho para Rename / Pin / Continuar / Copiar ID / Abrir solo-lectura / End.</td></tr>
+          <tr><td><strong>⏹ End</strong></td><td>Marca una sesión como terminada para que deje de ofrecerse como continuable. El historial no se toca.</td></tr>
+          <tr><td><strong>📖 Continuing session …</strong></td><td>Has elegido una conversación antigua del historial. Las respuestas nuevas usan <em>sus</em> mensajes como contexto, no los del hilo actual.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">Una sesión sin dueño no es un error</span>
+        <p>La atribución sale del log de actividad de esta app — el almacén de sesiones de Hermes no sabe que esta app tiene cuentas. Un dueño vacío significa que la conversación no vino por este chat, o que es anterior a que los turnos registraran en qué sesión aterrizaban. Se muestra vacío en vez de adivinarlo.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-es-razonamiento">
+      <div class="step-head"><span class="step-num">02</span><h2>Razonamiento</h2></div>
+      <p class="lede">El nivel se elige <strong>por turno</strong> y viaja dentro de la petición.</p>
+      <p>Eso importa por un motivo concreto: no llega a nadie más. Un nivel aplicado por fichero de configuración lo comparten todos los workers de Kanban del mismo perfil, así que acelerar tu chat haría que una misión en marcha hiciera sus cálculos sin razonar, en silencio. Por turno, eso no puede pasar.</p>
+      <h3>Adaptativo</h3>
+      <p>Apaga el razonamiento <strong>solo</strong> en mensajes de los que está seguro — un saludo o un acuse de recibo sin nada que resolver. Todo lo demás mantiene el nivel configurado: una pregunta, un número, un adjunto, cualquier cosa de más de 60 caracteres. Es deliberadamente unidireccional: nunca sube el nivel, solo se niega a bajarlo.</p>
+      <div class="call fix">
+        <span class="call-label">Lee la línea bajo la respuesta</span>
+        <p><code class="inline">⚡ answered without thinking</code> significa que juzgó el mensaje trivial. <code class="inline">⚡ reasoning: default</code> con un motivo significa que decidió <em>no</em> bajar el nivel — el adaptativo está funcionando, simplemente dijo que no.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-es-ficheros">
+      <div class="step-head"><span class="step-num">03</span><h2>Adjuntos</h2></div>
+      <p class="lede">Documentos e imágenes van por caminos distintos, por una razón que se pagó cara.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Tipo</th><th>Camino</th></tr></thead>
+        <tbody>
+          <tr><td>Documentos (PDF, docx, código…)</td><td>Se escriben a un fichero real en disco con prefijo único; al agente se le da la <strong>ruta exacta</strong>.</td></tr>
+          <tr><td>Imágenes</td><td>Van dentro de la propia petición.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="call watch">
+        <span class="call-label">Por qué los documentos nunca van inline</span>
+        <p>Lo iban, con una URI sintética. El agente no supo resolverla, hizo <code class="inline">find</code>, cogió un fichero real distinto que casualmente se llamaba igual, y <strong>reportó el contenido de ese fichero como si fuera el adjunto</strong>. Una ruta exacta elimina la necesidad de buscar.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">El modelo actual no ve</span>
+        <p>Sus propias capacidades declaran <code class="inline">vision: false</code>. Lee documentos sin problema; no puede describir una captura. Eso cambia el día que se despliegue un modelo con visión.</p>
+      </div>
+    </section>
+
+    <section class="step" id="chat-es-delegacion">
+      <div class="step-head"><span class="step-num">04</span><h2>Delegación</h2></div>
+      <p class="lede">El agente puede repartir trabajo a <strong>subagentes</strong> — hijos con conversación nueva, su propia terminal y su propio juego de herramientas. Solo vuelve su resumen final, así que el trabajo pesado nunca inunda el contexto principal.</p>
+      <h3>No bloquea</h3>
+      <p>El despacho vuelve inmediatamente y el resultado llega solo, más tarde. Y no es opcional: en esta versión las delegaciones de primer nivel se ejecutan <strong>siempre</strong> en segundo plano — el parámetro que lo controlaba ya no existe, está obsoleto y se ignora. Mientras los hijos corren, el agente puede listarlos, corregirlos o pararlos.</p>
+      <div class="call watch">
+        <span class="call-label">Lanzado no es terminado</span>
+        <p>Si el agente te dice que una tarea delegada está hecha en el momento de despacharla, se equivoca: la ha empezado. Mira la pestaña <strong>Jobs</strong> (actividad de fondo) en el rail izquierdo.</p>
+      </div>
+      <h3>Qué aporta, honestamente</h3>
+      <p>Los hijos son hilos del mismo proceso, así que <strong>no pagan arranque en frío</strong>. Una tarjeta de Kanban, en cambio, lanza un proceso del sistema entero que recarga todo el documento de identidad del agente sin contexto — bastante más de un minuto antes de hacer nada.</p>
+      <p>Y el modelo los sirve concurrentes de verdad. Medido por la suite de concurrencia del módulo Benchmark en esta máquina: <strong>4 peticiones concurrentes terminan en 24–29s donde las mismas 4 en secuencia tardan 62–64s</strong> — de 2,1x a 2,7x, rendimiento 16 → 36–43 tok/s. Vuelve a medirlo tras cualquier cambio de motor o modelo en vez de fiarte de ese número.</p>
+      <div class="call fix">
+        <span class="call-label">Cuándo compensa enrutar a un especialista</span>
+        <p>Solo cuando llega a un modelo genuinamente distinto, o cuando quieres un revisor que no haya visto y racionalizado ya el trabajo. Los perfiles ya no tienen por qué compartir un mismo despliegue: cada subagente puede apuntar a su propia Recipe en marcha — o a un modelo de Ollama Cloud — en <strong>System → Advanced → Crew &amp; identity → Agent Identity &amp; Model Assignment</strong>. Un subagente dejado en "Use Sparky's" sigue compartiendo el modelo del orquestador y entonces se diferencia solo por sus instrucciones, nunca por capacidad.</p>
+      </div>
+      <div class="call watch">
+        <span class="call-label">El modelo por agente es una elección deliberada y por perfil</span>
+        <p><strong>Save &amp; Configure</strong> en un perfil se aplica solo a ese perfil — guarda únicamente el endpoint de ese agente y reinicia su sesión, así que fijar el modelo de un especialista nunca puede borrar el de otro. El reconciliador de endpoints lo <em>mantiene</em> ahí en vez de devolverlo al modelo del orquestador, porque la elección queda registrada como propia de ese perfil. Verificado en vivo: Research respondiendo en <code class="inline">gemma4:31b-cloud</code> mientras Sparky sigue en su propio modelo.</p>
+      </div>
+      <h3>Cuándo NO delegar</h3>
+      <p>Una sola llamada a herramienta: llama a la herramienta. Trabajo mecánico de varios pasos sin razonamiento: <code class="inline">execute_code</code> es más barato. Algo que necesite preguntarte: un hijo no puede hacer preguntas. Trabajo que debe sobrevivir a la sesión: ver abajo.</p>
+    </section>
+
+    <section class="step" id="chat-es-duradero">
+      <div class="step-head"><span class="step-num">05</span><h2>Trabajo que debe sobrevivir</h2></div>
+      <p class="lede">Los subagentes mueren con la sesión. Un <code class="inline">/stop</code>, una sesión nueva o el proceso terminando descartan lo que siguiera corriendo.</p>
+      <p>Para trabajo que deba durar más que la conversación, o que quieras <em>ver</em>, la respuesta es una <strong>tarjeta de Kanban</strong> — una tarjeta real que el dispatcher recoge en su propio proceso, visible en el tablero, que sobrevive a los reinicios. Es también de lo que está hecha una misión.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Quieres…</th><th>Usa</th></tr></thead>
+        <tbody>
+          <tr><td>Varias piezas independientes, rápido, ahora</td><td>Un lote de delegación</td></tr>
+          <tr><td>Salida pesada fuera de la conversación</td><td>Un subagente</td></tr>
+          <tr><td>Seguimiento, visible, sobrevive a un reinicio</td><td>Una tarjeta de Kanban</td></tr>
+          <tr><td>Que se repita en el tiempo</td><td>Un cron — ver el procedimiento de Work</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="step" id="chat-es-falla">
+      <div class="step-head"><span class="step-num">06</span><h2>Cuando algo falla</h2></div>
+      <h3>El turno tarda demasiado</h3>
+      <p>Un turno tiene un presupuesto único — <strong>600s normalmente, 1200s con adjunto</strong> — compartido por todo lo que haga, y la página espera exactamente lo mismo que el backend. Un turno que legítimamente se alarga (una delegación en background) puede subir hasta un techo absoluto de <strong>90 minutos</strong>. Si se agota recibes un mensaje real, no silencio.</p>
+      <h3>Redirígelo (steer) — no reenvíes</h3>
+      <p>Si una respuesta va por mal camino, o se te ocurre algo que añadir, <strong>escríbelo mientras la respuesta se sigue generando</strong>. Se inyecta en el <em>mismo</em> run en vivo (el steer propio de Hermes — <code class="inline">POST /v1/runs/{id}/steer</code>), así que el agente corrige a mitad de turno en vez de que esperes a que acabe. Reenviar, en cambio, arranca un <strong>segundo</strong> run de todo sobre una sola GPU — así que <strong>mira la pestaña Jobs (actividad de fondo) antes de reenviar</strong>: puede que el primer turno esté terminando.</p>
+      <h3>"Context length exceeded" con un número pequeño</h3>
+      <p>Ese número es el tamaño <em>después</em> de comprimir, no un límite que hayas cruzado. Significa que el motor rechazó la petición igualmente — normalmente porque sus slots estaban llenos de otro trabajo. Hermes comprime solo al 50% de la ventana, así que una conversación normal no debería llegar ahí.</p>
+      <h3>Dónde está el motivo real</h3>
+      <p>En el journal de la página <strong>Gateway</strong>. Una vez que un fallo vuelve como una cadena de error pelada, ese journal es el único sitio donde se explica — un rechazo del proveedor, un desbordamiento, una compresión que se rindió.</p>
+    </section>
+
+    <section class="step" id="chat-es-checklist">
+      <div class="step-head"><span class="step-num">07</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿El agente no sabe quién eres? — has entrado como <code class="inline">admin</code>, una cuenta de servicio compartida. Entra con tu usuario.</li>
+        <li>¿El banner dice que continúas una sesión antigua? — elegiste una del historial. "Back to latest" lo quita.</li>
+        <li>¿Adjuntaste una imagen y no pasó nada? — este modelo no tiene visión.</li>
+        <li>¿Una tarea delegada se reportó hecha sospechosamente rápido? — despachar no es completar.</li>
+        <li>¿El turno falló y el mensaje no ayuda? — Gateway → journal.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Chat — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/start">← Empieza aquí: instalación y primer arranque</a></span>
+      <span><a href="/spark-inference/manuals/crew">Equipo, skills y memoria →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>

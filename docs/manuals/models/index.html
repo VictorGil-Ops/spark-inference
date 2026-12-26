@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" id="doc-html">
+<head><script>window.SPARK_DEMO_BASE = "/spark-inference";</script><script src="/spark-inference/demo-data.js"></script><script src="/spark-inference/demo.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Models &amp; engines — Manuals — Spark Inference</title>
+<link rel="stylesheet" href="/spark-inference/static/css/fonts.css?v=1.0.902">
+
+<style>
+:root {
+
+    --doc-eef0f1: #eef0f1;
+    --doc-ffffff: #ffffff;
+    --doc-e4e7e8: #e4e7e8;
+    --doc-1b1f22: #1b1f22;
+    --doc-5b6368: #5b6368;
+    --doc-d4d8da: #d4d8da;
+    --doc-256f6a: #256f6a;
+    --doc-e2eeed: #e2eeed;
+    --doc-3f7a52: #3f7a52;
+    --doc-e5f0e7: #e5f0e7;
+    --doc-a15b1f: #a15b1f;
+    --doc-f5e9dc: #f5e9dc;
+    --doc-a13d34: #a13d34;
+    --doc-f5e3e0: #f5e3e0;
+    --doc-14171a: #14171a;
+    --doc-1b2024: #1b2024;
+    --doc-232a2e: #232a2e;
+    --doc-e7eaea: #e7eaea;
+    --doc-97a3a6: #97a3a6;
+    --doc-2b3236: #2b3236;
+    --doc-5fc2b9: #5fc2b9;
+    --doc-1d3634: #1d3634;
+    --doc-78c294: #78c294;
+    --doc-1c3322: #1c3322;
+    --doc-e0a05a: #e0a05a;
+    --doc-3a2c19: #3a2c19;
+    --doc-e2837a: #e2837a;
+    --doc-3a201d: #3a201d;
+
+ --doc-eef0f1:#eef0f1;--doc-ffffff:#fff;--doc-e4e7e8:#e4e7e8;--doc-1b1f22:#1b1f22;--doc-5b6368:#5b6368;--doc-d4d8da:#d4d8da;--doc-256f6a:#256f6a;--doc-e2eeed:#e2eeed;--doc-3f7a52:#3f7a52;--doc-e5f0e7:#e5f0e7;--doc-a15b1f:#a15b1f;--doc-f5e9dc:#f5e9dc;--doc-a13d34:#a13d34;--doc-f5e3e0:#f5e3e0;--doc-14171a:#14171a;--doc-1b2024:#1b2024;--doc-232a2e:#232a2e;--doc-e7eaea:#e7eaea;--doc-97a3a6:#97a3a6;--doc-2b3236:#2b3236;--doc-5fc2b9:#5fc2b9;--doc-1d3634:#1d3634;--doc-78c294:#78c294;--doc-1c3322:#1c3322;--doc-e0a05a:#e0a05a;--doc-3a2c19:#3a2c19;--doc-e2837a:#e2837a;--doc-3a201d:#3a201d; 
+    --doc-ch-bg-l: #eef0f1; --doc-ch-surface-l: #ffffff; --doc-ch-ink-l: #1b1f22; --doc-ch-muted-l: #5b6368;
+    --doc-ch-line-l: #d4d8da; --doc-ch-accent-l: #256f6a;
+    --doc-ch-bg-d: #14171a; --doc-ch-surface-d: #1b2024; --doc-ch-ink-d: #e7eaea; --doc-ch-muted-d: #97a3a6;
+    --doc-ch-line-d: #2b3236; --doc-ch-accent-d: #5fc2b9;
+}
+:root { caret-color: transparent; --ch-fs-_82: .82rem; --ch-fs-_85: .85rem; --ch-fs-_8: .8rem; --ch-fs-_92: .92rem; --ch-fs-_9: .9rem; --ch-fs-1_05: 1.05rem; --ch-fs-1_08: 1.08rem; --ch-fs-1_15: 1.15rem; --ch-fs-2_6: 2.6rem; --ch-fs-2: 2rem;
+    --ch-bg: var(--doc-ch-bg-l); --ch-surface: var(--doc-ch-surface-l); --ch-ink: var(--doc-ch-ink-l);
+    --ch-muted: var(--doc-ch-muted-l); --ch-line: var(--doc-ch-line-l); --ch-accent: var(--doc-ch-accent-l); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); } }
+:root[data-theme="dark"] {
+    --ch-bg: var(--doc-ch-bg-d); --ch-surface: var(--doc-ch-surface-d); --ch-ink: var(--doc-ch-ink-d);
+    --ch-muted: var(--doc-ch-muted-d); --ch-line: var(--doc-ch-line-d); --ch-accent: var(--doc-ch-accent-d); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ch-bg); color: var(--ch-ink); font-family: "Source Serif 4", Georgia, serif; line-height: 1.6; }
+.ch-langbar { position: fixed; top: 14px; right: 18px; z-index: 40; display: flex; gap: 6px; background: var(--ch-surface);
+    border: 1px solid var(--ch-line); border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.ch-langbar button { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .04em; font-size: var(--ch-fs-_82);
+    border: none; background: transparent; color: var(--ch-muted); padding: 6px 14px; border-radius: 100px; cursor: pointer; }
+.ch-langbar button.active { background: var(--ch-accent); color: var(--ch-surface); }
+.ch-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; }
+.ch-toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto;
+    font-family: "Barlow Condensed", sans-serif; padding-right: 6px; }
+.ch-toc a { color: var(--ch-muted); text-decoration: none; }
+.ch-toc a:hover { color: var(--ch-accent); }
+.ch-back { display: inline-block; font-size: var(--ch-fs-_85); margin-bottom: 10px; }
+.ch-brand { font-size: var(--ch-fs-1_15); font-weight: 700; color: var(--ch-accent); margin: 0 0 12px; line-height: 1.2; }
+.ch-toc ol { list-style: none; margin: 0; padding: 0; }
+.ch-toc .ch-part > a { display: block; font-weight: 700; color: var(--ch-ink); padding: 6px 0 2px; }
+.ch-toc .ch-part ol a { display: block; padding: 2px 0 2px 12px; font-size: var(--ch-fs-_92); }
+.ch-toc .ch-others { margin-top: 18px; border-top: 1px solid var(--ch-line); padding-top: 10px; font-size: var(--ch-fs-_9); }
+.ch-toc .ch-others a { display: block; padding: 2px 0; }
+.ch-toc .ch-others a.is-current { color: var(--ch-accent); font-weight: 700; }
+.ch-eyebrow { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: var(--ch-fs-_8);
+    color: var(--ch-accent); font-weight: 600; }
+.ch-title { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2_6); font-weight: 700; margin: .1em 0 .1em; line-height: 1.05; }
+.ch-dek { font-size: var(--ch-fs-1_08); color: var(--ch-muted); margin: 0 0 18px; max-width: 62ch; }
+.ch-parts-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-parts-list a { display: inline-block; padding: 5px 12px; border: 1px solid var(--ch-line); border-radius: 100px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ch-ink); text-decoration: none; background: var(--ch-surface); }
+.ch-parts-list a:hover { border-color: var(--ch-accent); color: var(--ch-accent); }
+.ch-part-head { margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--ch-accent); scroll-margin-top: 16px; }
+.ch-part-head .ch-part-n { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--ch-accent);
+    text-transform: uppercase; letter-spacing: .14em; font-size: var(--ch-fs-_8); }
+.ch-part-head h2 { font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-2); font-weight: 700; margin: 2px 0 4px; }
+.ch-part-head.is-single { margin-top: 0; padding-top: 0; border-top: none; }
+.ch-part-head a { color: var(--ch-accent); }
+.ch-part-head p { color: var(--ch-muted); margin: 0 0 22px; max-width: 62ch; }
+.ch-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--ch-line);
+    font-family: "Barlow Condensed", sans-serif; font-size: var(--ch-fs-1_05); }
+.ch-pager a { color: var(--ch-accent); text-decoration: none; font-weight: 600; }
+[class^="mpart-"] { background: transparent; }
+[class^="mpart-"] section.step { scroll-margin-top: 16px; }
+@media (max-width: 820px) {
+    .ch-shell { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 60px; }
+    [class^="mpart-"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ch-toc { position: static; max-height: none; }
+    .ch-toc .ch-part ol, .ch-toc .ch-others { display: none; }   /* phone: parts only */
+    .ch-title { font-size: var(--ch-fs-2); }
+}
+
+.mpart-engines {  caret-color: transparent;  }
+.mpart-engines { 
+    --bg: var(--doc-eef0f1);
+    --surface: var(--doc-ffffff);
+    --surface-2: var(--doc-e4e7e8);
+    --ink: var(--doc-1b1f22);
+    --muted: var(--doc-5b6368);
+    --line: var(--doc-d4d8da);
+    --accent: var(--doc-256f6a);
+    --accent-soft: var(--doc-e2eeed);
+    --ok: var(--doc-3f7a52);
+    --ok-soft: var(--doc-e5f0e7);
+    --warn: var(--doc-a15b1f);
+    --warn-soft: var(--doc-f5e9dc);
+    --crit: var(--doc-a13d34);
+    --crit-soft: var(--doc-f5e3e0);
+    --focus: var(--doc-256f6a);
+   }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mpart-engines { 
+      --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+      --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+      --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+      --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+     } }
+:root[data-theme="dark"] .mpart-engines { 
+    --bg: var(--doc-14171a); --surface: var(--doc-1b2024); --surface-2: var(--doc-232a2e); --ink: var(--doc-e7eaea);
+    --muted: var(--doc-97a3a6); --line: var(--doc-2b3236); --accent: var(--doc-5fc2b9); --accent-soft: var(--doc-1d3634);
+    --ok: var(--doc-78c294); --ok-soft: var(--doc-1c3322); --warn: var(--doc-e0a05a); --warn-soft: var(--doc-3a2c19);
+    --crit: var(--doc-e2837a); --crit-soft: var(--doc-3a201d); --focus: var(--doc-5fc2b9);
+   }
+.mpart-engines * {  box-sizing: border-box;  }
+.mpart-engines, .mpart-engines {  margin: 0; background: var(--bg);  }
+.mpart-engines { 
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 17px; line-height: 1.62; -webkit-font-smoothing: antialiased;
+   }
+.mpart-engines .label {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; color: var(--muted); font-size: 0.78rem;  }
+.mpart-engines code, .mpart-engines .mono, .mpart-engines kbd {  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace; font-variant-numeric: tabular-nums;  }
+.mpart-engines h1, .mpart-engines h2, .mpart-engines h3 {  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; text-wrap: balance; color: var(--ink); line-height: 1.12;  }
+.mpart-engines a {  color: var(--primary);  }
+.mpart-engines a:focus-visible, .mpart-engines button:focus-visible {  outline: 2px solid var(--focus); outline-offset: 2px;  }
+.mpart-engines .langbar { 
+    position: fixed; top: 14px; right: 18px; z-index: 40;
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 100px; padding: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+   }
+.mpart-engines .langbar button { 
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.82rem; border: none; background: transparent; color: var(--muted);
+    padding: 6px 14px; border-radius: 100px; cursor: pointer;
+   }
+.mpart-engines .langbar button.active {  background: var(--primary); color: var(--surface);  }
+.mpart-engines .shell {  display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1180px; margin: 0 auto;  }
+.mpart-engines .toc {  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 40px 22px 40px 32px; border-right: 1px solid var(--line);  }
+.mpart-engines .toc-brand {  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; margin: 0 0 2px 0;  }
+.mpart-engines .toc-brand .dot {  color: var(--primary);  }
+.mpart-engines .toc-sub {  margin: 0 0 26px 0; font-size: 0.78rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;  }
+.mpart-engines .toc ol {  list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px;  }
+.mpart-engines .toc li a {  display: flex; gap: 10px; align-items: baseline; text-decoration: none; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; padding: 7px 8px; border-radius: 5px;  }
+.mpart-engines .toc li a:hover {  background: var(--surface-2); color: var(--ink);  }
+.mpart-engines .toc li a .n {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); min-width: 1.4em;  }
+.mpart-engines main {  padding: 56px clamp(24px, 5vw, 72px) 100px; min-width: 0;  }
+.mpart-engines .eyebrow {  display: inline-block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.74rem; font-weight: 600; color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 16px;  }
+.mpart-engines h1.title {  font-size: clamp(2.1rem, 4vw, 2.9rem); margin: 0 0 10px 0;  }
+.mpart-engines .dek {  max-width: 62ch; color: var(--muted); font-size: 1.12rem; margin: 0 0 44px 0;  }
+.mpart-engines section.step {  max-width: 68ch; padding-top: 46px; border-top: 1px solid var(--line); margin-top: 46px; scroll-margin-top: 24px;  }
+.mpart-engines section.step:first-of-type {  border-top: none; margin-top: 0; padding-top: 0;  }
+.mpart-engines .step-head {  display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px;  }
+.mpart-engines .step-num {  font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--primary); font-weight: 500;  }
+.mpart-engines h2 {  font-size: 1.65rem; margin: 0;  }
+.mpart-engines h3 {  font-size: 1.18rem; margin: 30px 0 10px 0; font-weight: 600;  }
+.mpart-engines p {  margin: 0 0 16px 0;  }
+.mpart-engines ul, .mpart-engines ol.plain {  margin: 0 0 16px 0; padding-left: 1.35em;  }
+.mpart-engines li {  margin-bottom: 6px;  }
+.mpart-engines .lede {  color: var(--muted); font-size: 0.98rem; margin-bottom: 22px;  }
+.mpart-engines .panel {  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: 6px; padding: 16px 18px; margin: 18px 0; overflow-x: auto;  }
+.mpart-engines .panel .cap {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--muted); margin-bottom: 8px;  }
+.mpart-engines .panel pre {  margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink);  }
+.mpart-engines code.inline {  background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.88em;  }
+.mpart-engines .pill {  display: inline-flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500; padding: 2px 9px 3px; border-radius: 100px; white-space: nowrap;  }
+.mpart-engines .pill.ok {  background: var(--ok-soft); color: var(--ok);  }
+.mpart-engines .pill.warn {  background: var(--warn-soft); color: var(--warn);  }
+.mpart-engines .pill.crit {  background: var(--crit-soft); color: var(--crit);  }
+.mpart-engines .pill.mute {  background: var(--surface-2); color: var(--muted);  }
+.mpart-engines .tablewrap {  overflow-x: auto; margin: 18px 0;  }
+.mpart-engines table {  border-collapse: collapse; width: 100%; font-size: 0.92rem; font-family: 'Source Serif 4', serif;  }
+.mpart-engines th, .mpart-engines td {  text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top;  }
+.mpart-engines th {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600;  }
+.mpart-engines td code {  font-size: 0.85em;  }
+.mpart-engines .call {  border-radius: 6px; padding: 14px 16px; margin: 18px 0; font-size: 0.94rem;  }
+.mpart-engines .call.fix {  background: var(--ok-soft);  }
+.mpart-engines .call.watch {  background: var(--warn-soft);  }
+.mpart-engines .call .call-label {  font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 5px;  }
+.mpart-engines .call.fix .call-label {  color: var(--ok);  }
+.mpart-engines .call.watch .call-label {  color: var(--warn);  }
+.mpart-engines .call p:last-child {  margin-bottom: 0;  }
+.mpart-engines .toolgrid {  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 20px 0 8px;  }
+.mpart-engines .toolcard {  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px;  }
+.mpart-engines .toolcard .t-name {  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: 4px;  }
+.mpart-engines .toolcard .t-loc {  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); display: block; margin-bottom: 8px; word-break: break-word;  }
+.mpart-engines .toolcard p {  font-size: 0.88rem; color: var(--muted); margin: 0;  }
+.mpart-engines footer.doc {  max-width: 68ch; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.02em;  }
+.mpart-engines [hidden] {  display: none !important;  }
+@media (max-width: 860px) { .mpart-engines .shell {  grid-template-columns: 1fr;  }
+.mpart-engines .toc {  position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px;  } }
+@media (prefers-reduced-motion: reduce) { .mpart-engines * {  transition: none !important;  } }
+
+.mpart-advanced {  caret-color: transparent;  }
+.mpart-advanced { --bg:var(--doc-eef0f1);--surface:var(--doc-ffffff);--surface-2:var(--doc-e4e7e8);--ink:var(--doc-1b1f22);--muted:var(--doc-5b6368);--line:var(--doc-d4d8da);--accent:var(--doc-256f6a);--accent-soft:var(--doc-e2eeed);--ok:var(--doc-3f7a52);--ok-soft:var(--doc-e5f0e7);--warn:var(--doc-a15b1f);--warn-soft:var(--doc-f5e9dc);--crit:var(--doc-a13d34);--crit-soft:var(--doc-f5e3e0);--focus:var(--doc-256f6a); }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .mpart-advanced { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); } }
+:root[data-theme="dark"] .mpart-advanced { --bg:var(--doc-14171a);--surface:var(--doc-1b2024);--surface-2:var(--doc-232a2e);--ink:var(--doc-e7eaea);--muted:var(--doc-97a3a6);--line:var(--doc-2b3236);--accent:var(--doc-5fc2b9);--accent-soft:var(--doc-1d3634);--ok:var(--doc-78c294);--ok-soft:var(--doc-1c3322);--warn:var(--doc-e0a05a);--warn-soft:var(--doc-3a2c19);--crit:var(--doc-e2837a);--crit-soft:var(--doc-3a201d);--focus:var(--doc-5fc2b9); }
+.mpart-advanced * { box-sizing:border-box }
+.mpart-advanced, .mpart-advanced { margin:0;background:var(--bg) }
+.mpart-advanced { color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased }
+.mpart-advanced .label { font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--muted);font-size:var(--text-sm) }
+.mpart-advanced code, .mpart-advanced .mono, .mpart-advanced kbd { font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums }
+.mpart-advanced h1, .mpart-advanced h2, .mpart-advanced h3 { font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-wrap:balance;color:var(--ink);line-height:1.12 }
+.mpart-advanced a { color:var(--primary) }
+.mpart-advanced a:focus-visible, .mpart-advanced button:focus-visible { outline:2px solid var(--focus);outline-offset:2px }
+.mpart-advanced .langbar { position:fixed;top:14px;right:18px;z-index:40;display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12) }
+.mpart-advanced .langbar button { font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em;font-size:var(--text-sm);border:none;background:transparent;color:var(--muted);padding:6px 14px;border-radius:100px;cursor:pointer }
+.mpart-advanced .langbar button.active { background:var(--primary);color:var(--surface) }
+.mpart-advanced .shell { display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto }
+.mpart-advanced .toc { position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:40px 22px 40px 32px;border-right:1px solid var(--line) }
+.mpart-advanced .toc-brand { font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:var(--text-xl);margin:0 0 2px }
+.mpart-advanced .toc-brand .dot { color:var(--primary) }
+.mpart-advanced .toc-sub { margin:0 0 26px;font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em }
+.mpart-advanced .toc ol { list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px }
+.mpart-advanced .toc li a { display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:var(--text-lg);padding:7px 8px;border-radius:5px }
+.mpart-advanced .toc li a:hover { background:var(--surface-2);color:var(--ink) }
+.mpart-advanced .toc li a .n { font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);color:var(--primary);min-width:1.4em }
+.mpart-advanced main { padding:56px clamp(24px,5vw,72px) 100px;min-width:0 }
+.mpart-advanced .eyebrow { display:inline-block;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:var(--text-xs);font-weight:600;color:var(--primary);background:var(--accent-soft);padding:4px 10px;border-radius:3px;margin-bottom:16px }
+.mpart-advanced h1.title { font-size:clamp(2.1rem,4vw,2.9rem);margin:0 0 10px }
+.mpart-advanced .dek { max-width:62ch;color:var(--muted);font-size:var(--text-xl);margin:0 0 44px }
+.mpart-advanced section.step { max-width:68ch;padding-top:46px;border-top:1px solid var(--line);margin-top:46px;scroll-margin-top:24px }
+.mpart-advanced section.step:first-of-type { border-top:none;margin-top:0;padding-top:0 }
+.mpart-advanced .step-head { display:flex;align-items:baseline;gap:14px;margin-bottom:6px }
+.mpart-advanced .step-num { font-family:'JetBrains Mono',monospace;font-size:var(--text-lg);color:var(--primary);font-weight:500 }
+.mpart-advanced h2 { font-size:1.65rem;margin:0 }
+.mpart-advanced h3 { font-size:var(--text-2xl);margin:30px 0 10px;font-weight:600 }
+.mpart-advanced p { margin:0 0 16px }
+.mpart-advanced ul, .mpart-advanced ol.plain { margin:0 0 16px;padding-left:1.35em }
+.mpart-advanced li { margin-bottom:6px }
+.mpart-advanced .lede { color:var(--muted);font-size:var(--text-lg);margin-bottom:22px }
+.mpart-advanced code.inline { background:var(--surface-2);padding:.1em .4em;border-radius:4px;font-size:.88em }
+.mpart-advanced .pill { display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:var(--text-xs);font-weight:500;padding:2px 9px 3px;border-radius:100px;white-space:nowrap }
+.mpart-advanced .pill.ok { background:var(--ok-soft);color:var(--ok) }
+.mpart-advanced .pill.warn { background:var(--warn-soft);color:var(--warn) }
+.mpart-advanced .pill.mute { background:var(--surface-2);color:var(--muted) }
+.mpart-advanced .tablewrap { overflow-x:auto;margin:18px 0 }
+.mpart-advanced table { border-collapse:collapse;width:100%;font-size:var(--text-lg) }
+.mpart-advanced th, .mpart-advanced td { text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top }
+.mpart-advanced th { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:var(--text-xs);letter-spacing:.06em;color:var(--muted);font-weight:600 }
+.mpart-advanced td code { font-size:.85em }
+.mpart-advanced .call { border-radius:6px;padding:14px 16px;margin:18px 0;font-size:var(--text-lg) }
+.mpart-advanced .call.fix { background:var(--ok-soft) }
+.mpart-advanced .call.watch { background:var(--warn-soft) }
+.mpart-advanced .call .call-label { font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:var(--text-xs);font-weight:700;display:block;margin-bottom:5px }
+.mpart-advanced .call.fix .call-label { color:var(--ok) }
+.mpart-advanced .call.watch .call-label { color:var(--warn) }
+.mpart-advanced .call p:last-child { margin-bottom:0 }
+.mpart-advanced footer.doc { max-width:68ch;margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--text-sm);color:var(--muted);font-family:'Barlow Condensed',sans-serif }
+.mpart-advanced [hidden] { display:none!important }
+@media(max-width:860px) { .mpart-advanced .shell { grid-template-columns:1fr }
+.mpart-advanced .toc { position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:24px } }
+@media(prefers-reduced-motion:reduce) { .mpart-advanced * { transition:none!important } }
+
+</style>
+</head>
+<body>
+
+<div class="ch-langbar">
+  <button id="lang-btn-en" onclick="setDocLang('en')">EN</button>
+  <button id="lang-btn-es" onclick="setDocLang('es')">ES</button>
+</div>
+
+
+
+<div id="doc-en" class="lang-doc">
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← All manuals</a>
+    <p class="ch-brand">⚙️ Models &amp; engines</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#engines">1. Engines &amp; recipes</a>
+        <ol>
+          
+          <li><a href="#engines-en-quick">Quick start: one button</a></li>
+          
+          <li><a href="#engines-en-what">What a recipe is</a></li>
+          
+          <li><a href="#engines-en-engines">The engines you can run</a></li>
+          
+          <li><a href="#engines-en-create">Create a recipe</a></li>
+          
+          <li><a href="#engines-en-launch">Launch &amp; first boot</a></li>
+          
+          <li><a href="#engines-en-switch">Switch the running model</a></li>
+          
+          <li><a href="#engines-en-survive">Keep it after a reboot</a></li>
+          
+          <li><a href="#engines-en-wrong">When something goes wrong</a></li>
+          
+          <li><a href="#engines-en-checklist">Quick checklist</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#advanced">2. Tuning a recipe</a>
+        <ol>
+          
+          <li><a href="#advanced-en-box">What is different about this box</a></li>
+          
+          <li><a href="#advanced-en-choose">Choosing model and format</a></li>
+          
+          <li><a href="#advanced-en-context">Context length</a></li>
+          
+          <li><a href="#advanced-en-flags">Launch flags that matter</a></li>
+          
+          <li><a href="#advanced-en-quality">Answers look wrong</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Start here: install &amp; first boot</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat &amp; Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Crew, skills &amp; memory</a>
+      
+      <a href="/spark-inference/manuals/models" class="is-current">⚙️ Models &amp; engines</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integrations &amp; alerts</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restore &amp; clean install</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Updates &amp; releases</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Health, security &amp; troubleshooting</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Models &amp; engines</h1>
+    <p class="ch-dek">Getting a model running: quick start first, full control after.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#engines">1. Engines &amp; recipes</a></li><li><a href="#advanced">2. Tuning a recipe</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="engines">
+      
+      <span class="ch-part-n">Part 1</span>
+      <h2>Engines &amp; Recipes</h2>
+      
+      <p>How you actually run a model on the box: what a recipe is, how to create one, how to launch and swap it without losing the crew, and what to read when it won't come up.</p>
+    </div>
+    <div class="mpart-engines">
+      <section class="step" id="engines-en-quick">
+      <div class="step-head"><span class="step-num">00</span><h2>Quick start: one button</h2></div>
+      <p class="lede">The fastest way to get a model running. Recipes → <strong>Quick start</strong> shows two tested official models by what they are good for:</p>
+      <ul>
+        <li><strong>Fast everyday assistant</strong> — Qwen4-35B-A3B NVFP4 on SGLang. Quick, tool calling, 256K context.</li>
+        <li><strong>Sees images, longer answers</strong> — Qwen3.8 Flash-Next NVFP4 on vLLM (b12x). Accepts an image per message, 256K context.</li>
+      </ul>
+      <p><strong>Install &amp; launch</strong> first checks the box (agent, Docker, disk for what is missing) and only then lets you start. It then creates the recipe, stops the model that is running, downloads what is missing, starts the server, tests a real answer and points Sparky and the crew at it. A first download plus first start takes 20–40 minutes; with everything already on the box, about 10.</p>
+      <p>If a step fails, the message says what to do (missing token, no disk, out of memory…). Everything below is the full manual control, for any other model.</p>
+    </section>
+
+    <section class="step" id="engines-en-what">
+      <div class="step-head"><span class="step-num">01</span><h2>What a recipe is</h2></div>
+      <p class="lede">A <strong>recipe</strong> is one saved combination of an <strong>engine</strong> (the server that runs models — vLLM, Basalt, SGLang…), a <strong>model</strong>, and its configuration. It lives in this app's database; the engine and the model weights live on the box.</p>
+      <p>Launching a recipe starts its engine on a <strong>port</strong> (a "slot") and, if the weights aren't already on the box, downloads them first — which can be tens of gigabytes. Once it answers on its port, the crew and the chat can use it. Stopping a recipe frees that slot and its memory.</p>
+      <div class="call fix">
+        <span class="call-label">The one rule that matters on this box</span>
+        <p>The DGX Spark (GB10) has one pool of unified memory. In practice you run <strong>one model at a time</strong> — launching a second large model while one is up will OOM. "Switch the running model" (§05) is built around this: it frees the old one before the new one claims memory.</p>
+      </div>
+      <p>You drive all of this from two places: the <strong>Recipes</strong> page (create, launch, stop, swap, logs, tuning) and <strong>System → Brain</strong> (the running model + auto-launch, in one switch).</p>
+    </section>
+
+    <section class="step" id="engines-en-engines">
+      <div class="step-head"><span class="step-num">02</span><h2>The engines you can run</h2></div>
+      <p class="lede">An engine is installed once on the box; a recipe then picks one engine and a model for it. Each engine has its own strengths on GB10 — the <a href="/spark-inference/manuals/">Tested Models</a> table is the shortcut: it records which engine + model actually ran well here and at what speed.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Engine</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Basalt</strong></td><td>Native Arm64 binary, fastest for the Qwen4-35B-A3B principal model (NVFP4, 1M context, multimodal). The current default.</td></tr>
+            <tr><td><strong>vLLM / eugr-vLLM</strong></td><td>Broad model support; the B12X build runs Flash-Next with MTP. Takes a raw launch command.</td></tr>
+            <tr><td><strong>SGLang</strong></td><td>Strong throughput on supported models; NVFP4.</td></tr>
+            <tr><td><strong>llama.cpp / Ollama</strong></td><td>GGUF quants (Q6_K); simplest to run, lower speed.</td></tr>
+            <tr><td><strong>DS4 · Atlas · NIM · Spark Arena</strong></td><td>Specialist engines for specific models (DeepSeek-V4, Nemotron-Omni, Arena packs).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Engines are installed under <code class="inline">~/spark/engines/</code> through the Spark Agent, and you can change an engine's <strong>image/tag</strong> from the UI when a newer build ships. If an engine isn't installed yet, its recipes show the engine as unavailable until you install it.</p>
+    </section>
+
+    <section class="step" id="engines-en-create">
+      <div class="step-head"><span class="step-num">03</span><h2>Create a recipe</h2></div>
+      <p class="lede">Two paths. Start from a proven one unless you know exactly what you want.</p>
+      <h3>The fast path — Recommended (tested)</h3>
+      <p>On <strong>Recipes</strong>, the <span class="pill ok">⚡ Recommended (tested)</span> lane lists the configs from <a href="/spark-inference/manuals/">Tested Models</a>. "Use this recipe" pre-fills the create wizard with the right engine and, for the command-based engines (vLLM, SGLang, llama.cpp), the exact launch command. You review and click Create — nothing launches yet.</p>
+      <h3>The manual path — the create wizard</h3>
+      <p>Pick an engine, then the model. The wizard can <strong>search Hugging Face</strong> for a model id and pull its details. Each engine shows the fields it needs (context length, quantization, launch flags). Save it as a recipe; it's inert until you launch it.</p>
+      <div class="call watch">
+        <span class="call-label">Mark the one the crew should use</span>
+        <p>Set a recipe as <strong>principal</strong> to make it the model the crew points at. When that recipe is up and ready, the app repoints Sparky and the crew to it automatically — you don't wire each role by hand.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-en-launch">
+      <div class="step-head"><span class="step-num">04</span><h2>Launch &amp; first boot</h2></div>
+      <p class="lede">Launching is the destructive step: it stops whatever model is currently up and may download weights. Always reviewed, never silent.</p>
+      <ol class="plain">
+        <li><strong>It frees the current model first.</strong> On a one-model box that's required; expect the live model to drop for the duration.</li>
+        <li><strong>It downloads the weights if missing</strong> — tens of GB on a first run. The recipe shows a <em>download status</em> while this happens; it isn't stuck, it's pulling the model.</li>
+        <li><strong>It waits for the engine to answer.</strong> A <em>check-ready</em> probe confirms the port is live and the model loaded. Large models take a couple of minutes to load even after download.</li>
+        <li><strong>Test it.</strong> "Test model" sends a real prompt so you see it actually generate before you hand it to the crew.</li>
+      </ol>
+      <div class="call fix">
+        <span class="call-label">A small "context length exceeded" number isn't your context</span>
+        <p>Some engines reserve output tokens per request (e.g. 65,536). If a recipe's <code class="inline">max_seq_len</code> is set close to that, the engine reports a false overflow. Give the window real headroom over the reserved output, not just over your prompt.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-en-switch">
+      <div class="step-head"><span class="step-num">05</span><h2>Switch the running model</h2></div>
+      <p class="lede">The Model Switcher swaps the live model for another <strong>engine-agnostic</strong> — you pick the target recipe, it does the stop/settle/start dance for you.</p>
+      <p>It identifies the running model by its <strong>slot (port)</strong>, stops it, <strong>settles the freed memory</strong> so the box is clean before the new engine claims it, then launches the target. This is why swapping is safe where launching a second model blind would OOM.</p>
+      <p>You can swap from the <strong>Recipes</strong> page or inline from <strong>System → Brain</strong> (one dropdown that shows the running model and lets you change it). Either way it's one model in, one model out.</p>
+      <div class="call watch">
+        <span class="call-label">Still one at a time</span>
+        <p>The switcher enforces the single-model rule. If a swap seems stuck, it's usually the new model still loading (§04) or downloading, not a hang — check its download/ready status before relaunching.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-en-survive">
+      <div class="step-head"><span class="step-num">06</span><h2>Keep it after a reboot</h2></div>
+      <p class="lede">A reboot kills the running model. <strong>Auto-launch</strong> is what brings it back.</p>
+      <p>There's one app-level <strong>auto-launch ON/OFF</strong> switch (System → Brain, mirrored in admin). It's model-independent: when ON, it mirrors whatever model is <em>running now</em>, so after a reboot the box relaunches that same model on its own. Turn it on once you're happy with the running model, and the box self-recovers.</p>
+      <ul>
+        <li><strong>Principal + auto-launch</strong> together mean: after a reboot the model comes back and the crew is repointed at it — no manual step.</li>
+        <li><strong>Self-heal</strong> runs underneath: the crew-reconcile watcher repairs seam failures without touching a healthy running model, and the Gateway has a Repair button if its API port is knocked out by a Hermes upgrade.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">Before a gated System Update</span>
+        <p>The headless GB10 update (admin → System) ends in a reboot. It refuses to run unless the running model is auto-launch-armed, exactly so the box comes back with a model. If it's blocked, arm auto-launch here first. (See the System Updates runbook.)</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-en-wrong">
+      <div class="step-head"><span class="step-num">07</span><h2>When something goes wrong</h2></div>
+      <h3>It won't come up / OOM</h3>
+      <p>Almost always the single-model rule: something else is still holding memory. Stop the other recipe, let memory settle, relaunch. If the GPU is wedged, use <strong>GPU fix &amp; relaunch</strong> on the recipe — it clears the device and brings the model back.</p>
+      <h3>Up but misbehaving</h3>
+      <p>Run the recipe's <strong>Diagnose</strong> and read its <strong>Logs</strong> — that's where the engine's own startup error lives (a bad flag, a missing file, a quant mismatch). "Test model" tells you if it generates at all.</p>
+      <h3>Reasoning loops / repeats itself</h3>
+      <p>A model stuck repeating in its reasoning is usually a sampling issue (temperature/penalty), not the engine. The tuning panel on the recipe adjusts sampling live; a <code class="inline">repetition_penalty</code> around 1.1 is the usual fix.</p>
+      <h3>Slow or rejecting under load</h3>
+      <p>Concurrency on GB10 is bounded by the KV cache. If parallel work stalls, the ceiling is too high for the model's window — lower the concurrency ceiling rather than the context, and let compaction do its job.</p>
+    </section>
+
+    <section class="step" id="engines-en-checklist">
+      <div class="step-head"><span class="step-num">08</span><h2>Quick checklist</h2></div>
+      <ul>
+        <li>Want a proven setup? — Recipes → ⚡ Recommended (tested), not a blank wizard.</li>
+        <li>Launch dropped the chat? — expected: launching frees the live model first.</li>
+        <li>"Downloading" for a long time? — first boot pulls tens of GB; it's not stuck.</li>
+        <li>Switching models? — use the Model Switcher, never launch a second one by hand.</li>
+        <li>Want it back after a reboot? — turn ON auto-launch while the model is running.</li>
+        <li>Won't start? — stop the other model, let memory settle, then GPU fix &amp; relaunch.</li>
+        <li>Won't explain itself? — recipe → Diagnose + Logs.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Engines &amp; Recipes — a living procedure: update it when the real mechanism it describes changes, not before.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="advanced">
+      
+      <span class="ch-part-n">Part 2</span>
+      <h2>Tuning a recipe</h2>
+      
+      <p>What actually changes speed and quality on the DGX Spark (GB10), measured on this hardware. Start from a tested recipe; change one thing at a time.</p>
+    </div>
+    <div class="mpart-advanced">
+      <section class="step" id="advanced-en-box">
+      <div class="step-head"><span class="step-num">00</span><h2>What is different about this box</h2></div>
+      <p class="lede">Most tuning advice online is for a desktop GPU. The GB10 is not one.</p>
+      <ul><li><strong>128 GB of memory shared</strong> by the CPU and the GPU. There is no separate VRAM: the model, its cache, the app and the system all share it.</li><li><strong>One big model at a time.</strong> Two large models do not fit; the Model Switcher and the Quick start stop the old one first.</li><li><strong>Memory bandwidth is the limit</strong>, not compute. What matters is how many bytes are read per token — which is why the format and the model type below dominate.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-en-choose">
+      <div class="step-head"><span class="step-num">01</span><h2>Choosing model and format</h2></div>
+      <p class="lede">The two biggest levers, by far.</p>
+      <div class="tablewrap"><table><thead><tr><th>Choice</th><th>Effect on this box</th></tr></thead><tbody><tr><td><strong>MoE with few active parameters</strong> (e.g. 35B total / 3B active)</td><td>The fastest by far: only the active part is read per token. Tens of tokens per second.</td></tr><tr><td><strong>Dense</strong> model of similar size (e.g. 27B)</td><td>Every parameter is read per token: roughly 20 tok/s at best.</td></tr><tr><td><strong>NVFP4</strong> weights</td><td>The GB10's native 4-bit format: the best speed for its quality. Prefer it when a model offers it.</td></tr><tr><td>GGUF on llama.cpp / Ollama</td><td>Easy and wide model choice, but much slower for big models (around 9 tok/s measured).</td></tr><tr><td>TensorRT-LLM</td><td>Worth it only for MoE models in NVFP4; for dense models it was slower than vLLM here.</td></tr></tbody></table></div><p>The Tested models table (Manuals home) has the measured speed of each combination.</p>
+    </section>
+
+    <section class="step" id="advanced-en-context">
+      <div class="step-head"><span class="step-num">02</span><h2>Context length</h2></div>
+      <p class="lede">Bigger is not free, and too small breaks the crew.</p>
+      <ul><li><strong>Hermes reserves 65,536 output tokens per request.</strong> Serve the model with a context well above that (128K or more); below ~65K every request is reported as overflowing.</li><li>The cache for long contexts takes memory from the same 128 GB. A compressed cache (fp8 / int8) roughly halves it with little quality loss.</li><li>Sparky compacts its conversation on its own well before the limit, so a 256K model rarely fills up.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-en-flags">
+      <div class="step-head"><span class="step-num">03</span><h2>Launch flags that matter</h2></div>
+      <p class="lede">Recipes → <strong>Launch flags</strong> lists which flags were measured on this hardware and which were not. The short version:</p>
+      <ul><li><strong>Speculative decoding (MTP)</strong>, when the model ships a draft head: the biggest single speed gain after the format (Flash-Next: ~62–67 tok/s with it).</li><li><strong>Memory share</strong> (<code class="inline">--gpu-memory-utilization</code> on vLLM): on shared memory leave room for the system and the app; the tested recipes already use safe values.</li><li><strong>Prefix caching</strong>: helps the crew, whose requests share a long system prompt.</li><li><strong>The first start is slow</strong> (10–15 min): kernels are compiled and cached. Later starts take a minute or two.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-en-quality">
+      <div class="step-head"><span class="step-num">04</span><h2>Answers look wrong</h2></div>
+      <p class="lede">Usually sampling, not the model.</p>
+      <ul><li><strong>Repeats itself or loops in its reasoning:</strong> a repetition penalty around 1.1 stops it.</li><li><strong>Flowery, over-long replies:</strong> lower the temperature (around 0.4, top_p 0.9). Abliterated/uncensored models drift more.</li><li><strong>Errors on some reasoning levels:</strong> some models only accept certain effort values (Flash-Next: low, medium, xhigh).</li><li><strong>Rejects images:</strong> the recipe was started without vision, or the model has none. Check the recipe's vision setting.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/crew">← Crew, skills &amp; memory</a></span>
+      <span><a href="/spark-inference/manuals/integrations">Integrations &amp; alerts →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<div id="doc-es" class="lang-doc" hidden>
+<div class="ch-shell">
+  <nav class="ch-toc">
+    <a class="ch-back" href="/spark-inference/manuals/">← Todos los manuales</a>
+    <p class="ch-brand">⚙️ Modelos y motores</p>
+    <ol>
+      
+      <li class="ch-part">
+        <a href="#engines-es">1. Motores y recetas</a>
+        <ol>
+          
+          <li><a href="#engines-es-quick">Inicio rápido: un botón</a></li>
+          
+          <li><a href="#engines-es-what">Qué es una receta</a></li>
+          
+          <li><a href="#engines-es-engines">Los motores que puedes usar</a></li>
+          
+          <li><a href="#engines-es-create">Crear una receta</a></li>
+          
+          <li><a href="#engines-es-launch">Lanzar y primer arranque</a></li>
+          
+          <li><a href="#engines-es-switch">Cambiar el modelo en marcha</a></li>
+          
+          <li><a href="#engines-es-survive">Que sobreviva a un reinicio</a></li>
+          
+          <li><a href="#engines-es-wrong">Cuando algo falla</a></li>
+          
+          <li><a href="#engines-es-checklist">Checklist rápida</a></li>
+          
+        </ol>
+      </li>
+      
+      <li class="ch-part">
+        <a href="#advanced-es">2. Ajustar una receta</a>
+        <ol>
+          
+          <li><a href="#advanced-es-box">Qué tiene de distinto esta caja</a></li>
+          
+          <li><a href="#advanced-es-choose">Elegir modelo y formato</a></li>
+          
+          <li><a href="#advanced-es-context">Longitud de contexto</a></li>
+          
+          <li><a href="#advanced-es-flags">Opciones de lanzamiento que importan</a></li>
+          
+          <li><a href="#advanced-es-quality">Las respuestas salen mal</a></li>
+          
+        </ol>
+      </li>
+      
+    </ol>
+    <div class="ch-others">
+      
+      <a href="/spark-inference/manuals/start" class="">🚀 Empieza aquí: instalación y primer arranque</a>
+      
+      <a href="/spark-inference/manuals/daily" class="">💬 Chat y Work</a>
+      
+      <a href="/spark-inference/manuals/crew" class="">🦾 Equipo, skills y memoria</a>
+      
+      <a href="/spark-inference/manuals/models" class="is-current">⚙️ Modelos y motores</a>
+      
+      <a href="/spark-inference/manuals/integrations" class="">🔌 Integraciones y avisos</a>
+      
+      <a href="/spark-inference/manuals/backup" class="">💾 Backup, restauración e instalación limpia</a>
+      
+      <a href="/spark-inference/manuals/updates" class="">🔄 Actualizaciones y versiones</a>
+      
+      <a href="/spark-inference/manuals/health" class="">🩺 Salud, seguridad y problemas</a>
+      
+    </div>
+  </nav>
+  <main>
+    <span class="ch-eyebrow">Manual</span>
+    <h1 class="ch-title">Modelos y motores</h1>
+    <p class="ch-dek">Poner un modelo en marcha: primero el inicio rápido, luego el control completo.</p>
+    
+    
+    <ul class="ch-parts-list">
+      <li><a href="#engines-es">1. Motores y recetas</a></li><li><a href="#advanced-es">2. Ajustar una receta</a></li>
+    </ul>
+    
+
+    
+    <div class="ch-part-head" id="engines-es">
+      
+      <span class="ch-part-n">Parte 1</span>
+      <h2>Motores y Recetas</h2>
+      
+      <p>Cómo corres de verdad un modelo en la caja: qué es una receta, cómo crearla, cómo lanzarla y cambiarla sin perder a la crew, y qué leer cuando no arranca.</p>
+    </div>
+    <div class="mpart-engines">
+      <section class="step" id="engines-es-quick">
+      <div class="step-head"><span class="step-num">00</span><h2>Inicio rápido: un botón</h2></div>
+      <p class="lede">La forma más rápida de tener un modelo en marcha. Recipes → <strong>Quick start</strong> muestra dos modelos oficiales probados según para qué sirven:</p>
+      <ul>
+        <li><strong>Fast everyday assistant</strong> — Qwen4-35B-A3B NVFP4 en SGLang. Rápido, con llamadas a herramientas y 256K de contexto.</li>
+        <li><strong>Sees images, longer answers</strong> — Qwen3.8 Flash-Next NVFP4 en vLLM (b12x). Acepta una imagen por mensaje y 256K de contexto.</li>
+      </ul>
+      <p><strong>Install &amp; launch</strong> comprueba antes la caja (agente, Docker, disco para lo que falta) y solo entonces deja empezar. Después crea la receta, para el modelo que esté en marcha, descarga lo que falte, arranca el servidor, prueba una respuesta real y apunta a Sparky y al equipo a él. La primera descarga más el primer arranque llevan 20–40 minutos; con todo ya en la caja, unos 10.</p>
+      <p>Si un paso falla, el mensaje dice qué hacer (falta el token, no hay disco, no cabe en memoria…). Todo lo de abajo es el control manual completo, para cualquier otro modelo.</p>
+    </section>
+
+    <section class="step" id="engines-es-what">
+      <div class="step-head"><span class="step-num">01</span><h2>Qué es una receta</h2></div>
+      <p class="lede">Una <strong>receta</strong> es una combinación guardada de un <strong>motor</strong> (el servidor que ejecuta modelos — vLLM, Basalt, SGLang…), un <strong>modelo</strong> y su configuración. Vive en la base de datos de esta app; el motor y los pesos del modelo viven en la caja.</p>
+      <p>Lanzar una receta arranca su motor en un <strong>puerto</strong> (un "slot") y, si los pesos no están ya en la caja, los descarga primero — pueden ser decenas de gigas. En cuanto responde en su puerto, la crew y el chat pueden usarlo. Parar una receta libera ese slot y su memoria.</p>
+      <div class="call fix">
+        <span class="call-label">La única regla que importa en esta caja</span>
+        <p>La DGX Spark (GB10) tiene un solo pool de memoria unificada. En la práctica corres <strong>un modelo a la vez</strong> — lanzar un segundo modelo grande con uno arriba hará OOM. "Cambiar el modelo en marcha" (§05) se construye sobre esto: libera el viejo antes de que el nuevo reclame memoria.</p>
+      </div>
+      <p>Todo esto se maneja desde dos sitios: la página <strong>Recipes</strong> (crear, lanzar, parar, cambiar, logs, tuning) y <strong>System → Brain</strong> (el modelo en marcha + el auto-arranque, en un solo interruptor).</p>
+    </section>
+
+    <section class="step" id="engines-es-engines">
+      <div class="step-head"><span class="step-num">02</span><h2>Los motores que puedes usar</h2></div>
+      <p class="lede">Un motor se instala una vez en la caja; luego una receta elige un motor y un modelo para él. Cada motor tiene sus fuertes en GB10 — la tabla de <a href="/spark-inference/manuals/">Modelos probados</a> es el atajo: registra qué motor + modelo funcionó bien aquí y a qué velocidad.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Motor</th><th>Bueno para</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Basalt</strong></td><td>Binario nativo Arm64, el más rápido para el modelo principal Qwen4-35B-A3B (NVFP4, contexto 1M, multimodal). El predeterminado actual.</td></tr>
+            <tr><td><strong>vLLM / eugr-vLLM</strong></td><td>Soporte amplio de modelos; el build B12X corre Flash-Next con MTP. Acepta un comando de lanzamiento crudo.</td></tr>
+            <tr><td><strong>SGLang</strong></td><td>Buen rendimiento en modelos soportados; NVFP4.</td></tr>
+            <tr><td><strong>llama.cpp / Ollama</strong></td><td>Cuantizaciones GGUF (Q6_K); lo más simple de correr, menor velocidad.</td></tr>
+            <tr><td><strong>DS4 · Atlas · NIM · Spark Arena</strong></td><td>Motores especialistas para modelos concretos (DeepSeek-V4, Nemotron-Omni, packs de Arena).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los motores se instalan bajo <code class="inline">~/spark/engines/</code> a través del Spark Agent, y puedes cambiar la <strong>imagen/tag</strong> de un motor desde la UI cuando sale un build más nuevo. Si un motor no está instalado, sus recetas lo muestran como no disponible hasta que lo instales.</p>
+    </section>
+
+    <section class="step" id="engines-es-create">
+      <div class="step-head"><span class="step-num">03</span><h2>Crear una receta</h2></div>
+      <p class="lede">Dos caminos. Empieza por uno probado salvo que sepas exactamente qué quieres.</p>
+      <h3>El camino rápido — Recomendados (probados)</h3>
+      <p>En <strong>Recipes</strong>, el carril <span class="pill ok">⚡ Recomendados (probados)</span> lista las configuraciones de <a href="/spark-inference/manuals/">Modelos probados</a>. "Usar esta receta" rellena el asistente con el motor correcto y, para los motores por comando (vLLM, SGLang, llama.cpp), el comando de lanzamiento exacto. Revisas y pulsas Crear — todavía no se lanza nada.</p>
+      <h3>El camino manual — el asistente</h3>
+      <p>Eliges un motor y luego el modelo. El asistente puede <strong>buscar en Hugging Face</strong> por id de modelo y traer sus datos. Cada motor muestra los campos que necesita (contexto, cuantización, flags de lanzamiento). Lo guardas como receta; queda inerte hasta que la lances.</p>
+      <div class="call watch">
+        <span class="call-label">Marca la que debe usar la crew</span>
+        <p>Pon una receta como <strong>principal</strong> para que sea el modelo al que apunta la crew. Cuando esa receta está arriba y lista, la app reapunta a Sparky y a la crew automáticamente — no cableas cada rol a mano.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-es-launch">
+      <div class="step-head"><span class="step-num">04</span><h2>Lanzar y primer arranque</h2></div>
+      <p class="lede">Lanzar es el paso destructivo: para el modelo que esté arriba y puede descargar pesos. Siempre revisado, nunca en silencio.</p>
+      <ol class="plain">
+        <li><strong>Libera el modelo actual primero.</strong> En una caja de un solo modelo es obligatorio; cuenta con que el modelo en marcha caiga mientras dura.</li>
+        <li><strong>Descarga los pesos si faltan</strong> — decenas de GB en el primer arranque. La receta muestra un <em>estado de descarga</em> mientras tanto; no está colgada, está trayendo el modelo.</li>
+        <li><strong>Espera a que el motor responda.</strong> Una comprobación <em>check-ready</em> confirma que el puerto está vivo y el modelo cargado. Los modelos grandes tardan un par de minutos en cargar incluso tras la descarga.</li>
+        <li><strong>Pruébalo.</strong> "Test model" envía un prompt real para que veas que genera de verdad antes de dárselo a la crew.</li>
+      </ol>
+      <div class="call fix">
+        <span class="call-label">Un "context length exceeded" con número pequeño no es tu contexto</span>
+        <p>Algunos motores reservan tokens de salida por petición (p. ej. 65.536). Si el <code class="inline">max_seq_len</code> de una receta está cerca de eso, el motor reporta un desbordamiento falso. Dale a la ventana holgura real por encima de la salida reservada, no solo por encima de tu prompt.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-es-switch">
+      <div class="step-head"><span class="step-num">05</span><h2>Cambiar el modelo en marcha</h2></div>
+      <p class="lede">El Model Switcher cambia el modelo vivo por otro de forma <strong>agnóstica al motor</strong> — eliges la receta destino y él hace el baile parar/asentar/arrancar por ti.</p>
+      <p>Identifica el modelo en marcha por su <strong>slot (puerto)</strong>, lo para, <strong>asienta la memoria liberada</strong> para que la caja esté limpia antes de que el nuevo motor la reclame, y luego lanza el destino. Por eso cambiar es seguro donde lanzar un segundo modelo a ciegas haría OOM.</p>
+      <p>Puedes cambiar desde la página <strong>Recipes</strong> o en línea desde <strong>System → Brain</strong> (un desplegable que muestra el modelo en marcha y te deja cambiarlo). En cualquier caso es un modelo que entra, uno que sale.</p>
+      <div class="call watch">
+        <span class="call-label">Sigue siendo uno a la vez</span>
+        <p>El switcher impone la regla de un solo modelo. Si un cambio parece colgado, suele ser el nuevo modelo aún cargando (§04) o descargando, no un bloqueo — mira su estado de descarga/listo antes de relanzar.</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-es-survive">
+      <div class="step-head"><span class="step-num">06</span><h2>Que sobreviva a un reinicio</h2></div>
+      <p class="lede">Un reinicio mata el modelo en marcha. El <strong>auto-arranque</strong> es lo que lo trae de vuelta.</p>
+      <p>Hay un único interruptor a nivel de app de <strong>auto-arranque ON/OFF</strong> (System → Brain, replicado en admin). Es independiente del modelo: cuando está ON, replica el modelo que esté <em>corriendo ahora</em>, así que tras un reinicio la caja relanza ese mismo modelo sola. Actívalo cuando estés contento con el modelo en marcha y la caja se autorrecupera.</p>
+      <ul>
+        <li><strong>Principal + auto-arranque</strong> juntos significan: tras un reinicio el modelo vuelve y la crew queda reapuntada a él — sin paso manual.</li>
+        <li><strong>El autosanado</strong> corre por debajo: el watcher crew-reconcile repara fallos de costura sin tocar un modelo sano en marcha, y el Gateway tiene un botón de Reparar si una actualización de Hermes tumba su puerto de API.</li>
+      </ul>
+      <div class="call watch">
+        <span class="call-label">Antes de una Actualización de Sistema con reinicio</span>
+        <p>La actualización headless de la GB10 (admin → System) termina en reinicio. Se niega a correr salvo que el modelo en marcha esté armado con auto-arranque, justo para que la caja vuelva con un modelo. Si está bloqueada, arma el auto-arranque aquí primero. (Ver el runbook de Actualizaciones de Sistema.)</p>
+      </div>
+    </section>
+
+    <section class="step" id="engines-es-wrong">
+      <div class="step-head"><span class="step-num">07</span><h2>Cuando algo falla</h2></div>
+      <h3>No arranca / OOM</h3>
+      <p>Casi siempre la regla de un solo modelo: algo más sigue reteniendo memoria. Para la otra receta, deja asentar la memoria, relanza. Si la GPU se queda trabada, usa <strong>GPU fix &amp; relaunch</strong> en la receta — limpia el dispositivo y trae el modelo de vuelta.</p>
+      <h3>Arriba pero se porta mal</h3>
+      <p>Ejecuta el <strong>Diagnose</strong> de la receta y lee sus <strong>Logs</strong> — ahí vive el error de arranque del propio motor (un flag malo, un fichero que falta, una cuantización que no cuadra). "Test model" te dice si genera siquiera.</p>
+      <h3>Bucles de razonamiento / se repite</h3>
+      <p>Un modelo atascado repitiéndose en su razonamiento suele ser un tema de muestreo (temperatura/penalización), no del motor. El panel de tuning de la receta ajusta el muestreo en vivo; un <code class="inline">repetition_penalty</code> alrededor de 1.1 es el arreglo habitual.</p>
+      <h3>Lento o rechazando bajo carga</h3>
+      <p>La concurrencia en GB10 la limita la caché KV. Si el trabajo en paralelo se atasca, el techo es demasiado alto para la ventana del modelo — baja el techo de concurrencia en vez del contexto, y deja que la compactación haga su trabajo.</p>
+    </section>
+
+    <section class="step" id="engines-es-checklist">
+      <div class="step-head"><span class="step-num">08</span><h2>Checklist rápida</h2></div>
+      <ul>
+        <li>¿Quieres algo probado? — Recipes → ⚡ Recomendados (probados), no un asistente en blanco.</li>
+        <li>¿Lanzar tumbó el chat? — esperado: lanzar libera el modelo vivo primero.</li>
+        <li>¿"Descargando" mucho rato? — el primer arranque trae decenas de GB; no está colgado.</li>
+        <li>¿Cambiando de modelo? — usa el Model Switcher, nunca lances un segundo a mano.</li>
+        <li>¿Lo quieres de vuelta tras un reinicio? — pon ON el auto-arranque con el modelo corriendo.</li>
+        <li>¿No arranca? — para el otro modelo, deja asentar la memoria, y GPU fix &amp; relaunch.</li>
+        <li>¿No se explica? — receta → Diagnose + Logs.</li>
+      </ul>
+    </section>
+
+    <footer class="doc">Spark Inference · Motores y Recetas — un procedimiento vivo: actualízalo cuando cambie el mecanismo real que describe, no antes.</footer>
+    </div>
+    
+    <div class="ch-part-head" id="advanced-es">
+      
+      <span class="ch-part-n">Parte 2</span>
+      <h2>Ajustar una receta</h2>
+      
+      <p>Lo que de verdad cambia la velocidad y la calidad en el DGX Spark (GB10), medido en este hardware. Parte de una receta probada; cambia una cosa cada vez.</p>
+    </div>
+    <div class="mpart-advanced">
+      <section class="step" id="advanced-es-box">
+      <div class="step-head"><span class="step-num">00</span><h2>Qué tiene de distinto esta caja</h2></div>
+      <p class="lede">Casi todos los consejos de ajuste de internet son para una GPU de escritorio. El GB10 no lo es.</p>
+      <ul><li><strong>128 GB de memoria compartida</strong> entre CPU y GPU. No hay VRAM aparte: el modelo, su caché, la app y el sistema la comparten.</li><li><strong>Un modelo grande cada vez.</strong> Dos modelos grandes no caben; el Model Switcher y el Inicio rápido paran antes el anterior.</li><li><strong>El límite es el ancho de banda de memoria</strong>, no el cálculo. Importa cuántos bytes se leen por token, y por eso dominan el formato y el tipo de modelo de abajo.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-es-choose">
+      <div class="step-head"><span class="step-num">01</span><h2>Elegir modelo y formato</h2></div>
+      <p class="lede">Las dos palancas más grandes, con diferencia.</p>
+      <div class="tablewrap"><table><thead><tr><th>Opción</th><th>Efecto en esta caja</th></tr></thead><tbody><tr><td><strong>MoE con pocos parámetros activos</strong> (p. ej. 35B totales / 3B activos)</td><td>Lo más rápido con diferencia: por token solo se lee la parte activa. Decenas de tokens por segundo.</td></tr><tr><td>Modelo <strong>denso</strong> de tamaño parecido (p. ej. 27B)</td><td>Se leen todos los parámetros por token: unos 20 tok/s como mucho.</td></tr><tr><td>Pesos <strong>NVFP4</strong></td><td>El formato nativo de 4 bits del GB10: la mejor velocidad para su calidad. Úsalo cuando el modelo lo ofrezca.</td></tr><tr><td>GGUF en llama.cpp / Ollama</td><td>Fácil y con mucha variedad, pero bastante más lento en modelos grandes (unos 9 tok/s medidos).</td></tr><tr><td>TensorRT-LLM</td><td>Solo compensa con modelos MoE en NVFP4; con densos fue más lento que vLLM aquí.</td></tr></tbody></table></div><p>La tabla de modelos probados (portada de Manuales) tiene la velocidad medida de cada combinación.</p>
+    </section>
+
+    <section class="step" id="advanced-es-context">
+      <div class="step-head"><span class="step-num">02</span><h2>Longitud de contexto</h2></div>
+      <p class="lede">Más no sale gratis, y demasiado poco rompe al equipo.</p>
+      <ul><li><strong>Hermes reserva 65.536 tokens de salida por petición.</strong> Sirve el modelo con un contexto bastante mayor (128K o más); por debajo de ~65K cada petición da overflow.</li><li>La caché de los contextos largos sale de los mismos 128 GB. Una caché comprimida (fp8 / int8) la reduce más o menos a la mitad con poca pérdida de calidad.</li><li>Sparky compacta la conversación por su cuenta mucho antes del límite, así que un modelo de 256K rara vez se llena.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-es-flags">
+      <div class="step-head"><span class="step-num">03</span><h2>Opciones de lanzamiento que importan</h2></div>
+      <p class="lede">Recipes → <strong>Launch flags</strong> lista qué opciones se midieron en este hardware y cuáles no. Resumen:</p>
+      <ul><li><strong>Decodificación especulativa (MTP)</strong>, cuando el modelo trae cabeza de borrador: la mayor ganancia de velocidad después del formato (Flash-Next: ~62–67 tok/s con ella).</li><li><strong>Reparto de memoria</strong> (<code class="inline">--gpu-memory-utilization</code> en vLLM): con memoria compartida deja sitio al sistema y a la app; las recetas probadas ya usan valores seguros.</li><li><strong>Caché de prefijos</strong>: ayuda al equipo, cuyas peticiones comparten un prompt de sistema largo.</li><li><strong>El primer arranque es lento</strong> (10–15 min): se compilan y guardan los kernels. Los siguientes tardan uno o dos minutos.</li></ul>
+    </section>
+
+    <section class="step" id="advanced-es-quality">
+      <div class="step-head"><span class="step-num">04</span><h2>Las respuestas salen mal</h2></div>
+      <p class="lede">Normalmente es el muestreo, no el modelo.</p>
+      <ul><li><strong>Se repite o entra en bucle al razonar:</strong> una penalización de repetición en torno a 1,1 lo corta.</li><li><strong>Respuestas floridas y largas:</strong> baja la temperatura (en torno a 0,4, top_p 0,9). Los modelos abliterated/uncensored se desvían más.</li><li><strong>Errores con algunos niveles de razonamiento:</strong> hay modelos que solo aceptan ciertos valores (Flash-Next: low, medium, xhigh).</li><li><strong>Rechaza imágenes:</strong> la receta arrancó sin visión, o el modelo no la tiene. Revisa el ajuste de visión de la receta.</li></ul>
+    </section>
+    </div>
+    
+
+    <div class="ch-pager">
+      <span><a href="/spark-inference/manuals/crew">← Equipo, skills y memoria</a></span>
+      <span><a href="/spark-inference/manuals/integrations">Integraciones y avisos →</a></span>
+    </div>
+  </main>
+</div>
+</div>
+
+
+<script>
+  function setDocLang(lang) {
+    const isEn = lang === 'en';
+    document.getElementById('doc-en').hidden = !isEn;
+    document.getElementById('doc-es').hidden = isEn;
+    document.getElementById('lang-btn-en').classList.toggle('active', isEn);
+    document.getElementById('lang-btn-es').classList.toggle('active', !isEn);
+    document.getElementById('doc-html').setAttribute('lang', lang);
+    try { localStorage.setItem('manualsLang', lang); } catch (e) {}
+  }
+  let initialLang = 'en';   // English is the default; only an explicit ES choice opens in Spanish.
+  try { initialLang = localStorage.getItem('manualsLang') === 'es' ? 'es' : 'en'; } catch (e) {}
+  setDocLang(initialLang);
+  // A part anchor (#backup) from an old address: in Spanish jump to its ES twin.
+  // A section anchor (#install-en-crew) likewise has an ES twin (#install-es-crew).
+  if (initialLang === 'es' && location.hash) {
+    const h = location.hash.slice(1);
+    const twin = document.getElementById(h + '-es') || document.getElementById(h.replace('-en-', '-es-'));
+    if (twin) twin.scrollIntoView();
+  }
+</script>
+</body>
+</html>
